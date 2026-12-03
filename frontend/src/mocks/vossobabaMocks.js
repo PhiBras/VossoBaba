@@ -1,0 +1,4 @@
+export const matches = [
+  { id: '1', title: 'Baba da Terça das 20h', venueName: 'Arena Gol de Placa', startsAt: 'Hoje às 20h', level: 'Intermediário', priceCents: 1500, neededPositions: '1 goleiro e 1 zagueiro', privacy: 'Aberto', organizer: 'Lucas Camisa 10', status: 'Aberto', players: [{name:'Lucas Camisa 10',position:'Meia-Atacante',paid:true},{name:'Marcos Paredão',position:'Goleiro',paid:true},{name:'Gabriel Silva',position:'Meia-Atacante',paid:true},{name:'Rodrigo Zagueiro',position:'Zagueiro / Fixo',paid:false}], waitlist: [{name:'Caio Andrade',position:'Meia-Atacante'}] },
+  { id: '2', title: 'Futsal do Chopp', venueName: 'Complexo Futsal Pro', startsAt: 'Amanhã às 19h', level: 'Avançado', priceCents: 1200, neededPositions: '1 fixo / zagueiro', privacy: 'Nota mínima 4.5', organizer: 'André Costa', status: 'Aberto', players: [{name:'André Costa',position:'Goleiro',paid:true}], waitlist: [] }
+];

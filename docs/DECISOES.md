@@ -1,0 +1,41 @@
+# Decisões iniciais — VossoBaba
+
+## Fonte visual
+
+O arquivo `index(2).html` é a referência visual e funcional desta fase. Ele será migrado para React nas fases seguintes e não será implantado como aplicação final.
+
+## Normalizações registradas
+
+- Posições canônicas: `Meia-Atacante`, `Goleiro`, `Zagueiro / Fixo` e `Atacante / Pivô`. Os textos antigos "Meia", "Meio-Campo", "Zaga" e "Ataque" não serão persistidos.
+- Horários reais usam `datetime-local`; valores monetários serão armazenados em centavos inteiros.
+- As duas descrições duplicadas da aba Confiança serão renderizadas uma única vez na implementação React.
+- Dados fictícios ficam restritos ao seed de demonstração.
+- "VIP PRO" não será estático. A regra registrada é: pelo menos 20 jogos e assiduidade igual ou superior a 90%.
+- Se houver um único goleiro no sorteio, ele ficará no Time Verde. O Time Preto receberá o melhor zagueiro disponível como goleiro de linha.
+- A custódia acadêmica será um ledger interno sobre pagamentos do Mercado Pago Sandbox. Release real para terceiros exigiria modelo Marketplace/split e não está no escopo atual.
+- Senhas tradicionais exigem mínimo de 8 caracteres, pelo menos uma letra e um número.
+- A implementação usa `bcryptjs` no backend para manter compatibilidade com Windows/Render quando a execução nativa do `bcrypt` não está disponível.
+- Google usa `google.accounts.id.initialize` e `renderButton`; o backend valida o credential com `OAuth2Client.verifyIdToken` e exige `email_verified`.
+- As cores Tailwind usam RGB em variáveis CSS (`rgb(var(--c-*-rgb) / <alpha-value>)`) para permitir modificadores como `/95` e `/60` nos temas claro e escuro.
+- Os cards de autenticação usam `bg-surface` sólido, conforme o protótipo, e não transparência.
+- O seed usa UUIDs determinísticos próprios para as cinco quadras de demonstração e sincroniza horários/fotos; não sobrescreve locais de anfitriões com nomes iguais nem duplica linhas em execuções sequenciais.
+
+## Mapeamento principal
+
+| Área do protótipo | Rota React | Endpoints principais |
+|---|---|---|
+| Login e cadastro | `/entrar`, `/cadastro`, `/cadastro/identidade`, `/recuperar-senha` | `/api/auth/*` |
+| Reservar | `/reservar` | `/api/venues`, `/api/matches/split-preview` |
+| Montar time | `/montar-time` | `/api/matches`, `/api/matches/:id/join` |
+| Confiança | `/confianca` | `/api/checkin/*`, `/api/matches/:id/my-qr` |
+| Avaliar | `/avaliar/:matchId` | `/api/matches/:id/ratings`, `/api/matches/:id/strikes` |
+| Meus babas | `/meus-babas` | `/api/matches/mine`, `/api/matches/:id/cash` |
+| Perfil | `/perfil` | `/api/users/me`, `/api/users/me/*` |
+| Anfitrião | `/anfitriao/cadastrar` | `/api/venues` |
+
+## Segurança
+
+- O backend é o único cliente do Supabase.
+- RLS fica ativo em todas as tabelas; o backend usa a `service_role` sem armazenar essa chave no frontend.
+- CPF deve ser armazenado apenas com 11 dígitos e mascarado em respostas públicas ou de perfil.
+- Respostas de erro seguem `{ "error": { "code": "STRING", "message": "pt-BR" } }`.

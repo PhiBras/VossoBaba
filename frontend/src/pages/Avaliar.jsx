@@ -1,0 +1,14 @@
+import { useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Star, Sparkles } from 'lucide-react';
+import AppLayout from '../components/layout/AppLayout.jsx';
+import { useToast } from '../contexts/ToastContext.jsx';
+
+export default function Avaliar() {
+  const { matchId } = useParams();
+  const { showToast } = useToast();
+  const [rating,setRating]=useState(5);
+  const [tags,setTags]=useState([]);
+  const toggle=(tag)=>setTags((current)=>current.includes(tag)?current.filter((item)=>item!==tag):[...current,tag]);
+  return <AppLayout><section className="max-w-xl mx-auto px-5 py-12"><div className="bg-surface border border-line rounded-2xl p-7 card space-y-6"><p className="font-display text-xs tracking-widest text-pitch">AVALIAÇÃO PÓS-JOGO</p><h1 className="font-display text-2xl">Baba das 20h</h1><p className="text-xs text-inksoft">Partida {matchId}</p><div><p className="text-sm mb-3">Nota geral</p><div className="flex gap-1">{[1,2,3,4,5].map((value)=><button key={value} onClick={()=>setRating(value)} aria-label={`${value} estrelas`}><Star className={`w-7 h-7 ${value<=rating?'fill-amber text-amber':'text-inksoft'}`}/></button>)}</div></div><div><p className="text-xs text-inksoft mb-2">Conceder destaque</p><div className="flex gap-2 flex-wrap">{['Joga limpo','Goleiro de confiança','Raça puro sangue','Pontual'].map((tag)=><button key={tag} onClick={()=>toggle(tag)} className={`text-xs px-3 py-1.5 rounded-full ${tags.includes(tag)?'bg-pitch text-mist':'bg-paperdim text-inksoft'}`}>{tag}</button>)}</div></div><div className="bg-rusttint rounded-xl p-4 flex justify-between items-center"><div><p className="text-sm font-medium">Faltou sem avisar?</p><p className="text-xs text-inksoft">Registra furo e reduz o score.</p></div><button onClick={()=>showToast('Furo registrado.')} className="bg-rust text-mist text-xs px-4 py-2 rounded-full">DENUNCIAR FURO</button></div><div><p className="font-display text-sm flex gap-2"><Sparkles className="w-4 h-4 text-amber"/>DESTAQUES DA PARTIDA</p><div className="grid grid-cols-2 gap-3 mt-3">{['Craque da partida','Artilheiro','Garçom','Paredão'].map((label)=><label key={label} className="text-xs text-inksoft">{label}<select className="mt-1 w-full bg-paperdim rounded-xl px-3 py-2 text-ink"><option>Selecionar…</option><option>Rodrigo Zagueiro</option><option>Marcos Paredão</option></select></label>)}</div></div><label className="block text-sm">Avaliar o local<select className="mt-2 w-full bg-paperdim rounded-xl px-3 py-2.5 text-sm"><option>Grama e iluminação em perfeitas condições</option><option>Grama desgastada</option><option>Iluminação fraca</option></select></label><button onClick={()=>showToast('Avaliação enviada. +15 pontos de engajamento.')} className="w-full bg-pitch text-mist font-display text-sm py-3.5 rounded-xl">FINALIZAR AVALIAÇÃO</button></div></section></AppLayout>;
+}
