@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "mp:test": "node src/scripts/mpTest.js",
     "seed": "node src/scripts/seed.js",
     "test": "node --test"
   },
@@ -22,6 +23,7 @@
     "google-auth-library": "^9.15.1",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
+    "mercadopago": "^2.8.0",
     "morgan": "^1.10.0",
     "multer": "^2.0.2",
     "nodemailer": "^6.10.0",

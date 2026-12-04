@@ -1,14 +1,33 @@
-export default function NotificationsDropdown({ open }) {
+import { useEffect, useState } from 'react';
+import { useAuth } from '../../contexts/AuthContext.jsx';
+import { useToast } from '../../contexts/ToastContext.jsx';
+import { getNotifications, markNotificationsRead } from '../../services/users.js';
+
+export default function NotificationsDropdown({ open, onUnreadCount }) {
+  const { isAuthenticated } = useAuth();
+  const { showToast } = useToast();
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    if (!open || !isAuthenticated) return;
+    getNotifications().then((notifications) => {
+      setItems(notifications);
+      onUnreadCount?.(notifications.filter((item) => !item.is_read).length);
+    }).catch((error) => showToast(error.message));
+  }, [open, isAuthenticated, onUnreadCount, showToast]);
+  const readAll = async () => {
+    try {
+      await markNotificationsRead();
+      setItems((current) => current.map((item) => ({ ...item, is_read: true })));
+      onUnreadCount?.(0);
+    } catch (error) {
+      showToast(error.message);
+    }
+  };
   if (!open) return null;
-  const items = [
-    ['Fila de espera acionada','Caio Andrade foi chamado para uma vaga aberta.','users'],
-    ['Pagamento confirmado','Sua cota foi confirmada.','check-circle-2'],
-    ['Avalie o último baba','O jogo terminou — avalie os jogadores.','star']
-  ];
   return (
     <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface border border-line rounded-2xl shadow-2xl p-3">
-      <div className="flex justify-between items-center px-2 pb-2 border-b border-line"><p className="font-display text-xs tracking-widest">NOTIFICAÇÕES</p><button className="text-[11px] text-pitch">Marcar todas</button></div>
-      <div className="pt-2 space-y-1">{items.map(([title,message]) => <div key={title} className="bg-pitchtint rounded-xl p-3"><p className="text-xs font-semibold">{title}</p><p className="text-[11px] text-inksoft mt-1">{message}</p></div>)}</div>
+      <div className="flex justify-between items-center px-2 pb-2 border-b border-line"><p className="font-display text-xs tracking-widest">NOTIFICAÇÕES</p><button onClick={readAll} className="text-[11px] text-pitch">Marcar todas</button></div>
+      <div className="pt-2 space-y-1 max-h-80 overflow-y-auto">{items.length ? items.map((item) => <div key={item.id} className={`rounded-xl p-3 ${item.is_read?'bg-paperdim':'bg-pitchtint'}`}><p className="text-xs font-semibold">{item.title}</p><p className="text-[11px] text-inksoft mt-1">{item.message}</p><p className="text-[10px] text-inksoft mt-1">{new Date(item.created_at).toLocaleString('pt-BR')}</p></div>) : <p className="p-3 text-xs text-inksoft">Você não tem notificações.</p>}</div>
     </div>
   );
 }

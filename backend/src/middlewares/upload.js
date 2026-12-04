@@ -14,5 +14,5 @@ const fileFilter = (_req, file, next) => {
 export const uploadAvatar = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 2 * 1024 * 1024, files: 1 }
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 }
 });

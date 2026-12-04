@@ -60,3 +60,22 @@ A resposta deve usar o formato padrão de erro com `VALIDATION_ERROR`.
 7. Com JWT de dois usuários, confirme que só o dono consegue atualizar, listar em `/api/venues/mine` ou excluir seu local.
 
 Os testes de validação do schema podem ser executados sem gravar dados no Supabase: `cd backend; npm.cmd test`.
+
+## Testes da Fase 5A — partidas e perfil
+
+1. `cd backend; npm.cmd test` valida rateio, sobra do arredondamento e os limites de reembolso.
+2. Com Supabase configurado, teste publicar partida, entrar/sair, fila de espera, cancelamento e notificações usando dois usuários.
+3. Na interface, valide lista/criação/inscrição, partidas pessoais, divisão de custo, edição de perfil, avatar e solicitação de exclusão.
+
+## Correções da Fase 5A
+
+1. `cd backend; npm.cmd test` cobre sair de uma inscrição pendente e removê-la de `/matches/mine`.
+2. Crie babas em cada modalidade e valide vagas, horários, rateio, privacidade, código de convite e aceite das regras.
+
+## Fase 5B — Pix Sandbox, custódia e check-in
+
+1. Configure `MP_ACCESS_TOKEN` de teste, `PAYMENTS_MODE=sandbox`, `DEMO_MODE=false` e `SANDBOX_TOOLS=true` no backend; use `VITE_SANDBOX_TOOLS=true` no frontend apenas durante o teste. O pagamento Pix Sandbox pela API Orders exige pagador de teste e envia `first_name=APRO`.
+2. Crie compradores de teste no painel Mercado Pago Developers, entre em uma vaga, copie e valide o QR/código Pix. O polling consulta a Order a cada 5 segundos; sem webhook, habilite `SANDBOX_TOOLS` para usar **Ferramenta de teste: confirmar pagamento**.
+3. Para receber webhooks localmente, rode `ngrok http 3333`, configure `API_PUBLIC_URL=https://<host-ngrok>` no backend e registre `https://<host-ngrok>/api/webhooks/mercadopago` como URL de notificações de Orders no painel Mercado Pago. Configure `MP_WEBHOOK_SECRET` com a chave de assinatura do painel.
+4. No horário do jogo, valide o QR de 200px ou token do jogador em **Confiança** ou **Meus babas**; o organizador também pode abrir **Ler QR com a câmera** ou marcar presença manualmente. Após a partida, finalize e confira custódia, caixa e furos.
+5. `cd backend; npm.cmd test` valida rateio, reembolso, mapeamento de status Orders, vagas, idempotência do webhook e bloqueio por furos.

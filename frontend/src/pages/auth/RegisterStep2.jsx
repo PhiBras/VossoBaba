@@ -7,6 +7,7 @@ import { maskCpfInput, isValidCpf } from '../../utils/cpf.js';
 import { api } from '../../services/api.js';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { useAuth } from '../../contexts/AuthContext.jsx';
+import { legacyPositions, modalityLabels, positionsByModality } from '../../utils/positions.js';
 
 export default function RegisterStep2() {
   const navigate = useNavigate();
@@ -80,10 +81,8 @@ export default function RegisterStep2() {
           <label className="block">
             <span className="block text-xs text-inksoft mb-1.5">Posição preferida</span>
             <select value={position} onChange={(event) => setPosition(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5 outline-none">
-              <option>Meia-Atacante</option>
-              <option>Goleiro</option>
-              <option>Zagueiro / Fixo</option>
-              <option>Atacante / Pivô</option>
+              {Object.entries(positionsByModality).map(([modality, options]) => <optgroup key={modality} label={modalityLabels[modality]}>{options.map((option) => <option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}
+              <optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option) => <option key={option}>{option}</option>)}</optgroup>
             </select>
           </label>
           <label className="flex items-center gap-3 border-2 border-dashed border-line rounded-xl p-3 cursor-pointer">

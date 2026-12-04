@@ -1,3 +1,5 @@
+import { AppError } from '../utils/errors.js';
+
 export function notFound(req, _res, next) {
   const error = new Error(`Rota não encontrada: ${req.method} ${req.originalUrl}`);
   error.status = 404;
@@ -17,7 +19,9 @@ export function errorHandler(error, _req, res, _next) {
 
   if (isMulterError) {
     safeMessage = error.code === 'LIMIT_FILE_SIZE'
-      ? 'Cada foto deve ter no máximo 8 MB.'
+      ? error.field === 'avatar'
+        ? 'A foto de perfil deve ter no máximo 5 MB.'
+        : 'Cada foto deve ter no máximo 8 MB.'
       : 'O envio das fotos excede os limites permitidos.';
   }
   if (error instanceof SyntaxError && 'body' in error) {
@@ -25,7 +29,7 @@ export function errorHandler(error, _req, res, _next) {
     safeMessage = 'O corpo da requisição não é um JSON válido.';
   }
 
-  const message = status >= 500
+  const message = status >= 500 && !(error instanceof AppError)
     ? 'Ocorreu um erro interno.'
     : (safeMessage || 'Não foi possível concluir a operação.');
 

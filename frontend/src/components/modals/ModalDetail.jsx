@@ -1,13 +1,14 @@
 import { MapPin, Phone, Star } from 'lucide-react';
 import { useState } from 'react';
 import Modal from '../ui/Modal.jsx';
+import { formatBRL } from '../../utils/money.js';
 
 export default function ModalDetail({ open, venue, onClose, onReserve }) {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   if (!venue) return null;
   const photos = venue.photos || [];
   const activePhoto = photos.find((photo) => photo.id === selectedPhoto) || photos[0];
-  const formatPrice = (slot) => slot.priceCents === 0 ? 'Consultar' : `R$ ${(slot.priceCents / 100).toFixed(2).replace('.', ',')}`;
+  const formatPrice = (slot) => slot.priceCents === 0 ? 'Consultar' : formatBRL(slot.priceCents);
   return <Modal open={open} onClose={onClose} maxWidth="max-w-2xl" title={undefined}>
     <div className="relative"><img src={activePhoto?.url} alt={venue.name} className="w-full h-64 object-cover rounded-t-2xl"/><button onClick={onClose} aria-label="Fechar detalhes" className="absolute top-4 right-4 bg-void/70 text-mist w-9 h-9 rounded-full">×</button></div>
     {photos.length > 1 && <div className="flex gap-2 px-6 pt-4 overflow-x-auto">{photos.map((photo,index)=><button key={photo.id || photo.url} onClick={()=>setSelectedPhoto(photo.id)} aria-label={`Ver foto ${index+1}`} className={`flex-shrink-0 rounded-lg border-2 ${activePhoto?.id===photo.id?'border-pitch':'border-transparent'}`}><img src={photo.url} alt={`${venue.name} ${index+1}`} className="w-16 h-16 object-cover rounded-md"/></button>)}</div>}

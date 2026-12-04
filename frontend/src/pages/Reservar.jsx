@@ -6,6 +6,7 @@ import ModalDetail from '../components/modals/ModalDetail.jsx';
 import ModalSplit from '../components/modals/ModalSplit.jsx';
 import ModalAuthRequired from '../components/modals/ModalAuthRequired.jsx';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import { formatBRL } from '../utils/money.js';
 
 export default function Reservar() {
   const { isAuthenticated } = useAuth();
@@ -75,7 +76,7 @@ export default function Reservar() {
         <p className="text-xs text-inksoft mb-4">{loading ? 'Buscando locais…' : `${venues.length} locais encontrados`}</p>
         {loadError ? <div role="alert" className="border border-rust/40 bg-rusttint rounded-2xl p-6 text-sm text-rust">{loadError}<button onClick={() => setReloadCount((count) => count + 1)} className="ml-3 underline inline-flex items-center gap-1"><RefreshCw className="w-3 h-3"/>Tentar novamente</button></div> : loading ? <div className="grid grid-cols-1 md:grid-cols-3 gap-5">{[1,2,3].map((item)=><div key={item} className="animate-pulse bg-surface border border-line rounded-2xl h-64"/>)}</div> : venues.length ? <div className="grid grid-cols-1 md:grid-cols-3 gap-5">{venues.map((venue) => {
           const firstPrice = Math.min(...venue.slots.map((slot) => slot.priceCents));
-          const price = venue.category === 'cedido' ? 'Grátis' : `R$ ${(firstPrice / 100).toFixed(2).replace('.', ',')}`;
+          const price = venue.category === 'cedido' ? 'Grátis' : Number.isFinite(firstPrice) ? formatBRL(firstPrice) : 'Consultar';
           return <article key={venue.id} className="bg-surface border border-line rounded-2xl overflow-hidden card cursor-pointer" onClick={() => setSelected(venue)}>
             {venue.photos[0]?.url ? <img src={venue.photos[0].url} alt={venue.name} className="w-full h-40 object-cover" /> : <div className="w-full h-40 bg-paperdim flex items-center justify-center text-xs text-inksoft">Foto indisponível</div>}
             <div className="p-4 space-y-3"><div className="flex justify-between"><h2 className="font-display text-base">{venue.name}</h2><span className="text-xs text-amber flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-amber" />{venue.rating}</span></div><p className="text-xs text-inksoft">{venue.neighborhood} · {venue.description}</p><p className="text-xs text-inksoft flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.address}</p><div className="flex justify-between items-end"><span className="font-display text-lg">{price}</span><button className="bg-paperdim text-xs px-3 py-2 rounded-lg">VER DETALHES</button></div></div>

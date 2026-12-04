@@ -1,12 +1,8 @@
 import { z } from 'zod';
 import { normalizeCpf, isValidCpf } from '../utils/cpf.js';
+import { allPositions } from '../utils/positions.js';
 
-const positionSchema = z.enum([
-  'Meia-Atacante',
-  'Goleiro',
-  'Zagueiro / Fixo',
-  'Atacante / Pivô'
-]);
+const positionSchema = z.enum(allPositions);
 
 export const registerSchema = z.object({
   body: z.object({

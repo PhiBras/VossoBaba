@@ -6,9 +6,10 @@ import ModalTermos from '../../components/modals/ModalTermos.jsx';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { maskCpfInput, isValidCpf } from '../../utils/cpf.js';
+import { legacyPositions, modalityLabels, positionsByModality } from '../../utils/positions.js';
 
 export default function CompleteProfile() {
-  const { isAuthenticated, completeProfile } = useAuth();
+  const { isAuthenticated, isUserLoading, completeProfile } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [cpf, setCpf] = useState('');
@@ -20,6 +21,7 @@ export default function CompleteProfile() {
   const [termsOpen, setTermsOpen] = useState(false);
   const [error, setError] = useState('');
 
+  if (isUserLoading) return <div className="min-h-screen flex items-center justify-center bg-paper text-ink">Carregando sua conta…</div>;
   if (!isAuthenticated) return <Navigate to="/entrar" replace />;
 
   const submit = async (event) => {
@@ -50,7 +52,8 @@ export default function CompleteProfile() {
         <input value={cpf} onChange={(event) => setCpf(maskCpfInput(event.target.value))} maxLength={14} required placeholder="CPF" className="w-full bg-paperdim rounded-xl px-3 py-2.5" />
         <input value={phone} onChange={(event) => setPhone(event.target.value)} required placeholder="WhatsApp somente números" className="w-full bg-paperdim rounded-xl px-3 py-2.5" />
         <select value={position} onChange={(event) => setPosition(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5">
-          <option>Meia-Atacante</option><option>Goleiro</option><option>Zagueiro / Fixo</option><option>Atacante / Pivô</option>
+          {Object.entries(positionsByModality).map(([modality, options]) => <optgroup key={modality} label={modalityLabels[modality]}>{options.map((option) => <option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}
+          <optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option) => <option key={option}>{option}</option>)}</optgroup>
         </select>
         <label className="flex items-center gap-3 border-2 border-dashed border-line rounded-xl p-3 cursor-pointer">
           {preview ? <img src={preview} alt="Prévia" className="w-12 h-12 rounded-full object-cover" /> : <Camera className="w-5 h-5 text-inksoft" />}

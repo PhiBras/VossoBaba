@@ -1,9 +1,34 @@
+import { useEffect, useState } from 'react';
 import Modal from '../ui/Modal.jsx';
+import { formatBRL } from '../../utils/money.js';
+import { getMatchCash } from '../../services/matches.js';
+import { useToast } from '../../contexts/ToastContext.jsx';
 
 export default function ModalCaixa({ open, match, onClose }) {
+  const { showToast } = useToast();
+  const [cash, setCash] = useState(null);
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    if (!open || !match?.id) return;
+    let active = true;
+    setLoading(true);
+    getMatchCash(match.id).then((result) => {
+      if (active) setCash(result);
+    }).catch((error) => {
+      if (active) showToast(error.message);
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
+  }, [open, match?.id, showToast]);
   if (!match) return null;
-  const paid = match.players.filter((player)=>player.paid).length;
-  const pct = match.players.length ? Math.round(paid/match.players.length*100) : 0;
-  const total = match.players.length*(match.priceCents/100);
-  return <Modal open={open} onClose={onClose} eyebrow="TRANSPARÊNCIA DO CAIXA" title={match.title}><div className="p-6 space-y-5"><div className="bg-pitchtint rounded-xl p-4"><div className="flex justify-between text-xs"><span className="text-inksoft">Arrecadado</span><b>R$ {(paid*match.priceCents/100).toFixed(2).replace('.',',')} ({pct}%)</b></div><div className="h-2 bg-mist/20 rounded-full overflow-hidden my-3"><div className="h-full bg-pitch" style={{width:`${pct}%`}}/></div><div className="flex justify-between text-xs"><span className="text-inksoft">Total devido</span><b>R$ {total.toFixed(2).replace('.',',')}</b></div></div><div>{match.players.map((player)=><div key={player.name} className="py-2.5 flex justify-between text-sm"><span>{player.name}</span><span className={player.paid?'text-pitch':'text-rust'}>{player.paid?'Pago':'Pendente'}</span></div>)}</div></div></Modal>;
+  return <Modal open={open} onClose={onClose} eyebrow="TRANSPARÊNCIA DO CAIXA" title={match.title}>
+    <div className="p-6 space-y-4 text-sm">
+      {loading ? <p className="text-inksoft">Carregando caixa…</p> : <>
+        <p className="flex justify-between"><span>Retido</span><b>{formatBRL(cash?.held_cents || 0)}</b></p>
+        <p className="flex justify-between"><span>Liberado</span><b>{formatBRL(cash?.released_cents || 0)}</b></p>
+        <p className="flex justify-between"><span>Reembolsado</span><b>{formatBRL(cash?.refunded_cents || 0)}</b></p>
+      </>}
+    </div>
+  </Modal>;
 }

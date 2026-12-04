@@ -39,3 +39,18 @@ O arquivo `index(2).html` é a referência visual e funcional desta fase. Ele se
 - RLS fica ativo em todas as tabelas; o backend usa a `service_role` sem armazenar essa chave no frontend.
 - CPF deve ser armazenado apenas com 11 dígitos e mascarado em respostas públicas ou de perfil.
 - Respostas de erro seguem `{ "error": { "code": "STRING", "message": "pt-BR" } }`.
+
+## Fase 5A — convenções
+
+- `attendance_score` permanece na escala de 0 a 5; 4,5 equivale a 90% para o selo VIP PRO.
+- O organizador entra confirmado como `Meia-Atacante`, posição canônica padrão por não haver campo específico no cadastro da partida.
+- `is_recurring` é persistido; a criação automática de partidas futuras não foi especificada nesta fase.
+- As modalidades compartilham uma lista nova de posições; posições antigas permanecem aceitas para compatibilidade dos perfis e partidas já existentes.
+
+## Fase 5B — pagamentos e presença
+
+- Pix é criado pela API Orders do Mercado Pago; `PAYMENTS_MODE=sandbox` usa o pagador de teste `APRO`, e produção usa o nome real.
+- `SANDBOX_TOOLS` e `VITE_SANDBOX_TOOLS` habilitam confirmação manual apenas para testes Sandbox; não existe pagamento Pix local simulado.
+- Webhooks são deduplicados pela chave única do provedor; hold, reembolso e liberação também evitam lançamentos repetidos.
+- Três furos em 30 dias geram bloqueio de sete dias; cada furo reduz um ponto da assiduidade, sem ficar abaixo de zero.
+- Quando o Sandbox não processar reembolsos, o ledger local registra o valor sem afirmar liquidação financeira externa.

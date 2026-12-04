@@ -11,7 +11,7 @@ export default function Modal({ open, onClose, title, eyebrow, children, maxWidt
   if (!open) return null;
   return (
     <div className="fixed inset-0 bg-void/60 backdrop-blur-sm flex items-center justify-center p-4 z-[70]" onMouseDown={onClose}>
-      <div className={`bg-surface w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-line`} onMouseDown={(event) => event.stopPropagation()}>
+      <div className={`bg-surface text-ink [&_input]:text-ink [&_select]:text-ink [&_textarea]:text-ink w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-line`} onMouseDown={(event) => event.stopPropagation()}>
         {(title || eyebrow) && <div className="flex justify-between items-start border-b border-line p-6 pb-4">
           <div>{eyebrow && <p className="text-[11px] font-display tracking-widest text-pitch">{eyebrow}</p>}<h3 className="font-display text-xl text-ink">{title}</h3></div>
           <button type="button" onClick={onClose} aria-label="Fechar modal" className="w-8 h-8 rounded-full bg-paperdim flex items-center justify-center text-inksoft"><X className="w-4 h-4" /></button>

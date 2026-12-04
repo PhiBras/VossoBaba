@@ -1,6 +1,6 @@
 import { Bell, Moon, Sun, LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useTheme } from '../../contexts/ThemeContext.jsx';
 import NotificationsDropdown from './NotificationsDropdown.jsx';
@@ -11,11 +11,12 @@ const tabs = [
 ];
 
 export default function AppLayout({ children }) {
-  const { isGuest, logout, user } = useAuth();
+  const { isGuest, user, isUserLoading } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const location = useLocation();
+  const [unreadCount, setUnreadCount] = useState(0);
+  const initials = String(user?.name || 'VB').split(' ').slice(0,2).map((word) => word[0]).join('').toUpperCase();
 
   return (
     <div className="min-h-screen bg-paper text-ink flex flex-col">
@@ -35,12 +36,12 @@ export default function AppLayout({ children }) {
             {!isGuest && (
               <div className="relative">
                 <button aria-label="Notificações" onClick={() => setNotificationsOpen((value) => !value)} className="relative w-9 h-9 rounded-full bg-paperdim flex items-center justify-center">
-                  <Bell className="w-4 h-4" /><span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rust text-mist text-[9px] flex items-center justify-center">3</span>
+                  <Bell className="w-4 h-4" />{unreadCount > 0 && <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-rust text-mist text-[9px] flex items-center justify-center">{unreadCount}</span>}
                 </button>
-                <NotificationsDropdown open={notificationsOpen} />
+                <NotificationsDropdown open={notificationsOpen} onUnreadCount={setUnreadCount} />
               </div>
             )}
-            {!isGuest && <div className="hidden sm:flex w-9 h-9 rounded-full bg-amber text-void items-center justify-center font-display text-xs">{String(user?.name || 'VB').split(' ').slice(0,2).map((word) => word[0]).join('').toUpperCase()}</div>}
+            {!isGuest && <Link to="/perfil" aria-label="Abrir perfil" className={`hidden sm:flex w-9 h-9 rounded-full ${user?.avatar_url?'':'bg-amber text-void'} items-center justify-center font-display text-xs overflow-hidden`}>{isUserLoading ? <span className="w-full h-full bg-paperdim animate-pulse" /> : user?.avatar_url ? <img src={user.avatar_url} alt="" className="w-full h-full object-cover" /> : initials}</Link>}
             <button aria-label="Abrir menu" onClick={() => setMenuOpen((value) => !value)} className="lg:hidden w-9 h-9 rounded-full bg-paperdim flex items-center justify-center">
               {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
