@@ -134,7 +134,7 @@ export default function AnfitriaoCadastro() {
         <div className="absolute inset-0 turf-dots opacity-40" />
         <div className="relative max-w-6xl mx-auto px-5 py-12">
           <p className="font-display text-xs tracking-widest text-amber mb-2">SEJA UM ANFITRIÃO</p>
-          <h1 className="font-display text-3xl">Anuncie seu campo no VossoBaba</h1>
+          <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Anuncie seu campo no VossoBaba</h1>
           <p className="text-sm text-mist/80 mt-2 max-w-lg">Cadastre seu espaço, horários, preços e comodidades.</p>
         </div>
       </section>
@@ -143,13 +143,13 @@ export default function AnfitriaoCadastro() {
           <div>
             <p className="font-display text-sm tracking-widest text-ink mb-3">DADOS DO LOCAL</p>
             <div className="grid sm:grid-cols-2 gap-4 text-sm">
-              <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Nome do campo</span><input required value={form.name} onChange={(event) => updateForm('name', event.target.value)} placeholder="Ex.: Arena do Zé" className="w-full bg-paperdim rounded-xl px-3 py-2.5" /></label>
-              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Bairro</span><input required value={form.neighborhood} onChange={(event) => updateForm('neighborhood', event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5" /></label>
-              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Endereço</span><input required value={form.address} onChange={(event) => updateForm('address', event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5" /></label>
-              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Telefone de contato</span><input value={form.phone} onChange={(event) => updateForm('phone', event.target.value)} placeholder="(71) 90000-0000" className="w-full bg-paperdim rounded-xl px-3 py-2.5" /></label>
-              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Tipo de piso</span><select value={form.floorType} onChange={(event) => updateForm('floorType', event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5"><option value="sintético">Sintético</option><option value="parquet">Parquet (futsal)</option><option value="areia">Areia / futevôlei</option></select></label>
-              <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Descrição (opcional)</span><textarea value={form.description} onChange={(event) => updateForm('description', event.target.value)} rows="2" className="w-full bg-paperdim rounded-xl px-3 py-2.5" /></label>
-              <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Link do Google Maps (opcional)</span><input type="url" value={form.mapsUrl} onChange={(event) => updateForm('mapsUrl', event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5" /></label>
+              <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Nome do campo</span><input required value={form.name} onChange={(event) => updateForm('name', event.target.value)} placeholder="Ex.: Arena do Zé" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
+              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Bairro</span><input required value={form.neighborhood} onChange={(event) => updateForm('neighborhood', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
+              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Endereço</span><input required value={form.address} onChange={(event) => updateForm('address', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
+              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Telefone de contato</span><input value={form.phone} onChange={(event) => updateForm('phone', event.target.value)} placeholder="(71) 90000-0000" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
+              <label className="block"><span className="block text-xs text-inksoft mb-1.5">Tipo de piso</span><select value={form.floorType} onChange={(event) => updateForm('floorType', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"><option value="sintético">Sintético</option><option value="parquet">Parquet (futsal)</option><option value="areia">Areia / futevôlei</option></select></label>
+              <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Descrição (opcional)</span><textarea value={form.description} onChange={(event) => updateForm('description', event.target.value)} rows="2" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
+              <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Link do Google Maps (opcional)</span><input type="url" value={form.mapsUrl} onChange={(event) => updateForm('mapsUrl', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
             </div>
           </div>
 
@@ -169,10 +169,10 @@ export default function AnfitriaoCadastro() {
             <p className="font-display text-sm tracking-widest text-ink mb-2">HORÁRIOS E PREÇOS</p>
             <p className="text-xs text-inksoft mb-3">Informe o período e o valor por horário em reais.</p>
             <div className="space-y-2">
-              {slots.map((slot, index) => <div key={index} className="grid grid-cols-[minmax(0,1fr)_100px_92px_36px] gap-2">
-                <input required aria-label={`Horário ${index + 1}`} value={slot.label} onChange={(event) => updateSlot(index, 'label', event.target.value)} placeholder="19h – 21h" className="min-w-0 bg-paperdim rounded-xl px-3 py-2 text-sm" />
-                <input required type="number" min="0" step="0.01" aria-label={`Preço do horário ${index + 1} em reais`} value={slot.price} onChange={(event) => updateSlot(index, 'price', event.target.value)} placeholder="R$" className="min-w-0 bg-paperdim rounded-xl px-3 py-2 text-sm" />
-                <select aria-label={`Tipo do horário ${index + 1}`} value={slot.kind} onChange={(event) => updateSlot(index, 'kind', event.target.value)} className="min-w-0 bg-paperdim rounded-xl px-2 text-xs"><option value="normal">Normal</option><option value="pico">Pico</option><option value="ocioso">Ocioso</option></select>
+              {slots.map((slot, index) => <div key={index} className="grid grid-cols-[minmax(0,1fr)_75px_76px_32px] sm:grid-cols-[minmax(0,1fr)_100px_92px_36px] gap-2">
+                <input required aria-label={`Horário ${index + 1}`} value={slot.label} onChange={(event) => updateSlot(index, 'label', event.target.value)} placeholder="19h – 21h" className="min-w-0 bg-paperdim border border-line text-ink rounded-xl px-3 py-2 text-sm" />
+                <input required type="number" min="0" step="0.01" aria-label={`Preço do horário ${index + 1} em reais`} value={slot.price} onChange={(event) => updateSlot(index, 'price', event.target.value)} placeholder="R$" className="min-w-0 bg-paperdim border border-line text-ink rounded-xl px-3 py-2 text-sm" />
+                <select aria-label={`Tipo do horário ${index + 1}`} value={slot.kind} onChange={(event) => updateSlot(index, 'kind', event.target.value)} className="min-w-0 bg-paperdim border border-line text-ink rounded-xl px-2 text-xs"><option value="normal">Normal</option><option value="pico">Pico</option><option value="ocioso">Ocioso</option></select>
                 <button type="button" aria-label={`Remover horário ${index + 1}`} onClick={() => setSlots((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="w-9 h-9 rounded-full bg-paperdim flex items-center justify-center"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>)}
             </div>

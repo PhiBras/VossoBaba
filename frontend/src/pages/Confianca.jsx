@@ -46,23 +46,26 @@ export default function Confianca() {
   const badgeCodes = new Set((stats?.badges || []).map((badge) => badge.code));
 
   return <AppLayout>
-    <section className="max-w-6xl mx-auto px-5 py-12 space-y-10">
-      <div>
-        <p className="font-display text-xs tracking-widest text-pitch mb-2">CONFIANÇA</p>
-        <h1 className="font-display text-3xl">Sem calote, sem furo, sem climão.</h1>
-        <p className="text-sm text-inksoft mt-2">Três camadas de proteção para quem organiza e para quem entra na vaga.</p>
+    <section className="max-w-6xl mx-auto px-5 py-10 sm:py-12 space-y-8 sm:space-y-10">
+      <div className="relative overflow-hidden rounded-2xl bg-pitch p-7 sm:p-10 text-mist">
+        <div className="absolute inset-0 turf-dots opacity-30"/>
+        <div className="relative">
+        <p className="font-display text-xs tracking-widest text-amber mb-2">CONFIANÇA</p>
+        <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Sem calote, sem furo, sem climão.</h1>
+        <p className="text-sm text-mist/80 mt-3 max-w-2xl">Três camadas de proteção para quem organiza e para quem entra na vaga.</p>
+        </div>
       </div>
       <div className="grid sm:grid-cols-3 gap-5">{[
         [Fingerprint, 'IDENTIDADE VALIDADA', 'CPF, telefone e foto são conferidos antes do acesso.'],
         [Vault, 'CUSTÓDIA PIX', 'A taxa fica retida até o check-in confirmado.'],
         [QrCode, 'CHECK-IN POR QR CODE', 'A presença é validada na entrada do campo.']
-      ].map(([Icon, title, text]) => <article key={title} className="bg-surface border border-line rounded-2xl p-5 card">
+      ].map(([Icon, title, text]) => <article key={title} className="bg-surface border border-line rounded-2xl p-6 card">
         <div className="w-11 h-11 rounded-full bg-pitchtint flex items-center justify-center"><Icon className="w-5 h-5 text-pitch"/></div>
-        <p className="font-display mt-3">{title}</p><p className="text-xs text-inksoft mt-2">{text}</p>
+        <p className="font-display tracking-wide mt-4">{title}</p><p className="text-xs text-inksoft mt-2 leading-relaxed">{text}</p>
       </article>)}</div>
       <div className="grid md:grid-cols-2 gap-6">
-        <article className="bg-surface border border-line rounded-2xl p-6 card">
-          <p className="font-display text-sm flex gap-2"><Activity className="w-4 h-4 text-pitch"/>SUA REPUTAÇÃO</p>
+        <article className="bg-surface border border-line rounded-2xl p-6 sm:p-7 card">
+          <p className="font-display text-sm tracking-wide flex gap-2"><Activity className="w-4 h-4 text-pitch"/>SUA REPUTAÇÃO</p>
           {loading ? <p className="text-xs text-inksoft mt-3">Carregando estatísticas…</p> : <>
             <div className="grid grid-cols-2 gap-3 mt-4">
               <div className="bg-paperdim rounded-xl p-3"><p className="text-xs text-inksoft">Fair Play</p><p className="font-display text-xl">{stats?.fair_play_avg?.toFixed(1) || '0.0'}</p><p className="text-[10px] text-inksoft">{stats?.fair_play_count || 0} avaliações</p></div>
@@ -81,13 +84,13 @@ export default function Confianca() {
             </div>}
           </>}
         </article>
-        <article className="bg-pitch rounded-2xl p-6 text-mist relative overflow-hidden">
+        <article className="bg-pitch rounded-2xl p-6 sm:p-7 text-mist relative overflow-hidden">
           <div className="absolute inset-0 turf-dots opacity-30"/>
           <div className="relative">
-            <p className="font-display text-sm flex gap-2"><QrCode className="w-4 h-4"/>CHECK-IN DE PARTIDAS</p>
+            <p className="font-display text-sm tracking-wide flex gap-2"><QrCode className="w-4 h-4"/>CHECK-IN DE PARTIDAS</p>
             {loading ? <p className="text-xs mt-3">Carregando…</p> : matches.filter((match) => match.myStatus).length ? (
-              <div className="mt-4 space-y-3">{matches.filter((match) => match.myStatus).map((match) => <div key={match.id} className="rounded-xl bg-mist p-3 text-void">
-                <p className="text-xs font-semibold">{match.title}</p>
+              <div className="mt-4 space-y-3">{matches.filter((match) => match.myStatus).map((match) => <div key={match.id} className="rounded-xl bg-surface p-4 text-ink border border-line">
+                <p className="font-display text-sm">{match.title}</p>
                 <MatchCheckinPanel match={match} onPay={() => openPayment(match.myPayment?.id)} onRefresh={reload}/>
               </div>)}</div>
             ) : <p className="text-xs text-mist/80 mt-3">Nenhum check-in disponível no momento.</p>}

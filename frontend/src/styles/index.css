@@ -92,6 +92,10 @@
 }
 
 body { font-family: 'Inter', sans-serif; }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
 .font-display { font-family: 'Oswald', sans-serif; }
 .pitch-lines { background-image: repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(255,255,255,0.06) 34px, rgba(255,255,255,0.06) 35px); }
 .turf-dots { background-image: radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 1.5px); background-size: 16px 16px; }

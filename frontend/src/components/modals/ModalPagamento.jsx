@@ -88,14 +88,14 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
   const seconds = String(secondsLeft % 60).padStart(2, '0');
   const paymentClosed = ['rejected', 'cancelled', 'expired', 'refunded'].includes(currentPayment?.status);
   return <Modal open={open} onClose={onClose} eyebrow="PAGAMENTO PIX" title="Confirme sua vaga">
-    <div className="p-6 space-y-4 text-center">
+    <div className="p-6 sm:p-7 space-y-5 text-center">
       {currentPayment?.status === 'approved' ? <p className="rounded-xl bg-pitchtint p-4 text-sm text-pitch">Pagamento confirmado. Sua vaga está garantida.</p> : <>
         {paymentClosed ? <p className="rounded-xl bg-rusttint p-4 text-sm text-rust">Este pagamento foi encerrado. Se precisar, saia e entre novamente na partida.</p> : <>
         <p className="text-sm">Pague <b>{formatBRL(currentPayment?.amount_cents || payment.amount_cents)}</b> antes da expiração.</p>
-        <div className="mx-auto w-fit rounded-xl bg-white p-3">{currentPayment?.pix_qr_code && <QRCodeSVG value={currentPayment.pix_qr_code} size={180} />}</div>
-        <button type="button" onClick={copyPix} className="w-full rounded-xl bg-paperdim px-3 py-3 text-xs break-all">{currentPayment?.pix_qr_code || 'Carregando código Pix…'}</button>
-        <p className="text-xs text-inksoft">Expira em {minutes}:{seconds}</p>
-        {sandboxTools && <button type="button" onClick={simulate} disabled={simulating} className="w-full rounded-xl bg-paperdim py-2 text-[10px] text-inksoft disabled:opacity-50">{simulating ? 'CONFIRMANDO…' : 'Ferramenta de teste: confirmar pagamento'}</button>}
+        <div className="mx-auto w-fit rounded-2xl bg-white p-4 shadow-md">{currentPayment?.pix_qr_code && <QRCodeSVG value={currentPayment.pix_qr_code} size={200} />}</div>
+        <button type="button" onClick={copyPix} className="w-full rounded-xl border border-line bg-paperdim px-4 py-3 text-xs text-ink break-all hover:border-pitch transition">{currentPayment?.pix_qr_code || 'Carregando código Pix…'}</button>
+        <p className="font-display text-sm tracking-wide text-inksoft">Expira em {minutes}:{seconds}</p>
+        {sandboxTools && <button type="button" onClick={simulate} disabled={simulating} className="w-full rounded-xl border border-line bg-paperdim py-2 text-[10px] text-inksoft disabled:opacity-50">{simulating ? 'CONFIRMANDO…' : 'Ferramenta de teste: confirmar pagamento'}</button>}
         </>}</>}
     </div>
   </Modal>;

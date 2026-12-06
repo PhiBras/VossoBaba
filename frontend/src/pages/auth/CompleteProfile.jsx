@@ -46,12 +46,12 @@ export default function CompleteProfile() {
 
   return (
     <AuthLayout>
-      <form onSubmit={submit} className="bg-surface rounded-2xl border border-line p-7 shadow-2xl card space-y-4 text-sm">
+      <form onSubmit={submit} className="bg-surface rounded-2xl border border-line p-6 sm:p-7 shadow-2xl card space-y-4 text-sm">
         <p className="font-display text-xs tracking-widest text-pitch">COMPLETAR PERFIL</p>
         <h1 className="font-display text-2xl text-ink">Últimos dados</h1>
-        <input value={cpf} onChange={(event) => setCpf(maskCpfInput(event.target.value))} maxLength={14} required placeholder="CPF" className="w-full bg-paperdim rounded-xl px-3 py-2.5" />
-        <input value={phone} onChange={(event) => setPhone(event.target.value)} required placeholder="WhatsApp somente números" className="w-full bg-paperdim rounded-xl px-3 py-2.5" />
-        <select value={position} onChange={(event) => setPosition(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5">
+        <input value={cpf} onChange={(event) => setCpf(maskCpfInput(event.target.value))} maxLength={14} required placeholder="CPF" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink placeholder:text-inksoft" />
+        <input value={phone} onChange={(event) => setPhone(event.target.value)} required placeholder="WhatsApp somente números" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink placeholder:text-inksoft" />
+        <select value={position} onChange={(event) => setPosition(event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink">
           {Object.entries(positionsByModality).map(([modality, options]) => <optgroup key={modality} label={modalityLabels[modality]}>{options.map((option) => <option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}
           <optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option) => <option key={option}>{option}</option>)}</optgroup>
         </select>
@@ -68,7 +68,7 @@ export default function CompleteProfile() {
           <span className="text-xs text-inksoft">Aceito os <button type="button" onClick={() => setTermsOpen(true)} className="text-pitch underline">Termos de Uso</button>.</span>
         </label>
         {error && <p className="text-xs text-rust">{error}</p>}
-        <button type="submit" className="w-full bg-pitch text-mist font-display text-sm py-3.5 rounded-xl">CONCLUIR PERFIL</button>
+        <button type="submit" className="w-full bg-pitch hover:bg-pitchlight text-mist font-display tracking-widest text-sm py-3.5 rounded-xl transition">CONCLUIR PERFIL</button>
       </form>
       <ModalTermos open={termsOpen} onClose={() => setTermsOpen(false)} />
     </AuthLayout>

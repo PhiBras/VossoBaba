@@ -19,15 +19,15 @@ export default function AppLayout({ children }) {
   const initials = String(user?.name || 'VB').split(' ').slice(0,2).map((word) => word[0]).join('').toUpperCase();
 
   return (
-    <div className="min-h-screen bg-paper text-ink flex flex-col">
-      <header className="border-b border-line bg-surface/95 backdrop-blur sticky top-0 z-40">
+    <div className="min-h-screen bg-paper text-ink flex flex-col antialiased">
+      <header className="border-b border-line bg-paper/95 backdrop-blur sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-          <NavLink to="/reservar" className="font-display text-xl tracking-wide text-pitch">VOSSOBABA</NavLink>
-          <nav className="hidden lg:flex items-center gap-1">
+          <NavLink to="/reservar" className="font-display text-xl tracking-widest text-pitch">VOSSOBABA</NavLink>
+          <nav className="hidden md:flex items-center gap-1.5 rounded-full bg-paperdim p-1">
             {tabs.map(([path,label]) => (
-              <NavLink key={path} to={`/${path}`} className={({isActive}) => `px-3 py-2 rounded-full text-xs ${isActive ? 'bg-pitch text-mist font-semibold' : 'text-inksoft'}`}>{label}</NavLink>
+              <NavLink key={path} to={`/${path}`} className={({isActive}) => `px-4 py-2 rounded-full font-display text-[11px] tracking-wide transition ${isActive ? 'bg-pitch text-mist' : 'text-inksoft hover:text-ink'}`}>{label}</NavLink>
             ))}
-            <NavLink to="/anfitriao/cadastrar" className="px-3 py-2 rounded-full text-xs text-pitch">ANFITRIÃO</NavLink>
+            <NavLink to="/anfitriao/cadastrar" className="px-4 py-2 rounded-full font-display text-[11px] tracking-wide text-pitch hover:bg-pitchtint transition">ANFITRIÃO</NavLink>
           </nav>
           <div className="flex items-center gap-2">
             <button onClick={toggleTheme} aria-label="Alternar tema" className="w-9 h-9 rounded-full bg-paperdim flex items-center justify-center">
@@ -41,21 +41,21 @@ export default function AppLayout({ children }) {
                 <NotificationsDropdown open={notificationsOpen} onUnreadCount={setUnreadCount} />
               </div>
             )}
-            {!isGuest && <Link to="/perfil" aria-label="Abrir perfil" className={`hidden sm:flex w-9 h-9 rounded-full ${user?.avatar_url?'':'bg-amber text-void'} items-center justify-center font-display text-xs overflow-hidden`}>{isUserLoading ? <span className="w-full h-full bg-paperdim animate-pulse" /> : user?.avatar_url ? <img src={user.avatar_url} alt="" className="w-full h-full object-cover" /> : initials}</Link>}
-            <button aria-label="Abrir menu" onClick={() => setMenuOpen((value) => !value)} className="lg:hidden w-9 h-9 rounded-full bg-paperdim flex items-center justify-center">
+            {!isGuest && <Link to="/perfil" aria-label="Abrir perfil" className={`hidden sm:flex w-9 h-9 rounded-full ${user?.avatar_url?'':'bg-pitch text-mist'} items-center justify-center font-display text-xs overflow-hidden ring-1 ring-line`}>{isUserLoading ? <span className="w-full h-full bg-paperdim animate-pulse" /> : user?.avatar_url ? <img src={user.avatar_url} alt="" className="w-full h-full object-cover" /> : initials}</Link>}
+            <button aria-label="Abrir menu" onClick={() => setMenuOpen((value) => !value)} className="md:hidden w-9 h-9 rounded-full bg-paperdim flex items-center justify-center">
               {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
         {menuOpen && (
-          <nav className="lg:hidden border-t border-line px-5 py-3 grid grid-cols-2 gap-2 bg-surface">
-            {tabs.map(([path,label]) => <NavLink key={path} onClick={() => setMenuOpen(false)} to={`/${path}`} className={({isActive}) => `px-3 py-2 rounded-xl text-xs ${isActive ? 'bg-pitch text-mist' : 'bg-paperdim text-inksoft'}`}>{label}</NavLink>)}
-            <NavLink onClick={() => setMenuOpen(false)} to="/anfitriao/cadastrar" className="px-3 py-2 rounded-xl text-xs bg-ambertint text-amber">ANFITRIÃO</NavLink>
+          <nav className="md:hidden border-t border-line px-5 py-3 flex gap-2 overflow-x-auto bg-paper">
+            {tabs.map(([path,label]) => <NavLink key={path} onClick={() => setMenuOpen(false)} to={`/${path}`} className={({isActive}) => `shrink-0 px-4 py-2 rounded-full font-display text-[11px] tracking-wide ${isActive ? 'bg-pitch text-mist' : 'bg-paperdim text-inksoft'}`}>{label}</NavLink>)}
+            <NavLink onClick={() => setMenuOpen(false)} to="/anfitriao/cadastrar" className="shrink-0 px-4 py-2 rounded-full font-display text-[11px] tracking-wide bg-ambertint text-amber">ANFITRIÃO</NavLink>
           </nav>
         )}
       </header>
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-line"><div className="max-w-6xl mx-auto px-5 py-6 text-xs text-inksoft flex justify-between"><span>VossoBaba — protótipo de TCC</span><span>Salvador, BA</span></div></footer>
+      <footer className="mt-4 border-t border-line"><div className="max-w-6xl mx-auto px-5 py-6 text-xs text-inksoft flex justify-between"><span>VossoBaba — protótipo de TCC</span><span>Salvador, BA</span></div></footer>
     </div>
   );
 }

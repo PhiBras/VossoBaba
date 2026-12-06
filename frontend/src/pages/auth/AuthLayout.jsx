@@ -4,7 +4,7 @@ import { useTheme } from '../../contexts/ThemeContext.jsx';
 export default function AuthLayout({ children }) {
   const { theme, toggleTheme } = useTheme();
   return (
-    <main className="min-h-screen w-full relative overflow-hidden flex items-center justify-center p-5 bg-paper text-ink">
+    <main className="min-h-screen w-full relative overflow-hidden flex items-center justify-center p-4 sm:p-5 bg-paper text-ink">
       <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
       <div className="absolute inset-0 bg-pitch mix-blend-multiply opacity-90" />
       <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/40 to-void/80" />

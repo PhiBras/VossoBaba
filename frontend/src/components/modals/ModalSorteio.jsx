@@ -41,16 +41,16 @@ export default function ModalSorteio({ open, match, onClose }) {
   };
 
   const team = (name, label, color) => (
-    <div key={name}>
-      <div className="flex items-center justify-between gap-2">
-        <p className={`font-display text-xs ${color}`}>{label}</p>
-        <span className="text-[10px] text-inksoft">Fair Play médio {teams[name].players.length
+    <div key={name} className="rounded-xl border border-line bg-paperdim p-4">
+      <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
+        <p className={`font-display text-sm tracking-wide ${color}`}>{label}</p>
+        <span className="text-[10px] text-inksoft text-right">Fair Play médio {teams[name].players.length
           ? (teams[name].fair_play_sum / teams[name].players.length).toFixed(2)
           : '—'}</span>
       </div>
-      <div className="mt-2 space-y-1">
+      <div className="mt-3 space-y-2">
         {teams[name].players.map((player) => (
-          <div key={player.user_id} className="bg-paperdim rounded-lg px-3 py-2 text-xs flex justify-between gap-2">
+          <div key={player.user_id} className="bg-surface border border-line rounded-lg px-3 py-2.5 text-xs flex justify-between gap-2">
             <span>{player.name}</span>
             <span className="text-inksoft">{player.position}</span>
           </div>
@@ -62,7 +62,7 @@ export default function ModalSorteio({ open, match, onClose }) {
 
   return (
     <Modal open={open} onClose={onClose} eyebrow="SORTEIO AUTOMÁTICO" title="Times equilibrados">
-      <div className="p-6">
+      <div className="p-6 sm:p-7">
         {loading ? <p className="text-sm text-inksoft">Carregando times…</p> : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {team('verde', 'TIME VERDE', 'text-pitch')}
@@ -71,7 +71,7 @@ export default function ModalSorteio({ open, match, onClose }) {
         )}
         {match?.status === 'confirmado' && (
           <button onClick={sortTeams} disabled={sorting || loading}
-            className="mt-5 w-full bg-pitch text-mist font-display text-sm py-3 rounded-xl disabled:opacity-50">
+            className="mt-5 w-full bg-pitch hover:bg-pitchlight text-mist font-display tracking-widest text-sm py-3.5 rounded-xl disabled:opacity-50 transition">
             {sorting ? 'SORTEANDO…' : hasTeams ? 'SORTEAR NOVAMENTE' : 'SORTEAR TIMES'}
           </button>
         )}

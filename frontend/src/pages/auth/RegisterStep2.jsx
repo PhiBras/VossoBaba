@@ -70,17 +70,17 @@ export default function RegisterStep2() {
 
   return (
     <AuthLayout>
-      <div className="bg-surface rounded-2xl border border-line p-7 shadow-2xl card">
+      <div className="bg-surface rounded-2xl border border-line p-6 sm:p-7 shadow-2xl card">
         <p className="font-display text-xs tracking-widest text-pitch mb-1">CADASTRO · ETAPA 2 DE 2</p>
         <h1 className="font-display text-2xl text-ink mb-5">Validar identidade</h1>
         <form onSubmit={submit} className="space-y-4 text-sm">
           <label className="block">
             <span className="block text-xs text-inksoft mb-1.5">CPF</span>
-            <input value={cpf} onChange={(event) => setCpf(maskCpfInput(event.target.value))} maxLength={14} required className="w-full bg-paperdim rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-pitch/30" />
+            <input value={cpf} onChange={(event) => setCpf(maskCpfInput(event.target.value))} maxLength={14} required className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-pitch/30" />
           </label>
           <label className="block">
             <span className="block text-xs text-inksoft mb-1.5">Posição preferida</span>
-            <select value={position} onChange={(event) => setPosition(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5 outline-none">
+            <select value={position} onChange={(event) => setPosition(event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink outline-none">
               {Object.entries(positionsByModality).map(([modality, options]) => <optgroup key={modality} label={modalityLabels[modality]}>{options.map((option) => <option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}
               <optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option) => <option key={option}>{option}</option>)}</optgroup>
             </select>
@@ -97,7 +97,7 @@ export default function RegisterStep2() {
           {error && <p className="text-xs text-rust bg-rusttint rounded-xl px-3 py-2">{error}</p>}
           <div className="flex gap-3">
             <button type="button" onClick={() => navigate('/cadastro')} className="flex-1 bg-paperdim text-ink font-display text-sm py-3 rounded-xl">VOLTAR</button>
-            <button type="submit" className="flex-[2] bg-pitch text-mist font-display text-sm py-3 rounded-xl">CRIAR CONTA</button>
+            <button type="submit" className="flex-[2] bg-pitch hover:bg-pitchlight text-mist font-display tracking-wide text-sm py-3 rounded-xl transition">CRIAR CONTA</button>
           </div>
         </form>
       </div>

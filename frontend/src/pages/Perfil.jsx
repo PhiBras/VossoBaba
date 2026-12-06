@@ -92,8 +92,9 @@ export default function Perfil() {
 
   const displayName = user?.name || name || 'Jogador';
   return <AppLayout>
-    <section className="bg-pitch text-mist">
-      <div className="max-w-6xl mx-auto px-5 py-10 flex gap-6 items-start">
+    <section className="bg-pitch text-mist relative overflow-hidden">
+      <div className="absolute inset-0 turf-dots opacity-30"/>
+      <div className="relative max-w-6xl mx-auto px-5 py-10 flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
         <div className="relative w-16 h-16 shrink-0">
           {user?.avatar_url ? <img src={user.avatar_url} alt="Foto do perfil" className="w-16 h-16 rounded-full object-cover"/> : <div className="w-16 h-16 rounded-full bg-amber text-void flex items-center justify-center font-display">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
           <label className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-mist text-pitch flex items-center justify-center cursor-pointer" title="Enviar foto">
@@ -101,14 +102,14 @@ export default function Perfil() {
           </label>
         </div>
         <div>
-          <h1 className="font-display text-2xl">{displayName}</h1>
+          <h1 className="font-display text-3xl tracking-wide">{displayName}</h1>
           <p className="text-xs text-mist/80 mt-1">Posição preferida: {position}</p>
-          <div className="flex gap-5 text-xs mt-3">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs mt-3">
             <span>Fair Play <b>{stats?.fair_play_avg?.toFixed(1) ?? '—'}</b></span>
             <span>Assiduidade <b>{stats ? `${(stats.attendance_score * 20).toFixed(0)}%` : '—'}</b></span>
             <span>{stats?.games_played ?? '—'} babas</span>
           </div>
-          <div className="flex gap-2 mt-3 text-[11px] flex-wrap">
+          <div className="flex gap-2 mt-4 text-[11px] flex-wrap">
             <span className="bg-mist/15 px-2.5 py-1 rounded-full flex gap-1"><Check className="w-3 h-3"/>{user?.cpf ? `CPF ${user.cpf}` : 'CPF não informado'}</span>
             <span className="bg-mist/15 px-2.5 py-1 rounded-full flex gap-1"><Check className="w-3 h-3"/>{user?.phone_verified ? 'Telefone verificado' : 'Telefone não verificado'}</span>
             {stats?.vip_pro && !stats?.badges?.some((badge) => badge.code === 'vip_pro') && <span className="bg-amber text-void px-2.5 py-1 rounded-full font-semibold">VIP PRO</span>}
@@ -118,14 +119,14 @@ export default function Perfil() {
       </div>
     </section>
     <section className="max-w-2xl mx-auto px-5 py-10 space-y-6">
-      <form onSubmit={submit} className="bg-surface border border-line rounded-2xl p-7 card space-y-5">
+      <form onSubmit={submit} className="bg-surface border border-line rounded-2xl p-5 sm:p-7 card space-y-5">
         <p className="font-display text-sm tracking-widest">EDITAR PERFIL</p>
         {loading || isUserLoading ? <p className="text-sm text-inksoft">Carregando perfil…</p> : <>
           <div className="grid sm:grid-cols-2 gap-4">
-            <label className="text-xs text-inksoft">Nome<input required value={name} onChange={(e)=>setName(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label>
-            <label className="text-xs text-inksoft">Posição<select value={position} onChange={(e)=>setPosition(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink">{Object.entries(positionsByModality).map(([modality, options])=><optgroup key={modality} label={modalityLabels[modality]}>{options.map((option)=><option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}<optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option)=><option key={option}>{option}</option>)}</optgroup></select></label>
-            <label className="text-xs text-inksoft">Chave Pix<input value={pix} onChange={(e)=>setPix(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label>
-            <label className="text-xs text-inksoft">Nível<select value={level} onChange={(e)=>setLevel(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"><option>Intermediário</option><option>Avançado</option><option>Iniciante</option></select></label>
+            <label className="text-xs text-inksoft">Nome<input required value={name} onChange={(e)=>setName(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
+            <label className="text-xs text-inksoft">Posição<select value={position} onChange={(e)=>setPosition(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30">{Object.entries(positionsByModality).map(([modality, options])=><optgroup key={modality} label={modalityLabels[modality]}>{options.map((option)=><option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}<optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option)=><option key={option}>{option}</option>)}</optgroup></select></label>
+            <label className="text-xs text-inksoft">Chave Pix<input value={pix} onChange={(e)=>setPix(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
+            <label className="text-xs text-inksoft">Nível<select value={level} onChange={(e)=>setLevel(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"><option>Intermediário</option><option>Avançado</option><option>Iniciante</option></select></label>
           </div>
           <button disabled={saving} className="bg-pitch text-mist font-display text-xs px-6 py-3 rounded-xl disabled:opacity-50">{saving?'SALVANDO…':'SALVAR ALTERAÇÕES'}</button>
         </>}

@@ -63,30 +63,30 @@ export default function MatchCheckinPanel({ match, onPay, onRefresh }) {
   if (isOrganizer) {
     const players = (match.players || []).filter((player) => ['confirmado', 'presente'].includes(player.status));
     const presentCount = players.filter((player) => player.status === 'presente').length;
-    return <div className="mt-4 space-y-3 rounded-xl bg-paperdim p-3 text-ink">
+    return <div className="mt-4 space-y-3 rounded-2xl border border-line bg-paperdim p-4 text-ink">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold">CHECK-IN DOS JOGADORES</p>
+        <p className="font-display text-xs tracking-widest text-ink">CHECK-IN DOS JOGADORES</p>
         <p className="text-xs text-inksoft">{presentCount} de {players.length} presentes</p>
       </div>
       <div className="flex gap-2">
         <input aria-label={`Token de check-in ${match.title}`} value={token}
           onChange={(event) => setToken(event.target.value)} placeholder="Digite o token"
-          className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-inksoft" />
+          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-inksoft focus:outline-none focus:ring-2 focus:ring-pitch/30" />
         <button type="button" onClick={() => submitCheckin(token)} disabled={!token.trim() || busy}
-          className="rounded-lg bg-pitch px-3 text-xs text-mist disabled:opacity-50">Validar</button>
+          className="rounded-full bg-pitch px-4 text-xs font-display tracking-wide text-mist disabled:opacity-50">Validar</button>
       </div>
       <button type="button" onClick={() => setScannerOpen(true)}
-        className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs text-ink">
+        className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-display tracking-wide text-ink hover:border-pitch transition">
         Ler QR com a câmera
       </button>
       {players.length ? <div className="divide-y divide-line">
         {players.map((player) => <div key={player.id} className="flex items-center justify-between gap-3 py-2">
           <div className="min-w-0">
-            <p className="truncate text-xs font-medium">{player.name}</p>
+            <p className="truncate text-xs font-semibold">{player.name}</p>
             <p className="text-[10px] text-inksoft">{player.position} · {player.status === 'presente' ? 'Presente' : 'Aguardando'}</p>
           </div>
           {player.status === 'confirmado' && <button type="button" onClick={() => submitCheckin({ match_player_id: player.id })} disabled={busy}
-            className="shrink-0 rounded-lg bg-pitch px-3 py-2 text-[10px] text-mist disabled:opacity-50">Marcar presença</button>}
+            className="shrink-0 rounded-full bg-pitch px-4 py-2 text-[10px] font-display tracking-wide text-mist disabled:opacity-50">Marcar presença</button>}
         </div>)}
       </div> : <p className="text-xs text-inksoft">Nenhum jogador confirmado para check-in.</p>}
       <ModalCheckinScanner open={scannerOpen} onClose={() => setScannerOpen(false)} onDetected={submitCheckin} />
@@ -94,13 +94,13 @@ export default function MatchCheckinPanel({ match, onPay, onRefresh }) {
   }
 
   if (match.myStatus === 'pendente_pagamento') {
-    return <div className="mt-4 rounded-xl bg-ambertint p-3 text-xs text-ink">
+    return <div className="mt-4 rounded-xl border border-amber/20 bg-ambertint p-4 text-xs text-ink">
       <p>Pague a vaga para liberar seu QR de check-in.</p>
-      <button type="button" onClick={onPay} className="mt-2 rounded-lg bg-amber px-4 py-2 text-[10px] font-display text-void">PAGAR AGORA</button>
+      <button type="button" onClick={onPay} className="mt-3 rounded-full bg-amber px-5 py-2.5 text-[10px] font-display tracking-widest text-void">PAGAR AGORA</button>
     </div>;
   }
   if (match.myStatus === 'lista_espera') {
-    return <p className="mt-4 rounded-xl bg-paperdim p-3 text-xs text-ink">Você está na fila de espera.</p>;
+    return <p className="mt-4 rounded-xl border border-line bg-paperdim p-4 text-xs text-ink">Você está na fila de espera.</p>;
   }
   if (!playerCheckinAvailable) return null;
 
@@ -110,8 +110,8 @@ export default function MatchCheckinPanel({ match, onPay, onRefresh }) {
     : now < opensAt ? `Abre em ${formatCountdown(opensAt - now)}`
       : now <= closesAt ? `Check-in aberto até ${formatTime(checkin.closes_at)}`
         : 'Encerrado';
-  return <div className="mt-4 rounded-xl bg-paperdim p-4 text-center text-ink">
-    <p className="text-xs font-semibold">QR DE CHECK-IN</p>
+  return <div className="mt-4 rounded-2xl border border-line bg-paperdim p-5 text-center text-ink card">
+    <p className="font-display text-xs tracking-widest">QR DE CHECK-IN</p>
     {checkin && <div className="mx-auto mt-3 w-fit rounded-xl bg-white p-3">
       <QRCodeSVG value={checkin.checkin_token} size={200} />
     </div>}

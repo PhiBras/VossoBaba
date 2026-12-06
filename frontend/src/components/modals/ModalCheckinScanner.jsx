@@ -55,9 +55,9 @@ export default function ModalCheckinScanner({ open, onClose, onDetected }) {
   }, [open, scannerId, showToast]);
 
   return <Modal open={open} onClose={onClose} title="Ler QR de check-in">
-    <div className="p-5">
-      <div id={scannerId} className="text-ink" />
-      <p className="mt-3 text-xs text-inksoft">Aponte a câmera para o QR do jogador. Você também pode digitar o token.</p>
+    <div className="p-5 sm:p-6">
+      <div id={scannerId} className="overflow-hidden rounded-xl border border-line bg-paperdim p-2 text-ink" />
+      <p className="mt-4 text-xs text-inksoft leading-relaxed">Aponte a câmera para o QR do jogador. Você também pode digitar o token.</p>
     </div>
   </Modal>;
 }
