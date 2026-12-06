@@ -1,4 +1,5 @@
 import { supabase } from '../config/supabase.js';
+import { calculateRankingPoints } from '../utils/rankingPoints.js';
 
 function throwOnError(error) {
   if (error) throw error;
@@ -6,16 +7,17 @@ function throwOnError(error) {
 
 export async function getLocalRanking() {
   const { data, error } = await supabase.from('users')
-    .select('id,name,preferred_position,engagement_points,games_played')
+    .select('id,name,preferred_position,engagement_points,games_played,fair_play_avg,fair_play_count,strikes_total')
     .is('deleted_at', null)
-    .order('engagement_points', { ascending: false })
-    .limit(10);
   throwOnError(error);
-  return (data || []).map((user, index) => ({
-    rank: index + 1,
-    name: user.name,
-    preferred_position: user.preferred_position,
-    engagement_points: Number(user.engagement_points || 0),
-    games_played: Number(user.games_played || 0)
-  }));
+  return (data || [])
+    .map((user) => ({
+      name: user.name,
+      preferred_position: user.preferred_position,
+      points: calculateRankingPoints(user),
+      fair_play_avg: Number(user.fair_play_avg || 0)
+    }))
+    .sort((a, b) => b.points - a.points || b.fair_play_avg - a.fair_play_avg)
+    .slice(0, 10)
+    .map(({ fair_play_avg, ...user }, index) => ({ rank: index + 1, ...user }));
 }

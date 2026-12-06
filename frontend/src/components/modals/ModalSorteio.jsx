@@ -44,7 +44,9 @@ export default function ModalSorteio({ open, match, onClose }) {
     <div key={name}>
       <div className="flex items-center justify-between gap-2">
         <p className={`font-display text-xs ${color}`}>{label}</p>
-        <span className="text-[10px] text-inksoft">Fair Play {teams[name].fair_play_sum.toFixed(2)}</span>
+        <span className="text-[10px] text-inksoft">Fair Play médio {teams[name].players.length
+          ? (teams[name].fair_play_sum / teams[name].players.length).toFixed(2)
+          : '—'}</span>
       </div>
       <div className="mt-2 space-y-1">
         {teams[name].players.map((player) => (

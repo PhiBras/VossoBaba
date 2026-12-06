@@ -20,7 +20,7 @@ app.set('trust proxy', 1);
 app.use(helmet());
 
 const allowedOrigins = new Set(
-  env.FRONTEND_URL.split(',').map((origin) => origin.trim()).filter(Boolean)
+  env.FRONTEND_URL.split(',').map((origin) => origin.trim().replace(/\/+$/, '')).filter(Boolean)
 );
 if (env.NODE_ENV !== 'production') {
   allowedOrigins.add('http://localhost:5173');

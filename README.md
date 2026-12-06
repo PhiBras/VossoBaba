@@ -1,79 +1,40 @@
 # VossoBaba
 
-Plataforma web para reservar quadras, organizar babas de futebol amador, dividir custos por Pix e reforçar a reputação dos jogadores.
-
-## Estrutura atual
-
-- `index(2).html`: protótipo visual estático, somente referência.
-- `backend/`: API Express com configuração Supabase e base de segurança.
+Aplicação para reservar quadras, organizar partidas de futebol amador, dividir custos via Pix e acompanhar presença e reputação.
+## Estrutura
+- `backend/`: API Express, Supabase, autenticação e pagamentos.
 - `frontend/`: aplicação React + Vite.
-- `backend/sql/`: schema PostgreSQL e políticas RLS/Storage.
-- `docs/`: decisões e testes da implementação.
-
-## Pré-requisitos
-
-- Node.js 20+
-- Projeto no Supabase
-- Conta no Mercado Pago somente nas fases de pagamento
-
-## Configuração inicial
-
-1. No Supabase, abra SQL Editor.
-2. Execute todo o conteúdo de `backend/sql/001_schema.sql`.
-3. Execute todo o conteúdo de `backend/sql/002_storage_and_rls.sql`.
-4. Em Project Settings → API, copie a Project URL e a chave `service_role`.
-5. Copie `backend/.env.example` para `backend/.env` e preencha os valores reais.
-6. Não faça commit de `.env` e nunca exponha a `service_role` no frontend.
-
+- `backend/sql/`: schema, RLS e configuração de storage.
+## Rodar localmente
+Backend, em um terminal:
 ```powershell
 cd backend
 npm.cmd install
 npm.cmd run dev
 ```
-
-API:
-
-- `GET /health`
-- `GET /api/test/supabase`
-- `GET /api/test/auth-protected` com `Authorization: Bearer <JWT>`
-
-## Fase 1 concluída
-
-Nesta fase existem a estrutura do monorepo, o schema completo, RLS e buckets públicos, configuração do Express, utilidades, middlewares, validação e documentação inicial.
-
-## Fase 2 — Autenticação
-
-O backend oferece cadastro tradicional, login com e-mail/telefone, Google Identity Services, recuperação de senha e completar perfil.
-
-### Configurar Google
-
-1. Crie um OAuth 2.0 Client ID do tipo Web application no Google Cloud Console.
-2. Adicione `http://localhost:5173` em Authorized JavaScript origins.
-3. Em produção, adicione a URL HTTPS da Vercel.
-4. Configure o mesmo Client ID em `GOOGLE_CLIENT_ID` no backend e `VITE_GOOGLE_CLIENT_ID` no frontend.
-
-### Executar
-
+Frontend, em outro terminal:
 ```powershell
-cd backend
-npm.cmd run dev
-
-cd ../frontend
+cd frontend
 npm.cmd install
 npm.cmd run dev
 ```
+## Variáveis de ambiente
+- Backend: `backend/.env.example` — `NODE_ENV`, `PORT`, `FRONTEND_URL`, `APP_PUBLIC_URL`, `API_PUBLIC_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_AVATARS_BUCKET`, `SUPABASE_VENUES_BUCKET`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_ROUNDS`, `GOOGLE_CLIENT_ID`, `MP_ACCESS_TOKEN`, `MP_PUBLIC_KEY`, `MP_WEBHOOK_SECRET`, `MP_TEST_PAYER_EMAIL`, `PAYMENTS_MODE`, `DEMO_MODE`, `SANDBOX_TOOLS`, `CONFIRM_THRESHOLD_PCT`, `CONFIRM_DEADLINE_HOURS`, `CHECKIN_OPENS_MINUTES_BEFORE`, `CHECKIN_CLOSES_MINUTES_BEFORE`, `PIX_EXPIRATION_MINUTES`, `WAITLIST_PAYMENT_MINUTES`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
+- Frontend: `frontend/.env.example` — `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID`, `VITE_MP_PUBLIC_KEY`, `VITE_SANDBOX_TOOLS`.
 
-## Fase 3 — Interface completa
+## Deploy em 5 passos
+1. Supabase: execute os SQLs de `backend/sql/` e mantenha a chave service role apenas no backend.
+2. Render: conecte o repositório, use `backend/render.yaml`, configure as variáveis do backend e confirme `/health`.
+3. Vercel: defina `frontend/` como raiz, configure as variáveis do frontend e faça o deploy.
+4. Google OAuth: cadastre a origem local e a origem Vercel no cliente Web; configure o mesmo Client ID nos dois serviços.
+5. Mercado Pago: configure o webhook de Orders para `API_PUBLIC_URL/api/webhooks/mercadopago` e preencha `MP_WEBHOOK_SECRET`.
 
-A interface React utiliza mocks isolados atrás dos componentes da Fase 3. Todas as telas principais e modais estão disponíveis nas rotas `/reservar`, `/montar-time`, `/confianca`, `/meus-babas`, `/perfil`, `/anfitriao/cadastrar` e `/avaliar/:matchId`.
-
-## Fase 4 — Parte 1: locais
-
-Os endpoints públicos `GET /api/venues` e `GET /api/venues/:id` fornecem os locais ativos com fotos e horários; filtros aceitos: `q`, `floor_type`, `category` e `amenities`. Cadastro exige JWT e aceita `multipart/form-data` com `slots` em JSON e até seis fotos JPEG/PNG/WebP. `GET /api/venues/mine`, `PATCH` e `DELETE` são restritos ao dono.
-
-Para inserir/sincronizar os cinco locais de demonstração de Salvador sem duplicá-los:
-
-```powershell
-cd backend
-npm.cmd run seed
-```
+## Checklist de demonstração
+1. Criar uma conta e entrar.
+2. Completar perfil e enviar avatar.
+3. Consultar quadras, fotos e horários.
+4. Criar uma partida e conferir rateio e posições.
+5. Entrar na partida e concluir o pagamento Sandbox.
+6. Validar QR e check-in do jogador pelo organizador.
+7. Finalizar a partida, avaliar jogadores/local e conferir reputação.
+8. Conferir ranking local em desktop e celular.

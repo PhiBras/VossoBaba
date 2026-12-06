@@ -11,3 +11,63 @@ services:
         value: 20
       - key: NODE_ENV
         value: production
+      - key: PORT
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: APP_PUBLIC_URL
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_AVATARS_BUCKET
+        sync: false
+      - key: SUPABASE_VENUES_BUCKET
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        sync: false
+      - key: BCRYPT_ROUNDS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: MP_PUBLIC_KEY
+        sync: false
+      - key: MP_WEBHOOK_SECRET
+        sync: false
+      - key: MP_TEST_PAYER_EMAIL
+        sync: false
+      - key: PAYMENTS_MODE
+        sync: false
+      - key: DEMO_MODE
+        sync: false
+      - key: SANDBOX_TOOLS
+        sync: false
+      - key: CONFIRM_THRESHOLD_PCT
+        sync: false
+      - key: CONFIRM_DEADLINE_HOURS
+        sync: false
+      - key: CHECKIN_OPENS_MINUTES_BEFORE
+        sync: false
+      - key: CHECKIN_CLOSES_MINUTES_BEFORE
+        sync: false
+      - key: PIX_EXPIRATION_MINUTES
+        sync: false
+      - key: WAITLIST_PAYMENT_MINUTES
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
