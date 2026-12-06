@@ -38,7 +38,7 @@ export default function ModalCreateMatch({ open, onClose, onCreate }) {
     title: '',
     venueId: '',
     modality: 'society',
-    date: '',
+    date: localDateString(new Date()),
     slotId: '',
     startsTime: '',
     endsTime: '',
@@ -63,6 +63,7 @@ export default function ModalCreateMatch({ open, onClose, onCreate }) {
   useEffect(() => {
     if (!open) return;
     setCreatedMatch(null);
+    setForm((current) => ({ ...current, date: localDateString(new Date()) }));
     listVenues().then(setVenues).catch((error) => showToast(error.message));
   }, [open, showToast]);
 
@@ -105,7 +106,10 @@ export default function ModalCreateMatch({ open, onClose, onCreate }) {
   const submit = async (event) => {
     event.preventDefault();
     const maxPlayers = Number(form.maxPlayers);
-    if (!form.date || form.date < minDate || form.date > maxDate) {
+    const currentYear = new Date().getFullYear();
+    const selectedYear = Number(form.date.slice(0, 4));
+    if (!form.date || selectedYear < currentYear || selectedYear > currentYear + 1 ||
+      form.date < minDate || form.date > maxDate) {
       showToast('Escolha uma data entre hoje e o próximo ano.');
       return;
     }
@@ -169,8 +173,8 @@ export default function ModalCreateMatch({ open, onClose, onCreate }) {
   };
 
   return <Modal open={open} onClose={onClose} title="Criar baba" maxWidth="max-w-2xl">
-    {createdMatch?.inviteCode ? <div className="p-6 space-y-4"><p className="text-sm">Compartilhe este código com os convidados:</p><code className="block rounded-xl bg-paperdim p-4 text-center text-lg font-bold tracking-widest">{createdMatch.inviteCode}</code><button onClick={copyInvite} className="w-full bg-pitch text-mist font-display text-sm py-3 rounded-xl">COPIAR CÓDIGO</button><button onClick={onClose} className="w-full bg-paperdim text-ink font-display text-sm py-3 rounded-xl">FECHAR</button></div> : <form onSubmit={submit} className="p-6 space-y-5 text-sm">
-      <label className="block"><span className="font-display text-xs tracking-wide">(1) Local e modalidade</span><p className="mt-1 text-[11px] text-inksoft">Escolha onde e qual tipo de jogo será organizado.</p><input required minLength="3" maxLength="120" placeholder="Nome do baba" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} className="mt-2 w-full bg-paperdim rounded-xl px-3 py-2.5"/><div className="grid sm:grid-cols-2 gap-3 mt-2"><select value={form.venueId} onChange={(event) => changeVenue(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5"><option value="">Local a combinar</option>{venues.map((venue) => <option key={venue.id} value={venue.id}>{venue.name}</option>)}</select><select value={form.modality} onChange={(event) => changeModality(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5">{Object.entries(modalityLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div></label>
+    {createdMatch?.inviteCode ? <div className="p-6 space-y-4"><p className="text-sm">Compartilhe este código com os convidados:</p><code className="block rounded-xl bg-paperdim p-4 text-center text-lg font-bold tracking-widest">{createdMatch.inviteCode}</code><button onClick={copyInvite} className="w-full bg-pitch text-mist font-display text-sm py-3 rounded-xl">COPIAR CÓDIGO</button><button onClick={onClose} className="w-full bg-paperdim text-ink font-display text-sm py-3 rounded-xl">FECHAR</button></div>     : <form onSubmit={submit} className="max-h-[80vh] overflow-y-auto p-6 space-y-7 text-sm [&_label>span:first-child]:text-sm [&_label>span:first-child]:text-ink [&_h3]:text-sm [&_h3]:text-ink">
+         <label className="block"><span className="font-display text-sm text-ink tracking-wide">(1) Local e modalidade</span><p className="mt-1 text-[11px] text-inksoft">Escolha onde e qual tipo de jogo será organizado.</p><input required minLength="3" maxLength="120" placeholder="Nome do baba" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} className="mt-2 w-full bg-paperdim rounded-xl px-3 py-2.5"/><div className="grid sm:grid-cols-2 gap-3 mt-2"><select value={form.venueId} onChange={(event) => changeVenue(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5"><option value="">Local a combinar</option>{venues.map((venue) => <option key={venue.id} value={venue.id}>{venue.name}</option>)}</select><select value={form.modality} onChange={(event) => changeModality(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5">{Object.entries(modalityLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div></label>
 
       <label className="block"><span className="font-display text-xs tracking-wide">(2) Quando</span><p className="mt-1 text-[11px] text-inksoft">A data deve estar entre hoje e o próximo ano; escolha um horário cadastrado ou informe outro.</p><div className="grid sm:grid-cols-2 gap-3 mt-2"><input type="date" min={minDate} max={maxDate} value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} required className="w-full bg-paperdim rounded-xl px-3 py-2.5"/><select value={form.slotId} onChange={(event) => changeSlot(event.target.value)} className="w-full bg-paperdim rounded-xl px-3 py-2.5"><option value="">Escolher horário</option>{slots.map((slot) => <option key={slot.id} value={slot.id}>{slot.label}</option>)}<option value="outro">Outro horário</option></select></div>{form.slotId === 'outro' && <div className="grid sm:grid-cols-2 gap-3 mt-3"><label className="text-xs text-inksoft">Início<input type="time" value={form.startsTime} onChange={(event) => setForm({ ...form, startsTime: event.target.value })} required className="mt-1 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label><label className="text-xs text-inksoft">Fim<input type="time" value={form.endsTime} onChange={(event) => setForm({ ...form, endsTime: event.target.value })} required className="mt-1 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label></div>}{selectedSlot && <p className="mt-2 text-xs text-pitch">Início {form.startsTime} · Fim {form.endsTime} · Valor sugerido {formatBRL(selectedSlot.priceCents)}</p>}</label>
 
@@ -181,7 +185,7 @@ export default function ModalCreateMatch({ open, onClose, onCreate }) {
       <section><h3 className="font-display text-xs tracking-wide">(5) Privacidade</h3><p className="mt-1 text-[11px] text-inksoft">Escolha como os jogadores poderão participar.</p><div className="grid sm:grid-cols-2 gap-2 mt-2">{privacyOptions.map(([value, title, description]) => <button key={value} type="button" onClick={() => setForm({ ...form, privacy: value })} className={`text-left border rounded-xl p-3 ${form.privacy === value ? 'border-pitch bg-pitchtint' : 'border-line bg-surface'}`}><span className="block text-xs font-semibold">{title}</span><span className="block mt-1 text-[11px] text-inksoft">{description}</span></button>)}</div>{form.privacy === 'nota_minima' && <label className="block mt-3 text-xs text-inksoft">Nota Fair Play mínima<input type="number" min="0" max="5" step="0.1" value={form.minFairPlay} onChange={(event) => setForm({ ...form, minFairPlay: event.target.value })} className="mt-1 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label>}{form.privacy === 'regras_proprias' && <label className="block mt-3 text-xs text-inksoft">Regras próprias (até 500 caracteres)<textarea maxLength={500} required value={form.customRules} onChange={(event) => setForm({ ...form, customRules: event.target.value })} className="mt-1 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label>}</section>
 
       <label className="flex gap-2 bg-pitchtint rounded-xl p-3"><input type="checkbox" checked={form.isRecurring} onChange={(event) => setForm({ ...form, isRecurring: event.target.checked })}/><span className="text-xs"><b>Repetir toda semana</b><br/><span className="text-inksoft">A recorrência será registrada no baba.</span></span></label>
-      <button disabled={saving || distributed > Number(form.maxPlayers)} type="submit" className="w-full bg-pitch text-mist font-display text-sm py-3.5 rounded-xl disabled:opacity-50">{saving ? 'PUBLICANDO…' : 'PUBLICAR BABA'}</button>
+      <div className="sticky bottom-0 z-10 bg-surface pt-3 pb-1"><button disabled={saving || distributed > Number(form.maxPlayers)} type="submit" className="w-full bg-pitch text-mist font-display text-sm py-3.5 rounded-xl disabled:opacity-50">{saving ? 'PUBLICANDO…' : 'PUBLICAR BABA'}</button></div>
     </form>}
   </Modal>;
 }

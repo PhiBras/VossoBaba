@@ -14,8 +14,8 @@ const demoVenues = [
     maps_url: 'https://www.google.com/maps/search/?api=1&query=-12.9634552,-38.4876251&query_place_id=ChIJ3dLicCsFFgcRWZe2t1GCZGk',
     rating_avg: 4.5,
     photos: [
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk29NWtJhPOhLYrRQfbWzKRFGPmRKon0CHXt_RdMTOGx454mXBG42OVtHcRUbhMhlb8gza7XB0ElV6uaFBB-SHSCzMy5KfwVVO90qZQO9NaO5Q4JNXU3vnZ1TzK2s3G5OZN9pHh=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn_TNYqldnab2WKjb-5zMOsJ1ukV_4xhoIYhpW2w301wM1R9E5V2EdECZfydlAjTpR8gZujUBpdGkV-RZSU1Otz_82QitsZeNCu8qtqzeptBS4f6juMmcTZllba2RXvVYZkdooB=w1200-h900-k-no'
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=entropy',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=center'
     ],
     slots: [
       { label: '18h – 19h', price_cents: 16000, kind: 'normal', start_time: '18:00', end_time: '19:00' },
@@ -35,9 +35,9 @@ const demoVenues = [
     maps_url: 'https://www.google.com/maps/search/?api=1&query=-12.971881,-38.4135059&query_place_id=ChIJWeXdL6wbFgcRNA1IJcHWP8s',
     rating_avg: 4.9,
     photos: [
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlHGqxNv9TCRsKFMLgImzF66auDUPWB3n3mjxMJ9WgjiJbzr-hTd7egOJKTdqRyPxP7COkR_9zpDhnn32BYZx4UgxqpQQTkh8Dn7TRTW5H4-nQ6vna4z9JUWeK8QoPu7il18TlAcA=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnkgngLfwDEcpTvdmhWicWjmoI2BVilgV0Gd3xZm3NjUDIuqaap3y2Ia5QjO2IfD5oB0pQoaj8LSGXn4o3O54jK3P1oIoplxN_Jp8OP-eUnd7r5qagInoqv-FSQqDYXViXFkyCc=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmofyyizyLNwzjdUkps5kSq81fEJ-Aj_Cr9rYevBeQIwhUm1tJjjaeWy564YAsT2Fk_ors4El6x11JNeACcyxlrHFRIcdCpjxVWvQkk3nmrNAeE-YxGxQcbU54AvHcvnZ4azWB4=w1200-h900-k-no'
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=entropy',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=center'
     ],
     slots: [
       { label: '17h – 18h', price_cents: 10000, kind: 'ocioso', start_time: '17:00', end_time: '18:00' },
@@ -57,9 +57,9 @@ const demoVenues = [
     maps_url: 'https://www.google.com/maps/search/?api=1&query=-12.970494,-38.4241199&query_place_id=ChIJP4zeyXIbFgcR16-Y2N0kX_0',
     rating_avg: 4.7,
     photos: [
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWk4dS08LDEbCF5-X3xDSmY2VozUFxEATGFGmTAslC85RxoMUOje81uDvH6qI7cd_TgIP0qLdborD7A-6YwpxGRURG1LKpYtnL-7RqG15ODcnsKJ1hd1ASbxhSGPVT904vMqsEC5=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnR31J5GBAPg-h3_cGWRRttHL6kt37qkSRGOjJ9lo0MBvwmseWHJIr1xeazxocgthoGW1QCR9ku8U3gadxQyy3mrDHxK6JU01OkfoZIctrQKdQBPLkEITZc8d-BJaTEwBvBEgZwpQ=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnE7zfafQOYzWt7bgdy6ewaDG7g1dyIRMfFPS5Ha73mbZgmJm8ebiJj-uQWW9NWjPCTer3oNZhVenNQUv2rCm60gCYxUrPj0iy6Q5f3ACEzNizy7FbLH4mkUtFVfsLxtDWI71g=w1200-h900-k-no'
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=entropy',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=center',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80'
     ],
     slots: [
       { label: '18h – 19h', price_cents: 17000, kind: 'normal', start_time: '18:00', end_time: '19:00' },
@@ -79,9 +79,9 @@ const demoVenues = [
     maps_url: 'https://www.google.com/maps/search/?api=1&query=-12.9702464,-38.4742498&query_place_id=ChIJtZt7bKkbFgcRkV0f6h7vNvE',
     rating_avg: 4.4,
     photos: [
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnyVaTLbWYNHoeDNxXOzdtZjM1NFAM0bHIyS7oGOB9NC7I7vfNkSwM7DU5rhrZlJl7FDTl19KU3vRie2gK6363UZu_SCVKeE_ZT4PsXkS-KHWHWpQoBrzlXvUxwgME4cUvaxfzh=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWkzEX-1yGblTnBaC5KP_L92UjkitSFbCn1a5HRfSxbxIIWewOREJeK7wU8fHhf_ttdQKo8ETJSv9bNqVcFICTJ5A3rvALEsguz37cAyDIzjdQthVbZdhIq2N3D3XlLcJMRZzlD86A=w1200-h900-k-no',
-      'https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnWQE6OS9k5H5BezvQAT6GSBTo6QaA0UwyFxPfWWFHQu3OLcDD3Z9Hcvh9b_MWrQgpFvlb-fzAIno6WCDaM6wiUp5VlTQo8jZdIkTH06GRzA0ZbjdTo8hJSRGBE1GynmGJTZ45qNw=w1200-h900-k-no'
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=entropy',
+      'https://images.unsplash.com/photo-1700914299576-fb86d797b37d?auto=format&fit=crop&w=1200&q=80&crop=center'
     ],
     slots: [
       { label: '17h – 18h', price_cents: 9000, kind: 'ocioso', start_time: '17:00', end_time: '18:00' },
