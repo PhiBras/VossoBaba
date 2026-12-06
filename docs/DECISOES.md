@@ -54,3 +54,10 @@ O arquivo `index(2).html` é a referência visual e funcional desta fase. Ele se
 - Webhooks são deduplicados pela chave única do provedor; hold, reembolso e liberação também evitam lançamentos repetidos.
 - Três furos em 30 dias geram bloqueio de sete dias; cada furo reduz um ponto da assiduidade, sem ficar abaixo de zero.
 - Quando o Sandbox não processar reembolsos, o ledger local registra o valor sem afirmar liquidação financeira externa.
+
+## Fase 6 — sorteio e reputação
+
+- O sorteio usa seed reproduzível, alterna jogadores por posição e mantém a diferença de tamanho dos times em no máximo um.
+- Para um único goleiro, ele fica no Verde e o melhor zagueiro disponível ocupa a função de goleiro de linha no Preto.
+- Fair Play usa a média incremental arredondada a duas casas; avaliações e destaques ficam limitados a participantes presentes.
+- Como usuários não possuem cidade no schema atual, o ranking "local" representa o ranking da aplicação, sem expor dados sensíveis.

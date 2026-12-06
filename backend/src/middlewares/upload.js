@@ -8,7 +8,7 @@ const fileFilter = (_req, file, next) => {
   if (!allowed.includes(file.mimetype)) {
     return next(new AppError('INVALID_FILE_TYPE', 'Envie uma imagem JPEG, PNG ou WebP.', 422));
   }
-  next();
+  next(null, true);
 };
 
 export const uploadAvatar = multer({

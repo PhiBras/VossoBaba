@@ -47,7 +47,7 @@ export default function MatchCheckinPanel({ match, onPay, onRefresh }) {
     try {
       await checkinPlayer(match.id, typeof value === 'string'
         ? { token: value }
-        : { match_player_id: value });
+        : value );
       showToast('Presença confirmada.');
       setToken('');
       setScannerOpen(false);
@@ -85,7 +85,7 @@ export default function MatchCheckinPanel({ match, onPay, onRefresh }) {
             <p className="truncate text-xs font-medium">{player.name}</p>
             <p className="text-[10px] text-inksoft">{player.position} · {player.status === 'presente' ? 'Presente' : 'Aguardando'}</p>
           </div>
-          {player.status === 'confirmado' && <button type="button" onClick={() => submitCheckin(player.id)} disabled={busy}
+          {player.status === 'confirmado' && <button type="button" onClick={() => submitCheckin({ match_player_id: player.id })} disabled={busy}
             className="shrink-0 rounded-lg bg-pitch px-3 py-2 text-[10px] text-mist disabled:opacity-50">Marcar presença</button>}
         </div>)}
       </div> : <p className="text-xs text-inksoft">Nenhum jogador confirmado para check-in.</p>}

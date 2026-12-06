@@ -10,6 +10,7 @@ import { matchRoutes } from './routes/matchRoutes.js';
 import { userRoutes } from './routes/userRoutes.js';
 import { paymentRoutes } from './routes/paymentRoutes.js';
 import { webhookRoutes } from './routes/webhookRoutes.js';
+import { rankingRoutes } from './routes/rankingRoutes.js';
 import { globalRateLimit } from './middlewares/rateLimit.js';
 import { errorHandler, notFound } from './middlewares/errorHandler.js';
 
@@ -49,6 +50,7 @@ app.use('/api/matches', matchRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/webhooks', webhookRoutes);
+app.use('/api/rankings', rankingRoutes);
 app.use(routes);
 app.use(notFound);
 app.use(errorHandler);

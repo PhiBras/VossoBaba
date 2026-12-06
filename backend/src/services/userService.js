@@ -42,17 +42,26 @@ export async function updateAvatar(userId, file) {
 
 export async function getStats(userId) {
   const { data: user, error: userError } = await supabase.from('users')
-    .select('fair_play_avg,attendance_score,games_played,strikes_total')
+    .select('fair_play_avg,fair_play_count,attendance_score,games_played,strikes_total')
     .eq('id', userId).maybeSingle();
   throwOnError(userError);
   if (!user) throw new AppError('USER_NOT_FOUND', 'Usuário não encontrado.', 404);
-  const { data: recent, error: recentError } = await supabase.from('match_players')
-    .select('status,match:matches!inner(id,title,starts_at,status,venue:venues(name))')
-    .eq('user_id', userId).in('status', ['confirmado', 'presente', 'furo'])
-    .order('created_at', { ascending: false });
-  throwOnError(recentError);
+  const [recentResult, badgeResult, strikeResult] = await Promise.all([
+    supabase.from('match_players')
+      .select('status,match:matches!inner(id,title,starts_at,status,venue:venues(name))')
+      .eq('user_id', userId).in('status', ['confirmado', 'presente', 'furo'])
+      .order('created_at', { ascending: false }),
+    supabase.from('user_badges').select('code,level,earned_at')
+      .eq('user_id', userId).order('earned_at', { ascending: false }),
+    supabase.from('strikes')
+      .select('id,source,penalty,created_at,match:matches(title,starts_at)')
+      .eq('user_id', userId).order('created_at', { ascending: false }).limit(20)
+  ]);
+  throwOnError(recentResult.error);
+  throwOnError(badgeResult.error);
+  throwOnError(strikeResult.error);
   const attendanceScore = Number(user.attendance_score);
-  const recentMatches = (recent || [])
+  const recentMatches = (recentResult.data || [])
     .filter((entry) => entry.match?.status !== 'cancelado' && new Date(entry.match?.starts_at) <= new Date())
     .sort((a, b) => new Date(b.match.starts_at) - new Date(a.match.starts_at))
     .slice(0, 10)
@@ -62,10 +71,13 @@ export async function getStats(userId) {
     }));
   return {
     fair_play_avg: Number(user.fair_play_avg),
+    fair_play_count: Number(user.fair_play_count || 0),
     attendance_score: attendanceScore,
-    games_played: user.games_played,
-    strikes_total: user.strikes_total,
+    games_played: Number(user.games_played || 0),
+    strikes_total: Number(user.strikes_total || 0),
     vip_pro: user.games_played >= 20 && attendanceScore >= 4.5,
+    badges: badgeResult.data || [],
+    strike_history: strikeResult.data || [],
     recent_matches: recentMatches
   };
 }

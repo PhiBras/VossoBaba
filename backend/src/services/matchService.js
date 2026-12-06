@@ -4,10 +4,11 @@ import { supabase } from '../config/supabase.js';
 import { AppError } from '../utils/errors.js';
 import { calculateRefundPct, splitCents } from '../utils/matchCalculations.js';
 import { calculatePositionSlots } from '../utils/matchSlots.js';
-import { calculateNoShowPenalty } from '../utils/noShowRules.js';
 import { isPositionForModality, legacyPositions, positionsForModality } from '../utils/positions.js';
 import { filterMyMatchRows } from '../utils/myMatches.js';
 import { createPixPayment, refundPaymentForPlayer } from './paymentService.js';
+import { registerNoShow } from './strikeService.js';
+import { grantEligibleBadges } from './ratingService.js';
 
 export { calculateRefundPct, splitCents };
 
@@ -101,7 +102,7 @@ function mapMatch(row, viewerId = null) {
 
 const matchSelect = '*,venue:venues(id,name,neighborhood,address),organizer:users!matches_organizer_id_fkey(id,name,fair_play_avg),match_players(id,user_id,position,status,created_at,user:users(name,avatar_url),payment:payments(id,status,amount_cents,refunded_cents,escrow_status,pix_expires_at,created_at))';
 
-export async function listMatches(filters = {}) {
+export async function listMatches(filters = {}, viewerId = null) {
   let venueIds = [];
   const term = filters.q?.replace(/[,*()%_\\]/g, ' ').trim();
   if (term) {
@@ -123,7 +124,7 @@ export async function listMatches(filters = {}) {
   }
   const { data, error } = await query;
   throwOnError(error);
-  return (data || []).map((row) => mapMatch(row));
+  return (data || []).map((row) => mapMatch(row, viewerId));
 }
 
 export async function listMyMatches(userId) {
@@ -149,12 +150,12 @@ export async function listMyMatches(userId) {
   }));
 }
 
-export async function getMatch(id) {
+export async function getMatch(id, viewerId = null) {
   const { data, error } = await supabase.from('matches').select(matchSelect)
     .eq('id', id).maybeSingle();
   throwOnError(error);
   if (!data) throw new AppError('MATCH_NOT_FOUND', 'Partida não encontrada.', 404);
-  return mapMatch(data);
+  return mapMatch(data, viewerId);
 }
 
 export async function createMatch(userId, payload) {
@@ -469,6 +470,17 @@ async function releasePlayerPayments(matchId, matchPlayerId, organizerId) {
   }
 }
 
+async function syncGamesPlayed(userId, matchId) {
+  const { count, error } = await supabase.from('match_players')
+    .select('match_id,match:matches!inner(status)', { count: 'exact', head: true })
+    .eq('user_id', userId).eq('status', 'presente')
+    .eq('match.status', 'encerrado').neq('match_id', matchId);
+  throwOnError(error);
+  const { error: updateError } = await supabase.from('users')
+    .update({ games_played: (count || 0) + 1 }).eq('id', userId);
+  throwOnError(updateError);
+}
+
 export async function finalizeMatch(matchId, organizerId, now = new Date()) {
   const { data: match, error: matchError } = await supabase.from('matches')
     .select('id,organizer_id,starts_at,status').eq('id', matchId).maybeSingle();
@@ -476,12 +488,15 @@ export async function finalizeMatch(matchId, organizerId, now = new Date()) {
   if (!match || match.organizer_id !== organizerId) {
     throw new AppError('MATCH_NOT_FOUND', 'Partida não encontrada ou você não é o organizador.', 404);
   }
+  if (match.status === 'cancelado') {
+    throw new AppError('MATCH_ALREADY_CLOSED', 'Uma partida cancelada não pode ser finalizada.', 409);
+  }
   if (new Date(match.starts_at) > now) {
     throw new AppError('MATCH_NOT_STARTED', 'A partida só pode ser finalizada após o horário de início.', 409);
   }
   const { data: players, error } = await supabase.from('match_players')
     .select('id,user_id,status').eq('match_id', matchId)
-    .in('status', ['presente', 'confirmado']);
+    .in('status', ['presente', 'confirmado', 'furo']);
   throwOnError(error);
 
   for (const player of players || []) {
@@ -489,39 +504,21 @@ export async function finalizeMatch(matchId, organizerId, now = new Date()) {
       await releasePlayerPayments(matchId, player.id, organizerId);
       continue;
     }
-    const { data: updated, error: updateError } = await supabase.from('match_players')
-      .update({ status: 'furo' }).eq('id', player.id).eq('status', 'confirmado')
-      .select('id').maybeSingle();
-    throwOnError(updateError);
-    if (!updated) continue;
-    const { error: strikeError } = await supabase.from('strikes').upsert({
-      match_id: matchId,
-      user_id: player.user_id,
-      reported_by: organizerId,
-      source: 'auto',
-      penalty: 1
-    }, { onConflict: 'match_id,user_id', ignoreDuplicates: true });
-    throwOnError(strikeError);
-    const { data: user, error: userError } = await supabase.from('users')
-      .select('strikes_total,attendance_score,blocked_until').eq('id', player.user_id).maybeSingle();
-    throwOnError(userError);
-    const { data: strikes, error: strikesError } = await supabase.from('strikes')
-      .select('created_at').eq('user_id', player.user_id)
-      .eq('source', 'auto')
-      .gte('created_at', new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString());
-    throwOnError(strikesError);
-    const penalty = calculateNoShowPenalty((strikes || []).map((strike) => strike.created_at), now);
-    const blockedUntil = penalty.blockedUntil && (!user.blocked_until || new Date(user.blocked_until) < new Date(penalty.blockedUntil))
-      ? penalty.blockedUntil
-      : user.blocked_until;
-    const { error: userUpdateError } = await supabase.from('users').update({
-      strikes_total: Number(user.strikes_total || 0) + 1,
-      attendance_score: Math.max(0, Number(user.attendance_score || 0) - penalty.attendanceScorePenalty),
-      blocked_until: blockedUntil
-    }).eq('id', player.user_id);
-    throwOnError(userUpdateError);
+    if (player.status === 'confirmado') {
+      await registerNoShow({
+        matchId,
+        userId: player.user_id,
+        reportedBy: organizerId,
+        source: 'auto',
+        now
+      });
+    }
     await releasePlayerPayments(matchId, player.id, organizerId);
   }
+  const presentPlayerIds = (players || []).filter((player) => player.status === 'presente')
+    .map((player) => player.user_id);
+  for (const userId of new Set(presentPlayerIds)) await syncGamesPlayed(userId, matchId);
+  await grantEligibleBadges((players || []).map((player) => player.user_id));
   const { error: closeError } = await supabase.from('matches').update({ status: 'encerrado' })
     .eq('id', matchId).neq('status', 'cancelado');
   throwOnError(closeError);

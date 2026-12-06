@@ -11,7 +11,16 @@ import {
   matchListSchema,
   splitPreviewSchema
 } from '../schemas/matchSchemas.js';
+import {
+  drawTeamsSchema,
+  highlightSchema,
+  ratingsSchema,
+  strikeSchema,
+  venueReviewSchema
+} from '../schemas/ratingSchemas.js';
 import * as matchService from '../services/matchService.js';
+import * as teamService from '../services/teamService.js';
+import * as ratingService from '../services/ratingService.js';
 import { runHousekeeping } from '../services/housekeepingService.js';
 
 export const matchRoutes = Router();
@@ -27,7 +36,7 @@ matchRoutes.post('/split-preview', validate(splitPreviewSchema), (req, res) => {
 matchRoutes.get('/', optionalAuth, validate(matchListSchema), async (req, res, next) => {
   try {
     await runHousekeeping();
-    res.json({ matches: await matchService.listMatches(req.validated.query) });
+    res.json({ matches: await matchService.listMatches(req.validated.query, req.user?.id) });
   } catch (error) {
     next(error);
   }
@@ -42,9 +51,85 @@ matchRoutes.get('/mine', auth, async (req, res, next) => {
   }
 });
 
+matchRoutes.get('/:id/teams', validate(matchIdSchema), async (req, res, next) => {
+  try {
+    res.json(await teamService.getMatchTeams(req.validated.params.id));
+  } catch (error) {
+    next(error);
+  }
+});
+
+matchRoutes.post('/:id/draw', auth, validate(drawTeamsSchema), async (req, res, next) => {
+  try {
+    res.json(await teamService.drawMatchTeams(
+      req.validated.params.id,
+      req.user.id,
+      req.validated.body.seed
+    ));
+  } catch (error) {
+    next(error);
+  }
+});
+
+matchRoutes.get('/:id/ratings/mine', auth, validate(matchIdSchema), async (req, res, next) => {
+  try {
+    res.json({ ratings: await ratingService.getRatingsForMatch(req.validated.params.id, req.user.id) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+matchRoutes.post('/:id/ratings', auth, validate(ratingsSchema), async (req, res, next) => {
+  try {
+    res.json(await ratingService.submitRatings(
+      req.validated.params.id,
+      req.user.id,
+      req.validated.body.ratings
+    ));
+  } catch (error) {
+    next(error);
+  }
+});
+
+matchRoutes.post('/:id/venue-review', auth, validate(venueReviewSchema), async (req, res, next) => {
+  try {
+    res.json({ review: await ratingService.submitVenueReview(
+      req.validated.params.id,
+      req.user.id,
+      req.validated.body.condition
+    ) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+matchRoutes.post('/:id/highlights', auth, validate(highlightSchema), async (req, res, next) => {
+  try {
+    res.json({ highlight: await ratingService.submitHighlight(
+      req.validated.params.id,
+      req.user.id,
+      req.validated.body
+    ) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+matchRoutes.post('/:id/strikes', auth, validate(strikeSchema), async (req, res, next) => {
+  try {
+    res.json(await ratingService.recordOrganizerStrike(
+      req.validated.params.id,
+      req.user.id,
+      req.validated.body.user_id
+    ));
+  } catch (error) {
+    next(error);
+  }
+});
+
 matchRoutes.get('/:id', optionalAuth, validate(matchIdSchema), async (req, res, next) => {
   try {
-    res.json({ match: await matchService.getMatch(req.validated.params.id) });
+    res.json({ match: await matchService.getMatch(req.validated.params.id, req.user?.id) });
   } catch (error) {
     next(error);
   }

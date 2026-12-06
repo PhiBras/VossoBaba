@@ -9,7 +9,7 @@ function throwOnError(error) {
 export async function runHousekeeping(now = new Date()) {
   const nowIso = now.toISOString();
   const { data: pastMatches, error: pastError } = await supabase.from('matches')
-    .select('id,organizer_id').in('status', ['aberto', 'confirmado', 'em_andamento', 'encerrado'])
+    .select('id,organizer_id').in('status', ['aberto', 'confirmado', 'em_andamento'])
     .lte('starts_at', nowIso);
   throwOnError(pastError);
   for (const match of pastMatches || []) await finalizeMatch(match.id, match.organizer_id, now);

@@ -79,3 +79,11 @@ Os testes de validação do schema podem ser executados sem gravar dados no Supa
 3. Para receber webhooks localmente, rode `ngrok http 3333`, configure `API_PUBLIC_URL=https://<host-ngrok>` no backend e registre `https://<host-ngrok>/api/webhooks/mercadopago` como URL de notificações de Orders no painel Mercado Pago. Configure `MP_WEBHOOK_SECRET` com a chave de assinatura do painel.
 4. No horário do jogo, valide o QR de 200px ou token do jogador em **Confiança** ou **Meus babas**; o organizador também pode abrir **Ler QR com a câmera** ou marcar presença manualmente. Após a partida, finalize e confira custódia, caixa e furos.
 5. `cd backend; npm.cmd test` valida rateio, reembolso, mapeamento de status Orders, vagas, idempotência do webhook e bloqueio por furos.
+
+## Fase 6 — sorteio e reputação
+
+1. Com uma partida confirmada e jogadores presentes, abra **Sortear times**; valide posições, goleiro único/linha e re-sorteio reproduzível pela mesma seed via API.
+2. Após o jogo, avalie jogadores presentes, local e destaques; confirme que não é possível autoavaliar nem enviar ratings duplicados.
+3. Como organizador, registre um furo para um inscrito ausente; valide histórico, redução da assiduidade e bloqueio ao terceiro furo em 30 dias.
+4. Confira badges e partidas recentes em **Perfil**/**Confiança**, e o top 10 de engajamento em **Montar time**.
+5. `cd backend; npm.cmd test` valida o balanceamento do sorteio e o cálculo incremental da média Fair Play.
