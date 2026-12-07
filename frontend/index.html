@@ -3,8 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0A0D0A" />
+    <meta name="theme-color" content="#F4F6F2" />
     <title>VossoBaba — Reserve, monte o time, jogue</title>
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          const user = JSON.parse(localStorage.getItem('vossobaba_user') || 'null');
+          const saved = localStorage.getItem('vossobaba_theme');
+          theme = user?.theme_preference || (saved === 'dark' ? 'dark' : 'light');
+        } catch {}
+        if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

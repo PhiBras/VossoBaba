@@ -10,12 +10,13 @@ import './styles/index.css';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ThemeProvider>
-        <ToastProvider>
-          <AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <ThemeProvider>
             <App />
-          </AuthProvider>
-        </ToastProvider>
+          </ThemeProvider>
+        </AuthProvider>
+      </ToastProvider>
       </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>

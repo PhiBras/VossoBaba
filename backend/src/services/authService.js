@@ -17,7 +17,9 @@ function publicUser(user) {
     avatar_url: user.avatar_url,
     preferred_position: user.preferred_position,
     profile_complete: user.profile_complete,
-    email_verified: user.email_verified
+    email_verified: user.email_verified,
+    theme_preference: user.theme_preference || 'light',
+    fair_play_avg: user.fair_play_avg
   };
 }
 
@@ -50,7 +52,8 @@ export async function register(data, file) {
       avatar_url: avatarUrl,
       terms_accepted_at: new Date().toISOString(),
       profile_complete: true,
-      email_verified: false
+      email_verified: false,
+      theme_preference: data.theme_preference || 'light'
     })
     .select()
     .single();
@@ -127,7 +130,8 @@ export async function googleLogin(credential) {
         google_sub: payload.sub,
         avatar_url: payload.picture || null,
         profile_complete: false,
-        email_verified: true
+        email_verified: true,
+        theme_preference: 'light'
       })
       .select()
       .single();

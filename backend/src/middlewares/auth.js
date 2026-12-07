@@ -13,7 +13,7 @@ export async function auth(req, _res, next) {
     const payload = verifyToken(token);
     const { data: user, error } = await supabase
       .from('users')
-      .select('id,name,email,avatar_url,preferred_position,profile_complete,deleted_at')
+      .select('id,name,email,avatar_url,preferred_position,profile_complete,theme_preference,fair_play_avg,deleted_at')
       .eq('id', payload.sub)
       .is('deleted_at', null)
       .maybeSingle();

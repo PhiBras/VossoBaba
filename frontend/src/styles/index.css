@@ -4,91 +4,97 @@
 @tailwind utilities;
 
 :root {
-  --c-paper-rgb: 10 13 10;
-  --c-surface-rgb: 18 22 15;
-  --c-paperdim-rgb: 26 33 26;
-  --c-ink-rgb: 233 238 228;
-  --c-inksoft-rgb: 140 160 137;
-  --c-pitch-rgb: 47 156 85;
-  --c-pitchlight-rgb: 61 184 104;
-  --c-pitchtint-rgb: 16 40 26;
-  --c-amber-rgb: 217 161 62;
+  --c-paper-rgb: 7 10 8;
+  --c-surface-rgb: 14 20 17;
+  --c-paperdim-rgb: 21 29 24;
+  --c-ink-rgb: 241 246 242;
+  --c-inksoft-rgb: 148 167 155;
+  --c-pitch-rgb: 31 191 99;
+  --c-pitchlight-rgb: 59 220 127;
+  --c-pitchtint-rgb: 31 191 99;
+  --c-pitchtint-alpha: .12;
+  --c-amber-rgb: 245 184 61;
   --c-ambertint-rgb: 46 34 16;
-  --c-rust-rgb: 221 97 82;
+  --c-rust-rgb: 240 97 75;
   --c-rusttint-rgb: 48 22 19;
-  --c-line-rgb: 35 43 35;
+  --c-line-rgb: 34 48 40;
   --c-void-rgb: 5 7 5;
   --c-mist-rgb: 242 243 238;
   --c-gold-rgb: 217 164 65;
   --c-silver-rgb: 154 160 147;
   --c-bronze-rgb: 178 122 79;
-  --c-paper: #0A0D0A;
-  --c-surface: #12160F;
-  --c-paperdim: #1A211A;
-  --c-ink: #E9EEE4;
-  --c-inksoft: #8CA089;
-  --c-pitch: #2F9C55;
-  --c-pitchlight: #3DB868;
-  --c-pitchtint: #10281A;
-  --c-amber: #D9A13E;
+  --c-paper: #070A08;
+  --c-surface: #0E1411;
+  --c-paperdim: #151D18;
+  --c-ink: #F1F6F2;
+  --c-inksoft: #94A79B;
+  --c-pitch: #1FBF63;
+  --c-pitchlight: #3BDC7F;
+  --c-pitchtint: rgb(31 191 99 / .12);
+  --c-amber: #F5B83D;
   --c-ambertint: #2E2210;
-  --c-rust: #DD6152;
+  --c-rust: #F0614B;
   --c-rusttint: #301613;
-  --c-line: #232B23;
+  --c-line: #223028;
   --c-void: #050705;
   --c-mist: #F2F3EE;
   --c-gold: #D9A441;
   --c-silver: #9AA093;
   --c-bronze: #B27A4F;
-  --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-2: 0 8px 24px -12px rgba(0,0,0,0.6);
-  --shadow-1h: 0 2px 8px rgba(0,0,0,0.5);
-  --shadow-2h: 0 16px 32px -14px rgba(47,156,85,0.28);
+  --c-lime-rgb: 201 245 92;
+  --c-lime: #C9F55C;
+  --shadow-1: 0 0 0 1px #223028;
+  --shadow-2: 0 8px 24px -12px rgba(0,0,0,0.55);
+  --shadow-1h: 0 0 0 1px #2b3b31;
+  --shadow-2h: 0 16px 32px -14px rgba(31,191,99,0.28);
   --scrollbar-thumb: #2E362E;
 }
 
 [data-theme="light"] {
-  --c-paper-rgb: 246 244 238;
+  --c-paper-rgb: 244 246 242;
   --c-surface-rgb: 255 255 255;
-  --c-paperdim-rgb: 236 233 223;
-  --c-ink-rgb: 26 29 24;
-  --c-inksoft-rgb: 91 95 85;
-  --c-pitch-rgb: 36 64 42;
-  --c-pitchlight-rgb: 55 89 63;
-  --c-pitchtint-rgb: 227 237 225;
+  --c-paperdim-rgb: 233 239 234;
+  --c-ink-rgb: 11 20 16;
+  --c-inksoft-rgb: 91 107 98;
+  --c-pitch-rgb: 18 161 80;
+  --c-pitchlight-rgb: 29 184 98;
+  --c-pitchtint-rgb: 18 161 80;
+  --c-pitchtint-alpha: .10;
   --c-amber-rgb: 193 133 42;
   --c-ambertint-rgb: 247 234 210;
-  --c-rust-rgb: 160 59 46;
+  --c-rust-rgb: 240 97 75;
   --c-rusttint-rgb: 243 223 218;
-  --c-line-rgb: 218 213 198;
+  --c-line-rgb: 220 227 222;
   --c-void-rgb: 5 7 5;
   --c-mist-rgb: 242 243 238;
   --c-gold-rgb: 184 138 43;
   --c-silver-rgb: 125 129 120;
   --c-bronze-rgb: 147 99 68;
-  --c-paper: #F6F4EE;
+  --c-paper: #F4F6F2;
   --c-surface: #FFFFFF;
-  --c-paperdim: #ECE9DF;
-  --c-ink: #1A1D18;
-  --c-inksoft: #5B5F55;
-  --c-pitch: #24402A;
-  --c-pitchlight: #37593F;
-  --c-pitchtint: #E3EDE1;
-  --c-amber: #C1852A;
+  --c-paperdim: #E9EFEA;
+  --c-ink: #0B1410;
+  --c-inksoft: #5B6B62;
+  --c-pitch: #12A150;
+  --c-pitchlight: #1DB862;
+  --c-pitchtint: rgb(18 161 80 / .10);
+  --c-amber: #B87912;
   --c-ambertint: #F7EAD2;
-  --c-rust: #A03B2E;
+  --c-rust: #C63C2A;
   --c-rusttint: #F3DFDA;
-  --c-line: #DAD5C6;
+  --c-line: #DCE3DE;
   --c-void: #050705;
   --c-mist: #F2F3EE;
-  --c-gold: #B88A2B;
-  --c-silver: #7D8178;
+  --c-gold: #B87912;
+  --c-silver: #737D76;
   --c-bronze: #936344;
-  --shadow-1: 0 1px 2px rgba(26,29,24,0.04);
-  --shadow-2: 0 8px 20px -12px rgba(26,29,24,0.15);
-  --shadow-1h: 0 2px 6px rgba(26,29,24,0.06);
-  --shadow-2h: 0 14px 28px -14px rgba(26,29,24,0.22);
-  --scrollbar-thumb: #C7C2B2;
+  --c-lime-rgb: 123 161 24;
+  --c-lime: #7BA118;
+  --shadow-1: 0 6px 24px rgba(11,20,16,.08);
+  --shadow-2: 0 0 0 rgba(11,20,16,0);
+  --shadow-1h: 0 8px 28px rgba(11,20,16,.12);
+  --shadow-2h: 0 0 0 rgba(11,20,16,0);
+  --scrollbar-thumb: #C7D1CA;
 }
 
 body { font-family: 'Inter', sans-serif; }
@@ -97,6 +103,12 @@ body { font-family: 'Inter', sans-serif; }
 ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
 ::-webkit-scrollbar-track { background: transparent; }
 .font-display { font-family: 'Oswald', sans-serif; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid rgb(var(--c-pitch-rgb));
+  outline-offset: 2px;
+}
+button.bg-pitch.text-mist { color: #fff; }
+html:not([data-theme="light"]) button.bg-pitch.text-mist { color: #04130A; }
 .pitch-lines { background-image: repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(255,255,255,0.06) 34px, rgba(255,255,255,0.06) 35px); }
 .turf-dots { background-image: radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 1.5px); background-size: 16px 16px; }
 .card { box-shadow: var(--shadow-1), var(--shadow-2); }

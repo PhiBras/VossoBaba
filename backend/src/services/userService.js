@@ -15,7 +15,7 @@ function maskCpf(cpf) {
 
 export async function getMe(userId) {
   const { data, error } = await supabase.from('users')
-    .select('id,name,email,phone,cpf,avatar_url,preferred_position,skill_level,pix_key,profile_complete,email_verified,phone_verified,notifications_enabled,fair_play_avg,attendance_score,games_played,strikes_total,created_at')
+    .select('id,name,email,phone,cpf,avatar_url,preferred_position,skill_level,pix_key,profile_complete,email_verified,phone_verified,notifications_enabled,theme_preference,fair_play_avg,attendance_score,games_played,strikes_total,created_at')
     .eq('id', userId).is('deleted_at', null).maybeSingle();
   throwOnError(error);
   if (!data) throw new AppError('USER_NOT_FOUND', 'Usuário não encontrado.', 404);
@@ -25,7 +25,7 @@ export async function getMe(userId) {
 export async function updateMe(userId, updates) {
   const { data, error } = await supabase.from('users').update(updates)
     .eq('id', userId).is('deleted_at', null)
-    .select('id,name,email,phone,cpf,avatar_url,preferred_position,skill_level,pix_key,profile_complete,email_verified,phone_verified,notifications_enabled,fair_play_avg,attendance_score,games_played,strikes_total,created_at')
+    .select('id,name,email,phone,cpf,avatar_url,preferred_position,skill_level,pix_key,profile_complete,email_verified,phone_verified,notifications_enabled,theme_preference,fair_play_avg,attendance_score,games_played,strikes_total,created_at')
     .single();
   throwOnError(error);
   return { ...data, cpf: maskCpf(data.cpf) };

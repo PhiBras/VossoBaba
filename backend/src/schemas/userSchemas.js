@@ -9,7 +9,8 @@ export const updateUserSchema = z.object({
     preferred_position: positionSchema.optional(),
     skill_level: z.enum(['Iniciante', 'Intermediário', 'Avançado']).optional(),
     pix_key: z.string().trim().max(200).nullable().optional(),
-    notifications_enabled: z.boolean().optional()
+    notifications_enabled: z.boolean().optional(),
+    theme_preference: z.enum(['light', 'dark']).optional()
   }).refine((body) => Object.keys(body).length > 0, 'Informe ao menos um campo.'),
   params: z.object({}),
   query: z.object({})
