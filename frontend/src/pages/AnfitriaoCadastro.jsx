@@ -132,17 +132,17 @@ export default function AnfitriaoCadastro() {
     <AppLayout>
       <section className="bg-pitch text-mist relative overflow-hidden">
         <div className="absolute inset-0 turf-dots opacity-40" />
-        <div className="relative max-w-6xl mx-auto px-5 py-12">
+        <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16">
           <p className="font-display text-xs tracking-widest text-amber mb-2">SEJA UM ANFITRIÃO</p>
           <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Anuncie seu campo no VossoBaba</h1>
           <p className="text-sm text-mist/80 mt-2 max-w-lg">Cadastre seu espaço, horários, preços e comodidades.</p>
         </div>
       </section>
-      <section className="max-w-2xl mx-auto px-5 py-10">
-        <form onSubmit={submit} noValidate className="bg-surface border border-line rounded-2xl p-7 card space-y-6">
+      <section className="max-w-2xl mx-auto px-5 py-10 lg:py-14">
+        <form onSubmit={submit} noValidate className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-6">
           <div>
-            <p className="font-display text-sm tracking-widest text-ink mb-3">DADOS DO LOCAL</p>
-            <div className="grid sm:grid-cols-2 gap-4 text-sm">
+            <p className="font-display text-sm tracking-widest text-ink mb-6">DADOS DO LOCAL</p>
+            <div className="grid sm:grid-cols-2 gap-6 lg:gap-8 text-sm">
               <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Nome do campo</span><input required value={form.name} onChange={(event) => updateForm('name', event.target.value)} placeholder="Ex.: Arena do Zé" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
               <label className="block"><span className="block text-xs text-inksoft mb-1.5">Bairro</span><input required value={form.neighborhood} onChange={(event) => updateForm('neighborhood', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
               <label className="block"><span className="block text-xs text-inksoft mb-1.5">Endereço</span><input required value={form.address} onChange={(event) => updateForm('address', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
@@ -154,8 +154,8 @@ export default function AnfitriaoCadastro() {
           </div>
 
           <fieldset>
-            <legend className="font-display text-sm tracking-widest text-ink mb-3">MODELO DO ANÚNCIO</legend>
-            <div className="grid grid-cols-2 gap-3 text-sm">
+            <legend className="font-display text-sm tracking-widest text-ink mb-6">MODELO DO ANÚNCIO</legend>
+            <div className="grid grid-cols-2 gap-6 text-sm">
               {[[ 'pago', 'Privado pago' ], [ 'cedido', 'Cedido / grátis' ]].map(([value, label]) => (
                 <label key={value} className={`flex items-center gap-2 border rounded-xl p-3 cursor-pointer ${form.category === value ? 'border-pitch bg-pitchtint' : 'border-line'}`}>
                   <input type="radio" name="category" value={value} checked={form.category === value} onChange={() => updateForm('category', value)} />
@@ -166,7 +166,7 @@ export default function AnfitriaoCadastro() {
           </fieldset>
 
           {form.category === 'pago' && <div>
-            <p className="font-display text-sm tracking-widest text-ink mb-2">HORÁRIOS E PREÇOS</p>
+            <p className="font-display text-sm tracking-widest text-ink mb-6">HORÁRIOS E PREÇOS</p>
             <p className="text-xs text-inksoft mb-3">Informe o período e o valor por horário em reais.</p>
             <div className="space-y-2">
               {slots.map((slot, index) => <div key={index} className="grid grid-cols-[minmax(0,1fr)_75px_76px_32px] sm:grid-cols-[minmax(0,1fr)_100px_92px_36px] gap-2">
@@ -189,7 +189,7 @@ export default function AnfitriaoCadastro() {
           </fieldset>
 
           <div>
-            <p className="font-display text-sm tracking-widest text-ink mb-3">FOTOS DO CAMPO</p>
+            <p className="font-display text-sm tracking-widest text-ink mb-6">FOTOS DO CAMPO</p>
             <label className="border-2 border-dashed border-line rounded-xl p-6 flex flex-col items-center cursor-pointer">
               <ImagePlus className="w-6 h-6 text-inksoft" />
               <span className="text-xs text-inksoft mt-2">Envie até 6 fotos JPEG, PNG ou WebP (máx. 8 MB cada)</span>

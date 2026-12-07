@@ -4,6 +4,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --c-paper-rgb: 7 10 8;
   --c-surface-rgb: 14 20 17;
   --c-paperdim-rgb: 21 29 24;
@@ -51,6 +52,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --c-paper-rgb: 244 246 242;
   --c-surface-rgb: 255 255 255;
   --c-paperdim-rgb: 233 239 234;
@@ -98,6 +100,31 @@
 }
 
 body { font-family: 'Inter', sans-serif; }
+select option, select optgroup {
+  background-color: var(--c-surface);
+  color: var(--c-ink);
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--c-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--c-paperdim) inset;
+  box-shadow: 0 0 0 1000px var(--c-paperdim) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+@media (min-width: 1280px) {
+  html { font-size: 17px; }
+}
+@media (min-width: 1536px) {
+  html { font-size: 18px; }
+  main .max-w-6xl { max-width: 1400px; }
+}
 * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }

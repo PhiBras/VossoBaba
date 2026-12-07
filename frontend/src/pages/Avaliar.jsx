@@ -122,8 +122,8 @@ export default function Avaliar() {
   };
 
   return <AppLayout>
-    <section className="max-w-2xl mx-auto px-5 py-8 sm:py-10">
-      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-7 card space-y-6">
+    <section className="max-w-2xl mx-auto px-5 py-10 lg:py-14">
+      <div className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-6">
         <div className="flex items-center justify-between gap-3">
           <p className="font-display text-xs tracking-widest text-pitch">AVALIAÇÃO PÓS-JOGO</p>
           {match?.status === 'encerrado' && <span className="rounded-full bg-paperdim px-3 py-1.5 text-[10px] font-semibold tracking-wide text-inksoft">ENCERRADA</span>}
@@ -131,7 +131,7 @@ export default function Avaliar() {
         {loading ? <p className="text-sm text-inksoft">Carregando partida…</p> : !match ? (
           <p className="text-sm text-inksoft">Partida não encontrada.</p>
         ) : <>
-          <div className="rounded-2xl bg-[#030806] p-5 sm:p-6 text-white">
+          <div className="rounded-2xl bg-[#030806] p-5 lg:p-6 text-white">
             <h1 className="font-display text-2xl sm:text-3xl tracking-wide">{match.title}</h1>
             <p className="text-xs text-white/65 mt-2">{new Date(match.startsAt).toLocaleString('pt-BR')}</p>
           </div>
@@ -139,7 +139,7 @@ export default function Avaliar() {
             <div className="space-y-5">
               {playersToRate.length ? playersToRate.map((player) => {
                 const playerRating = ratings[player.userId] || { stars: 5, tags: [] };
-                return <article key={player.userId} className="bg-paperdim border border-line rounded-xl p-4 space-y-3">
+                return <article key={player.userId} className="bg-paperdim border border-line rounded-xl p-5 lg:p-6 space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-semibold text-sm">{player.name}</p>
                     <div className="flex items-center gap-2"><span className="font-display text-2xl tabular-nums text-amber">{playerRating.stars}.0</span><div className="flex gap-1">{[1, 2, 3, 4, 5].map((value) => (

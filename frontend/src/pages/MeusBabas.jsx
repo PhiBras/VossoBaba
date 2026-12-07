@@ -131,12 +131,12 @@ export default function MeusBabas() {
       <div className="absolute inset-0 turf-dots opacity-40"/>
       <div className="absolute inset-0 bg-gradient-to-r from-[#030806]/95 via-[#030806]/70 to-pitch/45"/>
       <div className="absolute inset-0 turf-dots opacity-30"/>
-      <div className="relative max-w-6xl mx-auto px-5 py-12 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-5">
+      <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
         <div><p className="font-display text-xs tracking-widest text-lime mb-2">GESTÃO DE BABAS</p><h1 className="font-display text-4xl sm:text-5xl tracking-wide">Seus babas organizados</h1></div>
         <button onClick={()=>setCreate(true)} className="self-start sm:self-auto min-h-11 bg-lime hover:bg-lime/90 text-[#07100A] rounded-full px-5 py-3 font-display text-xs tracking-widest flex gap-2 items-center transition"><Plus className="w-4 h-4"/>NOVO BABA</button>
       </div>
     </section>
-    <section className="max-w-2xl mx-auto px-5 py-10 space-y-3">
+    <section className="max-w-2xl mx-auto px-5 py-10 lg:py-14 space-y-6">
       {loading ? <p className="text-sm text-inksoft">Carregando partidas…</p> : list.length ? list.map((match)=>{
         const isOrganizer=match.myStatus==='organizador'||match.organizer?.id===user?.id;
         const isPast=new Date(match.startsAt)<=new Date();
@@ -148,8 +148,8 @@ export default function MeusBabas() {
         const playersNeeded = Math.max(0, confirmTarget - confirmedPlayers);
         const start = new Date(match.startsAt);
         const inviteMessage = encodeURIComponent(`Bora jogar? ${match.title} — ${match.venue?.name || 'Local a combinar'}, ${match.startsAt}`);
-        return <article key={match.id} className={`relative overflow-hidden bg-surface border border-line border-l-4 ${statusTone} rounded-2xl p-5 sm:p-6 card`}>
-          <div className="flex gap-4">
+        return <article key={match.id} className={`relative overflow-hidden bg-surface border border-line border-l-4 ${statusTone} rounded-2xl p-5 lg:p-6 card`}>
+          <div className="flex gap-5 lg:gap-6">
             <div className="w-16 shrink-0 border-r border-dashed border-line pr-3 flex flex-col items-center justify-center text-center">
               <span className="text-[10px] uppercase text-inksoft">{start.toLocaleDateString('pt-BR',{weekday:'short'})}</span>
               <span className="font-display text-3xl leading-tight tabular-nums">{start.getDate()}</span>

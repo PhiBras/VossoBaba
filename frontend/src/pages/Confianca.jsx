@@ -46,8 +46,8 @@ export default function Confianca() {
   const badgeCodes = new Set((stats?.badges || []).map((badge) => badge.code));
 
   return <AppLayout>
-    <section className="max-w-6xl mx-auto px-5 py-10 sm:py-12 space-y-8 sm:space-y-10">
-      <div className="relative overflow-hidden rounded-2xl bg-pitch p-7 sm:p-10 text-mist">
+    <section className="max-w-6xl mx-auto px-5 py-10 lg:py-14 space-y-6 lg:space-y-8">
+      <div className="relative overflow-hidden rounded-2xl bg-pitch p-6 sm:p-8 lg:p-10 text-mist">
         <div className="absolute inset-0 turf-dots opacity-30"/>
         <div className="relative">
         <p className="font-display text-xs tracking-widest text-amber mb-2">CONFIANÇA</p>
@@ -55,19 +55,19 @@ export default function Confianca() {
         <p className="text-sm text-mist/80 mt-3 max-w-2xl">Recursos de custódia, check-in e reputação para organizar e participar.</p>
         </div>
       </div>
-      <div className="grid sm:grid-cols-3 gap-5">{[
+      <div className="grid sm:grid-cols-3 gap-6 lg:gap-8">{[
         [Fingerprint, 'CPF VALIDADO NO CADASTRO', 'O CPF é validado no cadastro.'],
         [Vault, 'PIX EM CUSTÓDIA', 'Os pagamentos ficam em custódia até a finalização da partida.'],
         [QrCode, 'CHECK-IN POR QR CODE', 'A presença é validada na entrada do campo.']
-      ].map(([Icon, title, text]) => <article key={title} className="bg-surface border border-line rounded-2xl p-6 card">
+      ].map(([Icon, title, text]) => <article key={title} className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card">
         <div className="w-11 h-11 rounded-full bg-pitchtint flex items-center justify-center"><Icon className="w-5 h-5 text-pitch"/></div>
         <p className="font-display tracking-wide mt-4">{title}</p><p className="text-xs text-inksoft mt-2 leading-relaxed">{text}</p>
       </article>)}</div>
-      <div className="grid md:grid-cols-2 gap-6">
-        <article className="bg-surface border border-line rounded-2xl p-6 sm:p-7 card">
-          <p className="font-display text-sm tracking-wide flex gap-2"><Activity className="w-4 h-4 text-pitch"/>SUA REPUTAÇÃO</p>
+      <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <article className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card">
+          <p className="font-display text-sm tracking-wide flex gap-2 mb-6"><Activity className="w-4 h-4 text-pitch"/>SUA REPUTAÇÃO</p>
           {loading ? <p className="text-xs text-inksoft mt-3">Carregando estatísticas…</p> : <>
-            <div className="grid grid-cols-2 gap-3 mt-4">
+            <div className="grid grid-cols-2 gap-4 lg:gap-6">
               <div className="bg-paperdim rounded-xl p-3"><p className="text-xs text-inksoft">Fair Play</p><p className="font-display text-xl">{stats?.fair_play_avg?.toFixed(1) || '0.0'}</p><p className="text-[10px] text-inksoft">{stats?.fair_play_count || 0} avaliações</p></div>
               <div className="bg-paperdim rounded-xl p-3"><p className="text-xs text-inksoft">Assiduidade</p><p className="font-display text-xl">{stats ? `${(stats.attendance_score * 20).toFixed(0)}%` : '—'}</p></div>
               <div className="bg-paperdim rounded-xl p-3"><p className="text-xs text-inksoft">Jogos realizados</p><p className="font-display text-xl">{stats?.games_played || 0}</p></div>
@@ -84,16 +84,16 @@ export default function Confianca() {
             </div>}
           </>}
         </article>
-        <article className="bg-pitch rounded-2xl p-6 sm:p-7 text-mist relative overflow-hidden">
+        <article className="bg-pitch rounded-2xl p-5 lg:p-6 text-mist relative overflow-hidden">
           <div className="absolute inset-0 turf-dots opacity-30"/>
           <div className="relative">
-            <p className="font-display text-sm tracking-wide flex gap-2"><QrCode className="w-4 h-4"/>CHECK-IN DE PARTIDAS</p>
-            {loading ? <p className="text-xs mt-3">Carregando…</p> : matches.filter((match) => match.myStatus).length ? (
-              <div className="mt-4 space-y-3">{matches.filter((match) => match.myStatus).map((match) => <div key={match.id} className="rounded-xl bg-surface p-4 text-ink border border-line">
+            <p className="font-display text-sm tracking-wide flex gap-2 mb-6"><QrCode className="w-4 h-4"/>CHECK-IN DE PARTIDAS</p>
+            {loading ? <p className="text-xs">Carregando…</p> : matches.filter((match) => match.myStatus).length ? (
+              <div className="space-y-4">{matches.filter((match) => match.myStatus).map((match) => <div key={match.id} className="rounded-xl bg-surface p-5 lg:p-6 text-ink border border-line">
                 <p className="font-display text-sm">{match.title}</p>
                 <MatchCheckinPanel match={match} onPay={() => openPayment(match.myPayment?.id)} onRefresh={reload}/>
               </div>)}</div>
-            ) : <p className="text-xs text-mist/80 mt-3">Nenhum check-in disponível no momento.</p>}
+            ) : <p className="text-xs text-mist/80">Nenhum check-in disponível no momento.</p>}
           </div>
         </article>
       </div>

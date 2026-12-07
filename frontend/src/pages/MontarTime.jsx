@@ -70,12 +70,12 @@ export default function MontarTime() {
       <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-50"/>
       <div className="absolute inset-0 bg-gradient-to-r from-[#030806]/95 via-[#030806]/75 to-pitch/50"/>
       <div className="absolute inset-0 turf-dots opacity-30"/>
-      <div className="relative max-w-6xl mx-auto px-5 py-12 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-5">
+      <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
         <div><p className="font-display text-xs tracking-widest text-lime mb-2">MATCHMAKING</p><h1 className="font-display text-4xl sm:text-5xl tracking-wide">Faltou gente pro baba?</h1></div>
         <button onClick={() => action(() => setCreateOpen(true))} className="self-start sm:self-auto min-h-11 bg-lime hover:bg-lime/90 text-[#07100A] rounded-full px-5 py-3 font-display text-xs tracking-widest flex gap-2 items-center transition"><Plus className="w-4 h-4"/>PUBLICAR VAGA</button>
       </div>
     </section>
-    <section className="max-w-6xl mx-auto px-5 py-8 sm:py-10 grid lg:grid-cols-3 gap-8">
+    <section className="max-w-6xl mx-auto px-5 py-10 lg:py-14 grid lg:grid-cols-3 gap-6 lg:gap-8">
       <div className="lg:col-span-2 space-y-5">
         <div className="flex justify-between items-end border-b border-line pb-3"><h2 className="font-display text-sm tracking-widest text-ink">BABAS EM ABERTO</h2><span className="text-xs text-inksoft">{matchList.length} partidas</span></div>
         {loading ? <div className="space-y-4">{[1,2,3].map((item)=><div key={item} className="animate-pulse bg-surface border border-line rounded-2xl h-48"/>)}</div>
@@ -94,7 +94,7 @@ export default function MontarTime() {
                     <span className="mt-1 flex items-center gap-1 text-[10px] text-inksoft"><CalendarDays className="w-3 h-3"/>{start.toLocaleDateString('pt-BR',{month:'short'})}</span>
                     <span className="mt-2 font-display text-sm text-pitch tabular-nums">{start.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>
                   </div>
-                  <div className="min-w-0 flex-1 p-4 sm:p-5 space-y-3">
+                  <div className="min-w-0 flex-1 p-5 lg:p-6 space-y-4">
                     <div className="flex flex-wrap gap-1.5">
                       <span className="text-[10px] font-display tracking-wide bg-pitchtint text-pitch px-2.5 py-1 rounded-full">{match.modality || 'society'}</span>
                       <span className="text-[10px] font-display tracking-wide bg-ambertint text-amber px-2.5 py-1 rounded-full">{match.level}</span>
@@ -127,9 +127,9 @@ export default function MontarTime() {
             }) : <div className="rounded-2xl border border-dashed border-line p-10 text-center"><p className="font-display text-lg">Nenhum baba aberto por enquanto</p><p className="text-sm text-inksoft mt-1">Publique uma vaga ou volte mais tarde.</p></div>}
       </div>
       <aside className="space-y-5">
-        <div className="bg-surface border border-line rounded-2xl p-5 card">
-          <h2 className="font-display text-sm tracking-widest flex gap-2"><Trophy className="w-4 h-4 text-gold"/>RANKING LOCAL</h2>
-          <div className="mt-4 space-y-2">{ranking.length ? ranking.map((player) => {
+        <div className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card">
+          <h2 className="font-display text-sm tracking-widest flex gap-2 mb-6"><Trophy className="w-4 h-4 text-gold"/>RANKING LOCAL</h2>
+          <div className="space-y-2">{ranking.length ? ranking.map((player) => {
             const medal = player.rank === 1 ? 'bg-gold text-void' : player.rank === 2 ? 'bg-silver text-void' : player.rank === 3 ? 'bg-bronze text-white' : 'bg-paperdim text-inksoft';
             return <div key={player.rank} className={`flex items-center justify-between gap-3 rounded-xl p-3 ${player.rank <= 3 ? 'bg-paperdim' : 'bg-paper'}`}>
               <div className="flex min-w-0 items-center gap-3">
@@ -142,9 +142,9 @@ export default function MontarTime() {
             </div>;
           }) : <p className="text-xs text-inksoft">Ranking ainda sem participantes.</p>}</div>
         </div>
-        <div className="bg-surface border border-line rounded-2xl p-5 card">
-          <h2 className="font-display text-sm tracking-widest flex gap-2"><ClockAlert className="w-4 h-4 text-amber"/>TOLERÂNCIA ZERO</h2>
-          <p className="text-xs text-inksoft mt-3 leading-relaxed">O check-in abre 60 minutos antes e fecha 10 minutos antes do jogo. Sem check-in no prazo, a vaga pode ser liberada para a fila de espera.</p>
+        <div className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card">
+          <h2 className="font-display text-sm tracking-widest flex gap-2 mb-6"><ClockAlert className="w-4 h-4 text-amber"/>TOLERÂNCIA ZERO</h2>
+          <p className="text-xs text-inksoft leading-relaxed">O check-in abre 60 minutos antes e fecha 10 minutos antes do jogo. Sem check-in no prazo, a vaga pode ser liberada para a fila de espera.</p>
         </div>
       </aside>
     </section>

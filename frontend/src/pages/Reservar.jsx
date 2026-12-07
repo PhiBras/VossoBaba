@@ -80,7 +80,7 @@ export default function Reservar() {
         <div className="absolute inset-0 bg-pitch mix-blend-multiply opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-r from-void/70 via-void/35 to-void/10" />
         <div className="absolute inset-0 turf-dots" />
-        <div className="relative max-w-6xl mx-auto px-5 pt-16 pb-24 md:pb-28">
+        <div className="relative max-w-6xl mx-auto px-5 pt-20 pb-32 md:pb-36 lg:pt-24 lg:pb-40">
           <div className="md:col-span-2 text-mist">
             <p className="font-display text-xs tracking-widest text-amber mb-2 flex items-center gap-2"><MapPin className="w-3.5 h-3.5" />FUTEBOL AMADOR EM SALVADOR</p>
             <h1 className="font-display text-4xl sm:text-5xl leading-[1.05]">Ache a quadra. Complete o time. Jogue.</h1>
@@ -88,37 +88,39 @@ export default function Reservar() {
           </div>
         </div>
       </section>
-      <section className="max-w-6xl mx-auto px-5 pb-10 -mt-10 relative z-10 space-y-7">
+      <section className="max-w-6xl mx-auto px-5 pb-10 -mt-10 relative z-10">
         <form onSubmit={(event) => event.preventDefault()} className="bg-surface rounded-2xl border border-line p-3 sm:p-4 shadow-xl grid grid-cols-1 sm:grid-cols-[1fr_180px_190px_auto] gap-2 sm:gap-0">
-          <label className="min-w-0 px-3 py-2 sm:border-r border-line">
-            <span className="block text-[10px] font-semibold tracking-wide text-inksoft">ONDE</span>
-            <span className="flex items-center gap-2"><Search className="w-4 h-4 text-pitch shrink-0" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nome ou bairro" className="w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-inksoft/70" /></span>
+          <label className="min-h-[56px] min-w-0 px-3 py-2 sm:border-r border-line flex flex-col justify-center">
+            <span className="block text-xs font-semibold tracking-wide text-inksoft">ONDE</span>
+            <span className="flex items-center gap-2"><Search className="w-4 h-4 text-pitch shrink-0" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nome ou bairro" className="w-full min-w-0 min-h-8 bg-transparent text-base text-ink outline-none placeholder:text-inksoft/70" /></span>
           </label>
-          <label className="px-3 py-2 sm:border-r border-line">
-            <span className="block text-[10px] font-semibold tracking-wide text-inksoft">PISO</span>
-            <select value={floor} onChange={(event) => setFloor(event.target.value)} className="w-full bg-transparent py-1 text-sm text-ink outline-none">
+          <label className="min-h-[56px] px-3 py-2 sm:border-r border-line flex flex-col justify-center">
+            <span className="block text-xs font-semibold tracking-wide text-inksoft">PISO</span>
+            <select value={floor} onChange={(event) => setFloor(event.target.value)} className="w-full min-h-8 bg-transparent py-1 text-base text-ink outline-none">
               <option value="todos">Qualquer piso</option><option value="sintético">Sintético</option><option value="parquet">Parquet (futsal)</option><option value="areia">Areia / futevôlei</option>
             </select>
           </label>
-          <label className="px-3 py-2">
-            <span className="block text-[10px] font-semibold tracking-wide text-inksoft">CATEGORIA</span>
-            <select value={category} onChange={(event) => setCategory(event.target.value)} className="w-full bg-transparent py-1 text-sm text-ink outline-none">
+          <label className="min-h-[56px] px-3 py-2 flex flex-col justify-center">
+            <span className="block text-xs font-semibold tracking-wide text-inksoft">CATEGORIA</span>
+            <select value={category} onChange={(event) => setCategory(event.target.value)} className="w-full min-h-8 bg-transparent py-1 text-base text-ink outline-none">
               <option value="todas">Pagos e cedidos</option><option value="pago">Somente pagos</option><option value="cedido">Somente cedidos (grátis)</option>
             </select>
           </label>
-          <button type="submit" className="min-h-11 bg-pitch hover:bg-pitchlight text-white font-display tracking-wide text-sm px-6 rounded-xl transition">BUSCAR</button>
+          <button type="submit" className="min-h-14 bg-pitch hover:bg-pitchlight text-white font-display tracking-wide text-sm px-6 rounded-xl transition">BUSCAR</button>
         </form>
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {amenityOptions.map(([value, label, Icon]) => <button key={value} type="button" onClick={() => toggleAmenity(value)}
-              className={`amenity-chip min-h-11 text-xs px-3 py-1.5 rounded-full transition flex items-center gap-1.5 ${amenities.includes(value) ? 'bg-pitch text-white' : 'bg-surface border border-line text-inksoft hover:text-ink'}`}>
+              className={`amenity-chip min-h-11 text-sm px-4 py-1.5 rounded-full transition flex items-center gap-1.5 ${amenities.includes(value) ? 'bg-pitch text-white' : 'bg-surface border border-line text-inksoft hover:text-ink'}`}>
               <Icon className="w-3.5 h-3.5" />{label}
             </button>)}
-            <button type="button" onClick={clearFilters} className="min-h-11 text-xs text-inksoft hover:text-ink underline underline-offset-2 px-2">Limpar filtros</button>
           </div>
-          <p className="text-xs text-inksoft">{loading ? 'Buscando locais…' : `${venues.length} locais encontrados`}</p>
+          <div className="ml-auto flex min-h-11 items-center gap-4 whitespace-nowrap">
+            <button type="button" onClick={clearFilters} className="min-h-11 text-sm text-inksoft hover:text-ink underline underline-offset-2 px-2">Limpar filtros</button>
+            <p className="text-sm text-inksoft">{loading ? 'Buscando locais…' : `${venues.length} locais encontrados`}</p>
+          </div>
         </div>
-        {loadError ? <div role="alert" className="border border-rust/40 bg-rusttint rounded-2xl p-6 text-sm text-rust">{loadError}<button onClick={() => setReloadCount((count) => count + 1)} className="ml-3 underline inline-flex items-center gap-1"><RefreshCw className="w-3 h-3"/>Tentar novamente</button></div> : loading ? <div className="grid grid-cols-1 md:grid-cols-3 gap-5">{[1,2,3].map((item)=><div key={item} className="animate-pulse bg-surface border border-line rounded-2xl aspect-[16/10]"/>)}</div> : venues.length ? <div className="grid grid-cols-1 md:grid-cols-3 gap-5">{venues.map((venue) => {
+        {loadError ? <div role="alert" className="mt-6 border border-rust/40 bg-rusttint rounded-2xl p-5 lg:p-6 text-sm text-rust">{loadError}<button onClick={() => setReloadCount((count) => count + 1)} className="ml-3 underline inline-flex items-center gap-1"><RefreshCw className="w-3 h-3"/>Tentar novamente</button></div> : loading ? <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">{[1,2,3].map((item)=><div key={item} className="animate-pulse bg-surface border border-line rounded-2xl aspect-[16/10]"/>)}</div> : venues.length ? <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">{venues.map((venue) => {
           const firstPrice = Math.min(...venue.slots.map((slot) => slot.priceCents));
           const price = venue.category === 'cedido' ? 'Grátis' : Number.isFinite(firstPrice) ? formatBRL(firstPrice) : 'Consultar';
           const displayPrice = price.endsWith(',00') ? price.slice(0, -3) : price;
@@ -132,7 +134,7 @@ export default function Reservar() {
               {venue.photos[0]?.url ? <img src={venue.photos[0].url} alt={venue.name} className="w-full h-full object-cover" /> : <div className="w-full h-full bg-paperdim flex items-center justify-center text-xs text-inksoft">Foto indisponível</div>}
               {badge && <div className="absolute top-3 right-3">{badge}</div>}
             </div>
-            <div className="p-4 space-y-3 flex-grow flex flex-col">
+            <div className="p-5 lg:p-6 space-y-4 flex-grow flex flex-col">
               <div>
                 <div className="flex justify-between items-start gap-2">
                   <h3 className="font-display text-base text-ink leading-tight">{venue.name}</h3>
@@ -155,8 +157,8 @@ export default function Reservar() {
               </div>
             </div>
           </article>;
-        })}</div> : <div className="border border-dashed border-line rounded-2xl p-10 text-center text-sm text-inksoft">Nenhum local corresponde aos filtros.</div>}
-        <div className="bg-surface rounded-2xl border border-line p-6 grid sm:grid-cols-3 gap-6 card">
+        })}</div> : <div className="mt-6 border border-dashed border-line rounded-2xl p-8 sm:p-10 text-center text-sm text-inksoft">Nenhum local corresponde aos filtros.</div>}
+        <div className="mt-8 bg-surface rounded-2xl border border-line p-5 lg:p-6 grid sm:grid-cols-3 gap-6 lg:gap-8 card">
           <div className="flex gap-3">
             <div className="w-9 h-9 rounded-full bg-pitchtint flex items-center justify-center flex-shrink-0"><Check className="w-4 h-4 text-pitch" /></div>
             <div><p className="font-display text-ink text-sm tracking-wide mb-1">CANCELAMENTO LIVRE</p><p className="text-xs text-inksoft">Até 24h antes: reembolso de 100% da sua cota.</p></div>

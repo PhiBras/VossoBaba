@@ -96,7 +96,7 @@ export default function Perfil() {
       <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45"/>
       <div className="absolute inset-0 bg-gradient-to-r from-[#030806]/95 via-[#030806]/75 to-pitch/45"/>
       <div className="absolute inset-0 turf-dots opacity-25"/>
-      <div className="relative max-w-6xl mx-auto px-5 py-9 sm:py-12">
+      <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16">
         <div className="flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
           <div className="relative w-20 h-20 shrink-0">
             {user?.avatar_url ? <img src={user.avatar_url} alt="Foto do perfil" className="w-20 h-20 rounded-full object-cover ring-2 ring-white/30"/> : <div className="w-20 h-20 rounded-full bg-pitch text-white flex items-center justify-center font-display text-xl">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
@@ -123,8 +123,8 @@ export default function Perfil() {
         </div>
       </div>
     </section>
-    <section className="max-w-3xl mx-auto px-5 py-8 sm:py-10 space-y-5">
-      <form onSubmit={submit} className="bg-surface border border-line rounded-2xl p-5 sm:p-7 card space-y-5">
+    <section className="max-w-3xl mx-auto px-5 py-10 lg:py-14 space-y-6">
+      <form onSubmit={submit} className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-5">
         <p className="font-display text-sm tracking-widest text-ink">EDITAR PERFIL</p>
         {loading || isUserLoading ? <p className="text-sm text-inksoft">Carregando perfil…</p> : <>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -136,7 +136,7 @@ export default function Perfil() {
           <button disabled={saving} className="min-h-11 bg-pitch text-white font-display text-xs px-6 py-3 rounded-xl disabled:opacity-50">{saving?'SALVANDO…':'SALVAR ALTERAÇÕES'}</button>
         </>}
       </form>
-      <div className="bg-surface border border-line rounded-2xl p-7 card space-y-5">
+      <div className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-5">
         <p className="font-display text-sm tracking-widest text-ink">CONTA E SEGURANÇA</p>
         <label className="flex min-h-11 justify-between items-center text-sm"><span>Notificações por e-mail e push</span><input type="checkbox" checked={notifications} onChange={(e)=>setNotifications(e.target.checked)} className="h-5 w-5 accent-pitch"/></label>
         <p className="text-xs text-inksoft">A preferência será salva junto com as alterações do perfil.</p>
@@ -151,7 +151,7 @@ export default function Perfil() {
           <button disabled={deleting} className="w-full bg-rust text-mist py-3 rounded-xl text-xs font-display disabled:opacity-50">{deleting?'EXCLUINDO…':'CONFIRMAR EXCLUSÃO'}</button>
         </form>}
       </div>
-      {stats?.recent_matches?.length > 0 && <div className="bg-surface border border-line rounded-2xl p-7 card space-y-3">
+      {stats?.recent_matches?.length > 0 && <div className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-3">
         <p className="font-display text-sm tracking-widest">ÚLTIMAS PARTIDAS</p>
         {stats.recent_matches.map((match)=><div key={`${match.id}-${match.attendance_status}`} className="flex justify-between gap-3 border-b border-line pb-2 text-xs">
           <span>{match.title} · {match.venue?.name || 'Local indisponível'}</span>
