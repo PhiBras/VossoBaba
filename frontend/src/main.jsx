@@ -17,7 +17,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           </ThemeProvider>
         </AuthProvider>
       </ToastProvider>
-      </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>
 );
