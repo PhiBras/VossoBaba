@@ -12,8 +12,8 @@ export default function ModalTermos({ open, onClose }) {
           </button>
         </div>
         <div className="text-xs text-inksoft space-y-3 leading-relaxed">
-          <p><b className="text-ink">Uso de dados:</b> CPF, telefone e foto são usados exclusivamente para validar sua identidade e reduzir fraude/calote entre usuários.</p>
-          <p><b className="text-ink">Pagamentos:</b> valores ficam em custódia até o check-in ser confirmado. Reembolsos seguem a política de cancelamento.</p>
+          <p><b className="text-ink">Uso de dados:</b> o CPF é validado no cadastro. Telefone e foto são informações de perfil.</p>
+          <p><b className="text-ink">Pagamentos:</b> valores ficam em custódia até a finalização da partida. Reembolsos seguem a política de cancelamento.</p>
           <p><b className="text-ink">Exclusão de conta:</b> você pode solicitar a exclusão dos seus dados a qualquer momento.</p>
         </div>
         <button type="button" onClick={onClose} className="w-full bg-paperdim text-ink font-display tracking-widest text-sm py-3 rounded-xl">FECHAR</button>

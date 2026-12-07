@@ -27,7 +27,7 @@ export default function ModalSplit({ open, venue, onClose }) {
       <label className="block"><span className="font-display text-xs tracking-wide text-ink">Quantidade de atletas</span><input type="number" min="2" max="22" value={count} onChange={(event)=>setCount(Math.max(Number(event.target.value)||2,2))} className="mt-1.5 w-full bg-paperdim border border-line text-ink rounded-xl px-3 py-3"/></label>
       <label className="flex gap-2 bg-pitchtint border border-pitch/15 rounded-xl p-4"><input type="checkbox" checked={goalkeeperFree} onChange={(event)=>setGoalkeeperFree(event.target.checked)}/><span className="text-xs"><b className="text-ink">Cota zero para o goleiro</b><br/><span className="text-inksoft">O valor é redistribuído entre os jogadores de linha.</span></span></label>
       <div className="bg-pitchtint border border-pitch/15 rounded-xl p-4"><div className="flex justify-between text-xs"><span className="text-inksoft">Valor total</span><b>{formatBRL(slot?.priceCents || 0)}</b></div><div className="flex justify-between items-center font-display text-xl text-pitch mt-3 pt-3 border-t border-pitch/15"><span className="text-sm">Sua cota Pix</span><b>{loading?'Calculando…':formatBRL(amount.price_cents)}</b></div><p className="text-xs text-inksoft mt-2">Sobra do arredondamento: {formatBRL(amount.remainder_cents)}</p></div>
-      <button onClick={onClose} className="w-full bg-pitch hover:bg-pitchlight text-mist font-display tracking-widest text-sm py-3.5 rounded-xl transition">GERAR LINK PIX NO GRUPO</button>
+      <button onClick={onClose} className="w-full bg-pitch hover:bg-pitchlight text-mist font-display tracking-widest text-sm py-3.5 rounded-xl transition">FECHAR SIMULAÇÃO</button>
     </div>
   </Modal>;
 }

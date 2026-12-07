@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, LogOut, Trash2, Upload } from 'lucide-react';
+import { BadgeCheck, CalendarDays, LogOut, ShieldCheck, Star, Trash2, Trophy, Upload } from 'lucide-react';
 import AppLayout from '../components/layout/AppLayout.jsx';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
@@ -92,35 +92,40 @@ export default function Perfil() {
 
   const displayName = user?.name || name || 'Jogador';
   return <AppLayout>
-    <section className="bg-pitch text-mist relative overflow-hidden">
-      <div className="absolute inset-0 turf-dots opacity-30"/>
-      <div className="relative max-w-6xl mx-auto px-5 py-10 flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
-        <div className="relative w-16 h-16 shrink-0">
-          {user?.avatar_url ? <img src={user.avatar_url} alt="Foto do perfil" className="w-16 h-16 rounded-full object-cover"/> : <div className="w-16 h-16 rounded-full bg-amber text-void flex items-center justify-center font-display">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
-          <label className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-mist text-pitch flex items-center justify-center cursor-pointer" title="Enviar foto">
-            <Upload className="w-3.5 h-3.5"/><input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatar} className="sr-only"/>
-          </label>
-        </div>
-        <div>
-          <h1 className="font-display text-3xl tracking-wide">{displayName}</h1>
-          <p className="text-xs text-mist/80 mt-1">Posição preferida: {position}</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs mt-3">
-            <span>Fair Play <b>{stats?.fair_play_avg?.toFixed(1) ?? '—'}</b></span>
-            <span>Assiduidade <b>{stats ? `${(stats.attendance_score * 20).toFixed(0)}%` : '—'}</b></span>
-            <span>{stats?.games_played ?? '—'} babas</span>
+    <section className="relative overflow-hidden bg-[#030806] text-white">
+      <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45"/>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#030806]/95 via-[#030806]/75 to-pitch/45"/>
+      <div className="absolute inset-0 turf-dots opacity-25"/>
+      <div className="relative max-w-6xl mx-auto px-5 py-9 sm:py-12">
+        <div className="flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
+          <div className="relative w-20 h-20 shrink-0">
+            {user?.avatar_url ? <img src={user.avatar_url} alt="Foto do perfil" className="w-20 h-20 rounded-full object-cover ring-2 ring-white/30"/> : <div className="w-20 h-20 rounded-full bg-pitch text-white flex items-center justify-center font-display text-xl">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
+            <label className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-surface text-pitch flex items-center justify-center cursor-pointer ring-2 ring-[#030806]" title="Enviar foto">
+              <Upload className="w-4 h-4"/><input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatar} className="sr-only"/>
+            </label>
           </div>
-          <div className="flex gap-2 mt-4 text-[11px] flex-wrap">
-            <span className="bg-mist/15 px-2.5 py-1 rounded-full flex gap-1"><Check className="w-3 h-3"/>{user?.cpf ? `CPF ${user.cpf}` : 'CPF não informado'}</span>
-            <span className="bg-mist/15 px-2.5 py-1 rounded-full flex gap-1"><Check className="w-3 h-3"/>{user?.phone_verified ? 'Telefone verificado' : 'Telefone não verificado'}</span>
-            {stats?.vip_pro && !stats?.badges?.some((badge) => badge.code === 'vip_pro') && <span className="bg-amber text-void px-2.5 py-1 rounded-full font-semibold">VIP PRO</span>}
-            {(stats?.badges || []).map((badge) => <span key={badge.code} className="bg-amber text-void px-2.5 py-1 rounded-full font-semibold">{badgeLabels[badge.code] || badge.code}</span>)}
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-xs tracking-widest text-lime mb-1">SEU PERFIL</p>
+            <h1 className="font-display text-3xl sm:text-4xl tracking-wide">{displayName}</h1>
+            <p className="text-sm text-white/70 mt-1">{position}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-5 max-w-xl">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3"><p className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-white/60"><Star className="h-3 w-3 text-amber"/>Fair Play</p><p className="mt-1 font-display text-2xl tabular-nums">{stats?.fair_play_avg?.toFixed(1) ?? '—'}</p></div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3"><p className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-white/60"><ShieldCheck className="h-3 w-3 text-pitchlight"/>Assiduidade</p><p className="mt-1 font-display text-2xl tabular-nums">{stats ? `${(stats.attendance_score * 20).toFixed(0)}%` : '—'}</p></div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3"><p className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-white/60"><CalendarDays className="h-3 w-3 text-lime"/>Partidas</p><p className="mt-1 font-display text-2xl tabular-nums">{stats?.games_played ?? '—'}</p></div>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-4 text-[11px]">
+              {user?.cpf && <span className="bg-white/10 px-2.5 py-1.5 rounded-full flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-pitchlight"/>CPF {user.cpf}</span>}
+              {user?.phone_verified && <span className="bg-white/10 px-2.5 py-1.5 rounded-full flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-pitchlight"/>Telefone verificado</span>}
+              {stats?.vip_pro && !stats?.badges?.some((badge) => badge.code === 'vip_pro') && <span className="bg-lime text-[#04130A] px-2.5 py-1.5 rounded-full font-semibold flex items-center gap-1"><Trophy className="h-3.5 w-3.5"/>VIP PRO</span>}
+              {(stats?.badges || []).map((badge) => <span key={badge.code} className={`px-2.5 py-1.5 rounded-full font-semibold flex items-center gap-1 ${badge.code === 'vip_pro' ? 'bg-lime text-[#04130A]' : 'bg-pitch/20 text-pitchlight'}`}><Trophy className="h-3.5 w-3.5"/>{badgeLabels[badge.code] || badge.code}</span>)}
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section className="max-w-2xl mx-auto px-5 py-10 space-y-6">
+    <section className="max-w-3xl mx-auto px-5 py-8 sm:py-10 space-y-5">
       <form onSubmit={submit} className="bg-surface border border-line rounded-2xl p-5 sm:p-7 card space-y-5">
-        <p className="font-display text-sm tracking-widest">EDITAR PERFIL</p>
+        <p className="font-display text-sm tracking-widest text-ink">EDITAR PERFIL</p>
         {loading || isUserLoading ? <p className="text-sm text-inksoft">Carregando perfil…</p> : <>
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="text-xs text-inksoft">Nome<input required value={name} onChange={(e)=>setName(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
@@ -128,16 +133,16 @@ export default function Perfil() {
             <label className="text-xs text-inksoft">Chave Pix<input value={pix} onChange={(e)=>setPix(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
             <label className="text-xs text-inksoft">Nível<select value={level} onChange={(e)=>setLevel(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"><option>Intermediário</option><option>Avançado</option><option>Iniciante</option></select></label>
           </div>
-          <button disabled={saving} className="bg-pitch text-mist font-display text-xs px-6 py-3 rounded-xl disabled:opacity-50">{saving?'SALVANDO…':'SALVAR ALTERAÇÕES'}</button>
+          <button disabled={saving} className="min-h-11 bg-pitch text-white font-display text-xs px-6 py-3 rounded-xl disabled:opacity-50">{saving?'SALVANDO…':'SALVAR ALTERAÇÕES'}</button>
         </>}
       </form>
       <div className="bg-surface border border-line rounded-2xl p-7 card space-y-5">
-        <p className="font-display text-sm tracking-widest">CONTA E SEGURANÇA</p>
-        <label className="flex justify-between items-center text-sm"><span>Notificações por e-mail e push</span><input type="checkbox" checked={notifications} onChange={(e)=>setNotifications(e.target.checked)}/></label>
+        <p className="font-display text-sm tracking-widest text-ink">CONTA E SEGURANÇA</p>
+        <label className="flex min-h-11 justify-between items-center text-sm"><span>Notificações por e-mail e push</span><input type="checkbox" checked={notifications} onChange={(e)=>setNotifications(e.target.checked)} className="h-5 w-5 accent-pitch"/></label>
         <p className="text-xs text-inksoft">A preferência será salva junto com as alterações do perfil.</p>
         <div className="flex gap-3 border-t border-line pt-5">
-          <button onClick={logout} className="flex-1 bg-paperdim py-3 rounded-xl text-xs font-display flex justify-center gap-2"><LogOut className="w-4 h-4"/>SAIR</button>
-          <button onClick={()=>setDeleting((value)=>!value)} className="flex-1 bg-rusttint text-rust py-3 rounded-xl text-xs font-display flex justify-center gap-2"><Trash2 className="w-4 h-4"/>EXCLUIR CONTA</button>
+          <button onClick={logout} className="flex-1 min-h-11 bg-paperdim py-3 rounded-xl text-xs font-display flex justify-center items-center gap-2"><LogOut className="w-4 h-4"/>SAIR</button>
+          <button onClick={()=>setDeleting((value)=>!value)} className="flex-1 min-h-11 bg-rusttint text-rust py-3 rounded-xl text-xs font-display flex justify-center items-center gap-2"><Trash2 className="w-4 h-4"/>EXCLUIR CONTA</button>
         </div>
         {deleting && <form onSubmit={handleDelete} className="border-t border-line pt-5 space-y-3">
           <p className="text-sm text-rust">A exclusão desativa sua conta e anonimiza seus dados.</p>

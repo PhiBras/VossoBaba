@@ -197,7 +197,7 @@ export default function AnfitriaoCadastro() {
             </label>
             {previews.length > 0 && <div className="flex flex-wrap gap-2 mt-3">{previews.map((url, index) => <img key={url} src={url} alt={`Prévia ${index + 1}`} className="w-20 h-20 object-cover rounded-lg border border-line" />)}</div>}
           </div>
-          <div className="bg-ambertint rounded-xl p-3 text-[11px] text-inksoft flex gap-2"><ShieldCheck className="w-4 h-4 text-amber shrink-0" />Todo campo passa por uma checagem básica antes de ficar visível publicamente.</div>
+          <div className="bg-ambertint rounded-xl p-3 text-[11px] text-inksoft flex gap-2"><ShieldCheck className="w-4 h-4 text-amber shrink-0" />Informe dados e fotos atualizados do espaço para publicar seu anúncio.</div>
           {error && <p role="alert" className="text-sm text-rust bg-rusttint rounded-xl px-3 py-2">{error}</p>}
           <button type="submit" disabled={saving} className="w-full bg-pitch disabled:opacity-60 text-mist font-display text-sm py-3.5 rounded-xl">{saving ? 'ENVIANDO…' : 'PUBLICAR CAMPO'}</button>
         </form>

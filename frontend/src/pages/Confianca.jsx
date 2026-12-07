@@ -51,13 +51,13 @@ export default function Confianca() {
         <div className="absolute inset-0 turf-dots opacity-30"/>
         <div className="relative">
         <p className="font-display text-xs tracking-widest text-amber mb-2">CONFIANÇA</p>
-        <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Sem calote, sem furo, sem climão.</h1>
-        <p className="text-sm text-mist/80 mt-3 max-w-2xl">Três camadas de proteção para quem organiza e para quem entra na vaga.</p>
+        <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Mais confiança em cada partida.</h1>
+        <p className="text-sm text-mist/80 mt-3 max-w-2xl">Recursos de custódia, check-in e reputação para organizar e participar.</p>
         </div>
       </div>
       <div className="grid sm:grid-cols-3 gap-5">{[
-        [Fingerprint, 'IDENTIDADE VALIDADA', 'CPF, telefone e foto são conferidos antes do acesso.'],
-        [Vault, 'CUSTÓDIA PIX', 'A taxa fica retida até o check-in confirmado.'],
+        [Fingerprint, 'CPF VALIDADO NO CADASTRO', 'O CPF é validado no cadastro.'],
+        [Vault, 'PIX EM CUSTÓDIA', 'Os pagamentos ficam em custódia até a finalização da partida.'],
         [QrCode, 'CHECK-IN POR QR CODE', 'A presença é validada na entrada do campo.']
       ].map(([Icon, title, text]) => <article key={title} className="bg-surface border border-line rounded-2xl p-6 card">
         <div className="w-11 h-11 rounded-full bg-pitchtint flex items-center justify-center"><Icon className="w-5 h-5 text-pitch"/></div>
