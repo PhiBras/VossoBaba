@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ShieldAlert, Sparkles, Star } from 'lucide-react';
+import { BadgeCheck, ClockAlert, ShieldAlert, Sparkles, Star } from 'lucide-react';
 import AppLayout from '../components/layout/AppLayout.jsx';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
@@ -122,15 +122,18 @@ export default function Avaliar() {
   };
 
   return <AppLayout>
-    <section className="max-w-xl mx-auto px-5 py-10 sm:py-12">
-      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-7 card space-y-7">
-        <p className="font-display text-xs tracking-widest text-pitch">AVALIAÇÃO PÓS-JOGO</p>
+    <section className="max-w-2xl mx-auto px-5 py-8 sm:py-10">
+      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-7 card space-y-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-display text-xs tracking-widest text-pitch">AVALIAÇÃO PÓS-JOGO</p>
+          {match?.status === 'encerrado' && <span className="rounded-full bg-paperdim px-3 py-1.5 text-[10px] font-semibold tracking-wide text-inksoft">ENCERRADA</span>}
+        </div>
         {loading ? <p className="text-sm text-inksoft">Carregando partida…</p> : !match ? (
           <p className="text-sm text-inksoft">Partida não encontrada.</p>
         ) : <>
-          <div>
+          <div className="rounded-2xl bg-[#030806] p-5 sm:p-6 text-white">
             <h1 className="font-display text-2xl sm:text-3xl tracking-wide">{match.title}</h1>
-            <p className="text-xs text-inksoft mt-1">{new Date(match.startsAt).toLocaleString('pt-BR')}</p>
+            <p className="text-xs text-white/65 mt-2">{new Date(match.startsAt).toLocaleString('pt-BR')}</p>
           </div>
           {hasSubmitted ? <p className="rounded-xl bg-pitchtint p-4 text-sm text-pitch">Sua avaliação de jogadores já foi enviada. Obrigado por participar.</p> : (
             <div className="space-y-5">
@@ -138,18 +141,18 @@ export default function Avaliar() {
                 const playerRating = ratings[player.userId] || { stars: 5, tags: [] };
                 return <article key={player.userId} className="bg-paperdim border border-line rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-medium text-sm">{player.name}</p>
-                    <div className="flex gap-1">{[1, 2, 3, 4, 5].map((value) => (
+                    <p className="font-semibold text-sm">{player.name}</p>
+                    <div className="flex items-center gap-2"><span className="font-display text-2xl tabular-nums text-amber">{playerRating.stars}.0</span><div className="flex gap-1">{[1, 2, 3, 4, 5].map((value) => (
                       <button key={value} onClick={() => updateRating(player.userId, { stars: value })}
                         aria-label={`${value} estrelas para ${player.name}`}>
-                        <Star className={`w-5 h-5 ${value <= playerRating.stars ? 'fill-amber text-amber' : 'text-inksoft'}`}/>
+                        <Star className={`w-6 h-6 ${value <= playerRating.stars ? 'fill-amber text-amber' : 'text-inksoft'}`}/>
                       </button>
-                    ))}</div>
+                    ))}</div></div>
                   </div>
                   <div className="flex gap-2 flex-wrap">{ratingTags.map((tag) => (
                     <button key={tag} onClick={() => toggleTag(player.userId, tag)}
-                      className={`text-xs px-3 py-1.5 rounded-full ${playerRating.tags.includes(tag) ? 'bg-pitch text-mist' : 'bg-paperdim text-ink'}`}>
-                      {tag}
+                      className={`min-h-11 text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 ${playerRating.tags.includes(tag) ? 'bg-pitch text-white' : 'bg-paperdim text-ink'}`}>
+                      <BadgeCheck className="h-3.5 w-3.5"/>{tag}
                     </button>
                   ))}</div>
                 </article>;
@@ -187,8 +190,9 @@ export default function Avaliar() {
           )}
 
           {isOrganizer && match.players.some((player) => player.status === 'confirmado') && (
-            <div className="bg-rusttint rounded-xl p-4 space-y-3">
-              <p className="font-display text-sm flex gap-2 text-rust"><ShieldAlert className="w-4 h-4"/>REGISTRAR FURO</p>
+            <div className="bg-rusttint border border-rust/20 rounded-xl p-4 space-y-3">
+              <p className="font-display text-sm tracking-wide flex gap-2 text-rust"><ClockAlert className="w-4 h-4"/>FALTOU SEM AVISAR?</p>
+              <p className="font-display text-xs flex gap-2 text-rust"><ShieldAlert className="w-4 h-4"/>REGISTRAR FURO</p>
               <p className="text-xs text-inksoft">Marque apenas quem não compareceu. O registro reduz a assiduidade e pode gerar bloqueio temporário.</p>
               <div className="flex gap-2">
                 <select value={strikeTarget} onChange={(event) => setStrikeTarget(event.target.value)}

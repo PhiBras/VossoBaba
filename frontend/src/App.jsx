@@ -10,6 +10,7 @@ import ProtectedRoute from './components/layout/ProtectedRoute.jsx';
 import MontarTime from './pages/MontarTime.jsx';
 import Confianca from './pages/Confianca.jsx';
 import Avaliar from './pages/Avaliar.jsx';
+import Avaliacoes from './pages/Avaliacoes.jsx';
 import MeusBabas from './pages/MeusBabas.jsx';
 import Perfil from './pages/Perfil.jsx';
 import AnfitriaoCadastro from './pages/AnfitriaoCadastro.jsx';
@@ -27,6 +28,7 @@ export default function App() {
       <Route path="/reservar" element={<Reservar />} />
       <Route path="/montar-time" element={<MontarTime />} />
       <Route path="/confianca" element={<Confianca />} />
+      <Route path="/avaliar" element={<ProtectedRoute><Avaliacoes /></ProtectedRoute>} />
       <Route path="/avaliar/:matchId" element={<ProtectedRoute><Avaliar /></ProtectedRoute>} />
       <Route path="/meus-babas" element={<ProtectedRoute><MeusBabas /></ProtectedRoute>} />
       <Route path="/perfil" element={<ProtectedRoute><Perfil /></ProtectedRoute>} />
