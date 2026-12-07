@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { auth } from '../middlewares/auth.js';
 import { uploadAvatar } from '../middlewares/upload.js';
 import { validate } from '../middlewares/validate.js';
-import { deleteUserSchema, updateUserSchema } from '../schemas/userSchemas.js';
+import { deleteUserSchema, notificationParamsSchema, updateUserSchema } from '../schemas/userSchemas.js';
 import * as userService from '../services/userService.js';
 
 export const userRoutes = Router();
@@ -60,6 +60,15 @@ userRoutes.get('/me/notifications', async (req, res, next) => {
 userRoutes.patch('/me/notifications/read-all', async (req, res, next) => {
   try {
     await userService.markNotificationsRead(req.user.id);
+    res.json({ status: 'ok' });
+  } catch (error) {
+    next(error);
+  }
+});
+
+userRoutes.patch('/me/notifications/:id/read', validate(notificationParamsSchema), async (req, res, next) => {
+  try {
+    await userService.markNotificationRead(req.user.id, req.validated.params.id);
     res.json({ status: 'ok' });
   } catch (error) {
     next(error);

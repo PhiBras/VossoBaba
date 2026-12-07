@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Bell, Moon, Sun, CirclePlus, ShieldCheck, CalendarDays, UsersRound, ClipboardList, UserRound, Star } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
@@ -41,7 +42,7 @@ export default function AppLayout({ children }) {
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-rust text-white text-[9px] font-bold flex items-center justify-center">{unreadCount}</span>}
               </button>
-              <NotificationsDropdown open={notificationsOpen} onUnreadCount={setUnreadCount} />
+              <NotificationsDropdown open={notificationsOpen} onUnreadCount={setUnreadCount} onClose={() => setNotificationsOpen(false)} />
             </div>}
             <button onClick={toggleTheme} aria-label="Alternar tema claro/escuro" className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition shrink-0">
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
@@ -70,7 +71,7 @@ export default function AppLayout({ children }) {
                 <button aria-label="Notificações" onClick={() => setNotificationsOpen((value) => !value)} className="relative w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white">
                   <Bell className="w-4 h-4" />{unreadCount > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-rust text-white text-[9px] font-bold flex items-center justify-center">{unreadCount}</span>}
                 </button>
-                <NotificationsDropdown open={notificationsOpen} onUnreadCount={setUnreadCount} />
+                <NotificationsDropdown open={notificationsOpen} onUnreadCount={setUnreadCount} onClose={() => setNotificationsOpen(false)} />
               </div>
             )}
             <button onClick={toggleTheme} aria-label="Alternar tema" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white">

@@ -39,3 +39,7 @@ export async function getNotifications() {
 export async function markNotificationsRead() {
   return api('/users/me/notifications/read-all', { method: 'PATCH' });
 }
+
+export async function markNotificationRead(id) {
+  return api(`/users/me/notifications/${encodeURIComponent(id)}/read`, { method: 'PATCH' });
+}

@@ -123,3 +123,10 @@ export async function markNotificationsRead(userId) {
     .eq('user_id', userId).eq('is_read', false);
   throwOnError(error);
 }
+
+export async function markNotificationRead(userId, notificationId) {
+  const { data, error } = await supabase.from('notifications').update({ is_read: true })
+    .eq('id', notificationId).eq('user_id', userId).select('id').maybeSingle();
+  throwOnError(error);
+  if (!data) throw new AppError('NOTIFICATION_NOT_FOUND', 'Notificação não encontrada.', 404);
+}

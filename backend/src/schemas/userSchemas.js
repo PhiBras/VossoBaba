@@ -26,3 +26,9 @@ export const deleteUserSchema = z.object({
   params: z.object({}),
   query: z.object({})
 });
+
+export const notificationParamsSchema = z.object({
+  body: z.object({}),
+  params: z.object({ id: z.string().uuid() }),
+  query: z.object({})
+});
