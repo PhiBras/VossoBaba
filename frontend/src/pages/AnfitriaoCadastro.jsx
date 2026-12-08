@@ -132,17 +132,17 @@ export default function AnfitriaoCadastro() {
     <AppLayout>
       <section className="bg-pitch text-mist relative overflow-hidden">
         <div className="absolute inset-0 turf-dots opacity-40" />
-        <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
           <p className="font-display text-xs tracking-widest text-amber mb-2">SEJA UM ANFITRIÃO</p>
           <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Anuncie seu campo no VossoBaba</h1>
           <p className="text-sm text-mist/80 mt-2 max-w-lg">Cadastre seu espaço, horários, preços e comodidades.</p>
         </div>
       </section>
-      <section className="max-w-2xl mx-auto px-5 py-10 lg:py-14">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
         <form onSubmit={submit} noValidate className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-6">
           <div>
             <p className="font-display text-sm tracking-widest text-ink mb-6">DADOS DO LOCAL</p>
-            <div className="grid sm:grid-cols-2 gap-6 lg:gap-8 text-sm">
+            <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 text-sm">
               <label className="block sm:col-span-2"><span className="block text-xs text-inksoft mb-1.5">Nome do campo</span><input required value={form.name} onChange={(event) => updateForm('name', event.target.value)} placeholder="Ex.: Arena do Zé" className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
               <label className="block"><span className="block text-xs text-inksoft mb-1.5">Bairro</span><input required value={form.neighborhood} onChange={(event) => updateForm('neighborhood', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
               <label className="block"><span className="block text-xs text-inksoft mb-1.5">Endereço</span><input required value={form.address} onChange={(event) => updateForm('address', event.target.value)} className="w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30" /></label>
@@ -155,7 +155,7 @@ export default function AnfitriaoCadastro() {
 
           <fieldset>
             <legend className="font-display text-sm tracking-widest text-ink mb-6">MODELO DO ANÚNCIO</legend>
-            <div className="grid grid-cols-2 gap-6 text-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
               {[[ 'pago', 'Privado pago' ], [ 'cedido', 'Cedido / grátis' ]].map(([value, label]) => (
                 <label key={value} className={`flex items-center gap-2 border rounded-xl p-3 cursor-pointer ${form.category === value ? 'border-pitch bg-pitchtint' : 'border-line'}`}>
                   <input type="radio" name="category" value={value} checked={form.category === value} onChange={() => updateForm('category', value)} />

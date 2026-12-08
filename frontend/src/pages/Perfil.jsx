@@ -96,7 +96,7 @@ export default function Perfil() {
       <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45"/>
       <div className="absolute inset-0 bg-gradient-to-r from-[#030806]/95 via-[#030806]/75 to-pitch/45"/>
       <div className="absolute inset-0 turf-dots opacity-25"/>
-      <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
           <div className="relative w-20 h-20 shrink-0">
             {user?.avatar_url ? <img src={user.avatar_url} alt="Foto do perfil" className="w-20 h-20 rounded-full object-cover ring-2 ring-white/30"/> : <div className="w-20 h-20 rounded-full bg-pitch text-white flex items-center justify-center font-display text-xl">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
@@ -123,11 +123,11 @@ export default function Perfil() {
         </div>
       </div>
     </section>
-    <section className="max-w-3xl mx-auto px-5 py-10 lg:py-14 space-y-6">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6">
       <form onSubmit={submit} className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-5">
         <p className="font-display text-sm tracking-widest text-ink">EDITAR PERFIL</p>
         {loading || isUserLoading ? <p className="text-sm text-inksoft">Carregando perfil…</p> : <>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
             <label className="text-xs text-inksoft">Nome<input required value={name} onChange={(e)=>setName(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
             <label className="text-xs text-inksoft">Posição<select value={position} onChange={(e)=>setPosition(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30">{Object.entries(positionsByModality).map(([modality, options])=><optgroup key={modality} label={modalityLabels[modality]}>{options.map((option)=><option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}<optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option)=><option key={option}>{option}</option>)}</optgroup></select></label>
             <label className="text-xs text-inksoft">Chave Pix<input value={pix} onChange={(e)=>setPix(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>

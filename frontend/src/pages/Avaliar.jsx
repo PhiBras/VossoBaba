@@ -122,7 +122,7 @@ export default function Avaliar() {
   };
 
   return <AppLayout>
-    <section className="max-w-2xl mx-auto px-5 py-10 lg:py-14">
+    <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
       <div className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card space-y-6">
         <div className="flex items-center justify-between gap-3">
           <p className="font-display text-xs tracking-widest text-pitch">AVALIAÇÃO PÓS-JOGO</p>
@@ -169,7 +169,7 @@ export default function Avaliar() {
 
               <div>
                 <p className="font-display text-sm tracking-wide flex gap-2"><Sparkles className="w-4 h-4 text-amber"/>DESTAQUES DA PARTIDA</p>
-                <div className="grid sm:grid-cols-2 gap-3 mt-3">{highlightCategories.map(([category, label]) => (
+                <div className="grid lg:grid-cols-2 gap-3 mt-3">{highlightCategories.map(([category, label]) => (
                   <label key={category} className="text-xs text-inksoft">{label}
                     <select value={highlights[category] || ''} onChange={(event) => setHighlights((current) => ({
                       ...current, [category]: event.target.value

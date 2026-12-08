@@ -46,7 +46,7 @@ export default function Confianca() {
   const badgeCodes = new Set((stats?.badges || []).map((badge) => badge.code));
 
   return <AppLayout>
-    <section className="max-w-6xl mx-auto px-5 py-10 lg:py-14 space-y-6 lg:space-y-8">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 lg:space-y-8">
       <div className="relative overflow-hidden rounded-2xl bg-pitch p-6 sm:p-8 lg:p-10 text-mist">
         <div className="absolute inset-0 turf-dots opacity-30"/>
         <div className="relative">
@@ -55,7 +55,7 @@ export default function Confianca() {
         <p className="text-sm text-mist/80 mt-3 max-w-2xl">Recursos de custódia, check-in e reputação para organizar e participar.</p>
         </div>
       </div>
-      <div className="grid sm:grid-cols-3 gap-6 lg:gap-8">{[
+      <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">{[
         [Fingerprint, 'CPF VALIDADO NO CADASTRO', 'O CPF é validado no cadastro.'],
         [Vault, 'PIX EM CUSTÓDIA', 'Os pagamentos ficam em custódia até a finalização da partida.'],
         [QrCode, 'CHECK-IN POR QR CODE', 'A presença é validada na entrada do campo.']
@@ -63,7 +63,7 @@ export default function Confianca() {
         <div className="w-11 h-11 rounded-full bg-pitchtint flex items-center justify-center"><Icon className="w-5 h-5 text-pitch"/></div>
         <p className="font-display tracking-wide mt-4">{title}</p><p className="text-xs text-inksoft mt-2 leading-relaxed">{text}</p>
       </article>)}</div>
-      <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+      <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
         <article className="bg-surface border border-line rounded-2xl p-5 lg:p-6 card">
           <p className="font-display text-sm tracking-wide flex gap-2 mb-6"><Activity className="w-4 h-4 text-pitch"/>SUA REPUTAÇÃO</p>
           {loading ? <p className="text-xs text-inksoft mt-3">Carregando estatísticas…</p> : <>

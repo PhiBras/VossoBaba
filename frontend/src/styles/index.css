@@ -100,6 +100,11 @@
 }
 
 body { font-family: 'Inter', sans-serif; }
+html, body { max-width: 100%; overflow-x: clip; }
+main { min-width: 0; }
+main :where(.flex, .grid) > * { min-width: 0; }
+main :where(h1, h2, h3, p, a, button, span) { overflow-wrap: anywhere; }
+main input, main select, main textarea { min-width: 0; max-width: 100%; }
 select option, select optgroup {
   background-color: var(--c-surface);
   color: var(--c-ink);

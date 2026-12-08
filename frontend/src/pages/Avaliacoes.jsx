@@ -43,13 +43,13 @@ export default function Avaliacoes() {
       <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45"/>
       <div className="absolute inset-0 bg-gradient-to-r from-[#030806]/95 via-[#030806]/70 to-pitch/45"/>
       <div className="absolute inset-0 turf-dots opacity-30"/>
-      <div className="relative max-w-6xl mx-auto px-5 py-14 lg:py-16">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <p className="font-display text-xs tracking-widest text-lime mb-2">PÓS-JOGO</p>
         <h1 className="font-display text-4xl sm:text-5xl tracking-wide">Suas avaliações</h1>
         <p className="mt-2 max-w-xl text-sm text-white/75">Avalie quem esteve em campo e ajude a manter o respeito em cada baba.</p>
       </div>
     </section>
-    <section className="max-w-3xl mx-auto px-5 py-10 lg:py-14 space-y-6">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6">
       {loading ? [1, 2, 3].map((item) => <div key={item} className="h-24 animate-pulse rounded-2xl border border-line bg-surface"/>) :
         error ? <div role="alert" className="rounded-2xl border border-rust/30 bg-rusttint p-5 text-sm text-rust">{error}</div> :
           matches.length ? matches.map(({ match, evaluated }) => (
