@@ -1,12 +1,12 @@
 import { Activity, Fingerprint, QrCode, Vault } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import AppLayout from '../components/layout/AppLayout.jsx';
-import MatchCheckinPanel from '../components/MatchCheckinPanel.jsx';
-import ModalPagamento from '../components/modals/ModalPagamento.jsx';
+import PlayerPresenceQr from '../components/PlayerPresenceQr.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { listMyMatches } from '../services/matches.js';
 import { getMyStats } from '../services/users.js';
-import { getPayment } from '../services/payments.js';
+import { getPlayerCheckinState } from '../utils/playerCheckin.js';
 
 const badgeLabels = {
   vip_pro: 'VIP PRO',
@@ -19,7 +19,6 @@ export default function Confianca() {
   const [matches, setMatches] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [payment, setPayment] = useState(null);
 
   const reload = useCallback(async () => {
     try {
@@ -35,15 +34,10 @@ export default function Confianca() {
 
   useEffect(() => { reload(); }, [reload]);
 
-  const openPayment = async (paymentId) => {
-    try {
-      setPayment(await getPayment(paymentId));
-    } catch (error) {
-      showToast(error.message);
-    }
-  };
-
   const badgeCodes = new Set((stats?.badges || []).map((badge) => badge.code));
+  const nextPresenceMatch = matches
+    .filter((match) => getPlayerCheckinState(match))
+    .sort((left, right) => new Date(left.startsAt).getTime() - new Date(right.startsAt).getTime())[0];
 
   return <AppLayout>
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 lg:space-y-8">
@@ -84,20 +78,19 @@ export default function Confianca() {
             </div>}
           </>}
         </article>
-        <article className="bg-pitch rounded-2xl p-5 lg:p-6 text-mist relative overflow-hidden">
-          <div className="absolute inset-0 turf-dots opacity-30"/>
-          <div className="relative">
-            <p className="font-display text-sm tracking-wide flex gap-2 mb-6"><QrCode className="w-4 h-4"/>CHECK-IN DE PARTIDAS</p>
-            {loading ? <p className="text-xs">Carregando…</p> : matches.filter((match) => match.myStatus).length ? (
-              <div className="space-y-4">{matches.filter((match) => match.myStatus).map((match) => <div key={match.id} className="rounded-xl bg-surface p-5 lg:p-6 text-ink border border-line">
-                <p className="font-display text-sm">{match.title}</p>
-                <MatchCheckinPanel match={match} onPay={() => openPayment(match.myPayment?.id)} onRefresh={reload}/>
-              </div>)}</div>
-            ) : <p className="text-xs text-mist/80">Nenhum check-in disponível no momento.</p>}
-          </div>
+        <article className="min-w-0 bg-surface border border-line rounded-2xl p-5 lg:p-6 text-ink card">
+          <p className="font-display text-sm tracking-wide flex gap-2 mb-6"><QrCode className="w-4 h-4 text-pitch"/>SEU QR DE PRESENÇA</p>
+          {loading ? <p className="text-sm text-inksoft">Carregando…</p> : nextPresenceMatch ? <div className="min-w-0">
+            <h2 className="break-words font-display text-lg">{nextPresenceMatch.title}</h2>
+            <p className="mt-1 break-words text-sm text-inksoft">{nextPresenceMatch.venue?.name || 'Local a combinar'} · {new Date(nextPresenceMatch.startsAt).toLocaleString('pt-BR')}</p>
+            <PlayerPresenceQr match={nextPresenceMatch} size={264}/>
+            <Link to="/meus-babas" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-pitch underline underline-offset-4">Ver todos em Meus babas</Link>
+          </div> : <div>
+            <p className="text-sm text-inksoft">Você não tem nenhum baba confirmado. Reserve uma vaga em Montar time.</p>
+            <Link to="/montar-time" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-pitch px-5 py-3 text-sm font-display text-white">Montar time</Link>
+          </div>}
         </article>
       </div>
     </section>
-    <ModalPagamento open={Boolean(payment)} payment={payment} onClose={() => setPayment(null)} onPaid={() => { showToast('Pagamento confirmado. Sua vaga está garantida.'); setPayment(null); reload(); }}/>
   </AppLayout>;
 }

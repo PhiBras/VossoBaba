@@ -8,11 +8,13 @@ import ModalCaixa from '../components/modals/ModalCaixa.jsx';
 import ModalPagamento from '../components/modals/ModalPagamento.jsx';
 import ModalSorteio from '../components/modals/ModalSorteio.jsx';
 import MatchCheckinPanel from '../components/MatchCheckinPanel.jsx';
+import PlayerPresenceQr from '../components/PlayerPresenceQr.jsx';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { cancelMatch, finalizeMatch, leaveMatch, listMyMatches } from '../services/matches.js';
 import { getPayment } from '../services/payments.js';
 import { formatBRL } from '../utils/money.js';
+import { getPlayerCheckinState } from '../utils/playerCheckin.js';
 
 function refundPercent(startsAt, now) {
   const hoursUntilStart = (new Date(startsAt).getTime() - now) / 3600000;
@@ -30,7 +32,7 @@ const myStatusLabels = {
   pendente_pagamento: 'Aguardando pagamento',
   confirmado: 'Confirmado',
   lista_espera: 'Lista de espera',
-  presente: 'Presente',
+  presente: 'Presença confirmada',
   furo: 'Furo',
   organizador: 'Organizador'
 };
@@ -169,7 +171,12 @@ export default function MeusBabas() {
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-pitch transition-all" style={{width:`${Math.min(100, confirmedPlayers / Math.max(Number(match.maxPlayers), 1) * 100)}%`}}/></div>
             {match.status === 'aberto' && <p className="mt-2 text-[11px] text-inksoft">{playersNeeded ? `Faltam ${playersNeeded} para confirmar.` : 'Mínimo de participantes atingido.'}</p>}
           </div>}
-          {match.myStatus && <MatchCheckinPanel match={match} onPay={()=>openPayment(match.myPayment?.id)} onRefresh={reload} />}
+          {isOrganizer && ['aberto', 'confirmado'].includes(match.status) && (match.players || []).some((player) => ['confirmado', 'presente'].includes(player.status)) && <MatchCheckinPanel match={match} onRefresh={reload} />}
+          {match.myStatus === 'confirmado' && getPlayerCheckinState(match, now) === 'qr' && <PlayerPresenceQr match={match} collapsible />}
+          {match.myStatus === 'pendente_pagamento' && <div className="mt-4 rounded-xl border border-amber/20 bg-ambertint p-4 text-xs text-ink">
+            <p>Pague a vaga para liberar seu QR de check-in.</p>
+            {match.myPayment?.id && <button type="button" onClick={()=>openPayment(match.myPayment.id)} className="mt-3 min-h-11 rounded-full bg-amber px-5 py-2.5 text-[10px] font-display tracking-widest text-void">PAGAR AGORA</button>}
+          </div>}
           {isOrganizer && <div className="mt-4 grid grid-cols-2 gap-2">
             <button onClick={()=>setCashMatch(match)} className="min-h-11 bg-paperdim text-pitch font-display tracking-wide text-xs rounded-xl hover:bg-pitchtint transition"><Wallet className="inline w-3.5 h-3.5 mr-1"/>CAIXA</button>
             {match.inviteCode ? <button onClick={()=>copyInvite(match.inviteCode)} className="min-h-11 bg-paperdim text-inksoft font-display tracking-wide text-xs rounded-xl hover:text-ink transition">COPIAR CONVITE</button> : <a href={`https://wa.me/?text=${inviteMessage}`} target="_blank" rel="noreferrer" className="min-h-11 bg-paperdim text-inksoft font-display tracking-wide text-xs rounded-xl flex items-center justify-center gap-1 hover:text-ink transition"><MessageCircle className="w-3.5 h-3.5"/>CONVIDAR</a>}
