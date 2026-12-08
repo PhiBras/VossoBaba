@@ -370,6 +370,9 @@ export async function cancelMatch(matchId, userId, reason) {
   if (['cancelado', 'encerrado'].includes(match.status)) {
     throw new AppError('MATCH_ALREADY_CLOSED', 'Esta partida já foi encerrada.', 409);
   }
+  if (!['aberto', 'confirmado'].includes(match.status) || new Date(match.starts_at).getTime() <= Date.now()) {
+    throw new AppError('MATCH_CANCELLATION_UNAVAILABLE', 'Este baba já aconteceu ou não pode mais ser cancelado.', 409);
+  }
   const { data: players, error: playersError } = await supabase.from('match_players')
     .select('id,user_id,status').eq('match_id', matchId).neq('status', 'cancelado');
   throwOnError(playersError);

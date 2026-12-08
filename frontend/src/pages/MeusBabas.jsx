@@ -59,8 +59,10 @@ export default function MeusBabas() {
   const reload = useCallback(async () => {
     try {
       setList(await listMyMatches());
+      return true;
     } catch (error) {
       showToast(error.message);
+      return false;
     } finally {
       setLoading(false);
     }
@@ -76,7 +78,12 @@ export default function MeusBabas() {
     try {
       if (isOrganizer) {
         await cancelMatch(match.id);
-        showToast('Baba cancelado e jogadores notificados.');
+        setSelectedMatch(null);
+        const refreshed = await reload();
+        showToast(refreshed
+          ? 'Baba cancelado e jogadores notificados.'
+          : 'Baba cancelado. Atualize a página para ver o histórico.');
+        return;
       } else {
         const result = await leaveMatch(match.id);
         showToast(result.has_payment
