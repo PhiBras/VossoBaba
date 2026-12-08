@@ -129,9 +129,9 @@ export async function listMatches(filters = {}, viewerId = null) {
 
 export async function listMyMatches(userId) {
   const [organized, participated] = await Promise.all([
-    supabase.from('matches').select('id').eq('organizer_id', userId).neq('status', 'cancelado'),
+    supabase.from('matches').select('id').eq('organizer_id', userId),
     supabase.from('match_players').select('match_id').eq('user_id', userId)
-      .in('status', ['pendente_pagamento', 'confirmado', 'lista_espera', 'presente', 'furo'])
+      .in('status', ['pendente_pagamento', 'confirmado', 'lista_espera', 'presente', 'furo', 'cancelado'])
   ]);
   throwOnError(organized.error);
   throwOnError(participated.error);
@@ -141,7 +141,7 @@ export async function listMyMatches(userId) {
   ])];
   if (!ids.length) return [];
   const { data, error } = await supabase.from('matches').select(matchSelect)
-    .in('id', ids).neq('status', 'cancelado').order('starts_at', { ascending: false });
+    .in('id', ids).order('starts_at', { ascending: false });
   throwOnError(error);
   return filterMyMatchRows(data || [], userId).map((row) => ({
     ...mapMatch(row, userId),
