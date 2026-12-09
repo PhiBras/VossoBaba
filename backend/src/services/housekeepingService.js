@@ -6,13 +6,17 @@ function throwOnError(error) {
   if (error) throw error;
 }
 
-export async function runHousekeeping(now = new Date()) {
+async function runHousekeepingOnce(now) {
   const nowIso = now.toISOString();
   const { data: pastMatches, error: pastError } = await supabase.from('matches')
-    .select('id,organizer_id').in('status', ['aberto', 'confirmado', 'em_andamento'])
+    .select('*').in('status', ['aberto', 'confirmado', 'em_andamento'])
     .lte('starts_at', nowIso);
   throwOnError(pastError);
-  for (const match of pastMatches || []) await finalizeMatch(match.id, match.organizer_id, now);
+  const endedMatches = (pastMatches || []).filter((match) => {
+    const defaultEnd = new Date(new Date(match.starts_at).getTime() + 2 * 60 * 60 * 1000);
+    return new Date(match.ends_at || defaultEnd) <= now;
+  });
+  for (const match of endedMatches) await finalizeMatch(match.id, match.organizer_id, now);
 
   const { data: candidates, error: candidatesError } = await supabase.from('matches')
     .select('id,max_players,confirm_threshold_pct')
@@ -55,4 +59,14 @@ export async function runHousekeeping(now = new Date()) {
   for (const matchId of matchIds) {
     while (await promoteWaitlist(matchId)) {}
   }
+}
+
+let activeHousekeeping = null;
+
+export function runHousekeeping(now = new Date()) {
+  if (activeHousekeeping) return activeHousekeeping;
+  activeHousekeeping = runHousekeepingOnce(now).finally(() => {
+    activeHousekeeping = null;
+  });
+  return activeHousekeeping;
 }

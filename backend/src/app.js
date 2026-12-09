@@ -33,7 +33,7 @@ app.use(cors({
     return callback(new Error('Origin não autorizada pelo CORS.'));
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Authorization', 'Content-Type']
+  allowedHeaders: ['Authorization', 'Content-Type', 'X-Idempotency-Key']
 }));
 
 app.use(express.json({

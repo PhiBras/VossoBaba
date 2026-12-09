@@ -25,6 +25,16 @@ import { runHousekeeping } from '../services/housekeepingService.js';
 
 export const matchRoutes = Router();
 
+async function runHousekeepingSafely() {
+  try {
+    await runHousekeeping();
+  } catch (error) {
+    console.error('Falha na manutenção automática de partidas.', {
+      code: error.code || 'HOUSEKEEPING_FAILED'
+    });
+  }
+}
+
 matchRoutes.post('/split-preview', validate(splitPreviewSchema), (req, res) => {
   res.json(matchService.splitCents(
     req.validated.body.total_cost_cents,
@@ -35,7 +45,7 @@ matchRoutes.post('/split-preview', validate(splitPreviewSchema), (req, res) => {
 
 matchRoutes.get('/', optionalAuth, validate(matchListSchema), async (req, res, next) => {
   try {
-    await runHousekeeping();
+    await runHousekeepingSafely();
     res.json({ matches: await matchService.listMatches(req.validated.query, req.user?.id) });
   } catch (error) {
     next(error);
@@ -44,7 +54,7 @@ matchRoutes.get('/', optionalAuth, validate(matchListSchema), async (req, res, n
 
 matchRoutes.get('/mine', auth, async (req, res, next) => {
   try {
-    await runHousekeeping();
+    await runHousekeepingSafely();
     res.json({ matches: await matchService.listMyMatches(req.user.id) });
   } catch (error) {
     next(error);

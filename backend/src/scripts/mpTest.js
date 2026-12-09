@@ -18,15 +18,14 @@ async function main() {
   console.log(JSON.stringify({
     status: order.status || 'indisponível',
     order_id: order.id,
-    pix_code_prefix: pixCode.slice(0, 30)
+    pix_code_length: pixCode.length
   }, null, 2));
 }
 
 main().catch((error) => {
   console.error(JSON.stringify({
-    message: error.message,
+    code: error.code || 'PAYMENT_TEST_FAILED',
     provider_status: error.details?.provider_status || null,
-    mercado_pago: error.providerPayload || null
   }, null, 2));
   process.exitCode = 1;
 });

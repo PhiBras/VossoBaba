@@ -405,10 +405,16 @@ export async function cancelMatch(matchId, userId, reason) {
 
 export async function getMyCheckin(matchId, userId) {
   const { data, error } = await supabase.from('match_players')
-    .select('checkin_token,status,match:matches!inner(starts_at)')
+    .select('checkin_token,status,match:matches!inner(*)')
     .eq('match_id', matchId).eq('user_id', userId).maybeSingle();
   throwOnError(error);
-  if (!data || !['confirmado', 'presente'].includes(data.status)) {
+  const activeStatuses = ['aberto', 'confirmado', 'em_andamento'];
+  const matchStartsAt = data?.match ? new Date(data.match.starts_at) : null;
+  const endsAt = data?.match
+    ? new Date(data.match.ends_at || matchStartsAt.getTime() + 2 * 60 * 60 * 1000)
+    : null;
+  if (!data || !data.match || data.status !== 'confirmado' ||
+      !activeStatuses.includes(data.match.status) || endsAt <= new Date()) {
     throw new AppError('CHECKIN_NOT_AVAILABLE', 'Seu QR de check-in não está disponível.', 404);
   }
   const startsAt = new Date(data.match.starts_at);
@@ -421,9 +427,12 @@ export async function getMyCheckin(matchId, userId) {
 
 export async function checkinPlayer(matchId, organizerId, { token, match_player_id: matchPlayerId }) {
   const { data: match, error: matchError } = await supabase.from('matches')
-    .select('id,starts_at').eq('id', matchId).eq('organizer_id', organizerId).maybeSingle();
+    .select('id,starts_at,status').eq('id', matchId).eq('organizer_id', organizerId).maybeSingle();
   throwOnError(matchError);
   if (!match) throw new AppError('MATCH_NOT_FOUND', 'Partida não encontrada ou você não é o organizador.', 404);
+  if (!['aberto', 'confirmado', 'em_andamento'].includes(match.status)) {
+    throw new AppError('CHECKIN_NOT_AVAILABLE', 'O check-in não está disponível para esta partida.', 409);
+  }
   const now = new Date();
   const startsAt = new Date(match.starts_at);
   const opensAt = startsAt.getTime() - env.CHECKIN_OPENS_MINUTES_BEFORE * 60000;

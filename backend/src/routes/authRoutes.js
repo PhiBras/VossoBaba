@@ -51,7 +51,7 @@ authRoutes.post('/complete-profile', auth, uploadAvatar.single('avatar'), valida
   }
 });
 
-authRoutes.post('/check-availability', validate(availabilitySchema), async (req, res, next) => {
+authRoutes.post('/check-availability', authRateLimit, validate(availabilitySchema), async (req, res, next) => {
   try {
     res.json(await authService.checkAvailability(req.validated.body));
   } catch (error) {

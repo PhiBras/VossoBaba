@@ -63,14 +63,10 @@ export async function mercadoPagoRequest(path, { method = 'GET', body, idempoten
     }
   }
   if (!response.ok) {
-    console.error('Falha na API Orders do Mercado Pago.', {
-      status: response.status,
-      body: JSON.stringify(payload, null, 2)
-    });
+    console.error('Falha na API Orders do Mercado Pago.', { status: response.status });
     const error = new AppError('MERCADOPAGO_API_ERROR', providerMessage(payload), 502, {
       provider_status: response.status
     });
-    error.providerPayload = payload;
     throw error;
   }
   return payload;

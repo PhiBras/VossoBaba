@@ -3,7 +3,7 @@ services:
     name: vossobaba-api
     runtime: node
     rootDir: backend
-    buildCommand: npm install
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -44,9 +44,7 @@ services:
       - key: MP_TEST_PAYER_EMAIL
         sync: false
       - key: PAYMENTS_MODE
-        sync: false
-      - key: DEMO_MODE
-        sync: false
+        value: sandbox
       - key: SANDBOX_TOOLS
         sync: false
       - key: CONFIRM_THRESHOLD_PCT

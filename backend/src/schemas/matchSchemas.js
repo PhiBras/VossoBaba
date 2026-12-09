@@ -14,7 +14,12 @@ const privacySchema = z.enum([
 const futureDateTime = z.string()
   .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/, 'Informe uma data válida com ano de quatro dígitos.')
   .datetime({ offset: true })
-  .refine((value) => new Date(value).getTime() > Date.now(), 'A partida precisa começar no futuro.');
+  .refine((value) => new Date(value).getTime() > Date.now(), 'A partida precisa começar no futuro.')
+  .refine((value) => {
+    const limit = new Date();
+    limit.setFullYear(limit.getFullYear() + 1);
+    return new Date(value).getTime() <= limit.getTime();
+  }, 'A partida deve começar em até um ano.');
 
 export const splitPreviewSchema = z.object({
   body: z.object({

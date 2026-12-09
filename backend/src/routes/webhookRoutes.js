@@ -29,11 +29,11 @@ webhookRoutes.post('/mercadopago', validate(webhookSchema), async (req, res, nex
     const requestId = req.get('x-request-id');
     const body = req.validated.body;
     const providerType = body.type || req.query.type || body.action?.split('.')[0];
-    if (env.MP_WEBHOOK_SECRET && !validSignature(signature, requestId, dataId)) {
-      throw new AppError('INVALID_WEBHOOK_SIGNATURE', 'Assinatura do webhook inválida.', 401);
-    }
     if (!env.MP_WEBHOOK_SECRET) {
-      console.warn('MP_WEBHOOK_SECRET não configurado; webhook aceito sem validação de assinatura.');
+      throw new AppError('WEBHOOK_SECRET_MISSING', 'O webhook do Mercado Pago não está configurado.', 503);
+    }
+    if (!validSignature(signature, requestId, dataId)) {
+      throw new AppError('INVALID_WEBHOOK_SIGNATURE', 'Assinatura do webhook inválida.', 401);
     }
     if (!dataId) throw new AppError('INVALID_WEBHOOK_EVENT', 'O webhook não informou o identificador do evento.', 422);
 

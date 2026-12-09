@@ -23,7 +23,6 @@ const schema = z.object({
   MP_WEBHOOK_SECRET: z.string().optional(),
   MP_TEST_PAYER_EMAIL: z.string().email().optional().or(z.literal('')),
   PAYMENTS_MODE: z.enum(['sandbox', 'production']).default('sandbox'),
-  DEMO_MODE: booleanSchema.default('false'),
   SANDBOX_TOOLS: booleanSchema.default('false'),
   CONFIRM_THRESHOLD_PCT: integerSchema.default(80),
   CONFIRM_DEADLINE_HOURS: integerSchema.default(2),

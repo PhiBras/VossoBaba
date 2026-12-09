@@ -384,7 +384,7 @@ export async function refundPaymentForPlayer(matchPlayerId, refundPct, organizer
       if (env.PAYMENTS_MODE !== 'sandbox') throw error;
       console.warn('O reembolso Sandbox não foi aceito pelo Mercado Pago; mantendo o registro no ledger local.', {
         status: error.status || error.statusCode,
-        body: error.cause || error.message
+        code: error.code || 'MP_REFUND_FAILED'
       });
     }
     const refundedCents = Number(payment.refunded_cents || 0) + refundCents;
