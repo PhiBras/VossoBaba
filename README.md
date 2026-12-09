@@ -1,6 +1,6 @@
 # VossoBaba
 
-Aplicação para reservar quadras, organizar partidas de futebol amador, dividir custos via Pix e acompanhar presença e reputação.
+Aplicação para reservar quadras, organizar partidas de futebol amador, dividir custos via Pix em custódia e acompanhar presença e reputação.
 ## Estrutura
 - `backend/`: API Express, Supabase, autenticação e pagamentos.
 - `frontend/`: aplicação React + Vite.
@@ -19,22 +19,17 @@ npm.cmd install
 npm.cmd run dev
 ```
 ## Variáveis de ambiente
-- Backend: `backend/.env.example` — `NODE_ENV`, `PORT`, `FRONTEND_URL`, `APP_PUBLIC_URL`, `API_PUBLIC_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_AVATARS_BUCKET`, `SUPABASE_VENUES_BUCKET`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_ROUNDS`, `GOOGLE_CLIENT_ID`, `MP_ACCESS_TOKEN`, `MP_PUBLIC_KEY`, `MP_WEBHOOK_SECRET`, `MP_TEST_PAYER_EMAIL`, `PAYMENTS_MODE`, `DEMO_MODE`, `SANDBOX_TOOLS`, `CONFIRM_THRESHOLD_PCT`, `CONFIRM_DEADLINE_HOURS`, `CHECKIN_OPENS_MINUTES_BEFORE`, `CHECKIN_CLOSES_MINUTES_BEFORE`, `PIX_EXPIRATION_MINUTES`, `WAITLIST_PAYMENT_MINUTES`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
+- Backend: `backend/.env.example` — `NODE_ENV`, `PORT`, `FRONTEND_URL`, `APP_PUBLIC_URL`, `API_PUBLIC_URL`, Supabase, JWT, Google OAuth, Mercado Pago, limites de partidas/check-in, Sandbox tools e SMTP. Preencha somente as variáveis necessárias; mantenha chaves secretas no backend.
 - Frontend: `frontend/.env.example` — `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID`, `VITE_MP_PUBLIC_KEY`, `VITE_SANDBOX_TOOLS`.
 
-## Deploy em 5 passos
-1. Supabase: execute os SQLs de `backend/sql/` e mantenha a chave service role apenas no backend.
-2. Render: conecte o repositório, use `backend/render.yaml`, configure as variáveis do backend e confirme `/health`.
-3. Vercel: defina `frontend/` como raiz, configure as variáveis do frontend e faça o deploy.
-4. Google OAuth: cadastre a origem local e a origem Vercel no cliente Web; configure o mesmo Client ID nos dois serviços.
-5. Mercado Pago: configure o webhook de Orders para `API_PUBLIC_URL/api/webhooks/mercadopago` e preencha `MP_WEBHOOK_SECRET`.
+## Deploy e demonstração
+1. Supabase: execute os SQLs versionados em `backend/sql/`; configure URL, service-role key e buckets no Render (nunca no Vite).
+2. Render: conecte `main`, use `backend/render.yaml`, preencha variáveis requeridas, mantenha `PAYMENTS_MODE=sandbox` e valide `/health`.
+3. Vercel: raiz `frontend/`; defina `VITE_API_URL=https://<api>/api`, Google Client ID e chave pública do Mercado Pago; aplique a rewrite SPA existente.
+4. Google OAuth: autorize as origens local e Vercel. Mercado Pago: use credenciais e comprador de teste; configure webhook Orders em `https://<api>/api/webhooks/mercadopago` e seu segredo.
+5. Localmente, copie os `.env.example`, instale dependências em cada pasta e rode `npm run seed` no backend se precisar de quadras demonstrativas. Use contas e credenciais Sandbox separadas de produção.
+6. Valide `cd backend; npm test`, `cd frontend; npm run build`, cadastro/login, reserva, pagamento de teste, check-in, encerramento e avaliação. Roteiro detalhado: [docs/TESTES_MANUAIS.md](docs/TESTES_MANUAIS.md).
 
-## Checklist de demonstração
-1. Criar uma conta e entrar.
-2. Completar perfil e enviar avatar.
-3. Consultar quadras, fotos e horários.
-4. Criar uma partida e conferir rateio e posições.
-5. Entrar na partida e concluir o pagamento Sandbox.
-6. Validar QR e check-in do jogador pelo organizador.
-7. Finalizar a partida, avaliar jogadores/local e conferir reputação.
-8. Conferir ranking local em desktop e celular.
+## API principal
+- `GET /health`; autenticação em `/api/auth`; quadras em `/api/venues`; partidas em `/api/matches`; perfil/notificações em `/api/users`.
+- Pagamentos em `/api/payments`, webhook assinado em `/api/webhooks/mercadopago` e ranking em `/api/rankings`. As rotas privadas exigem JWT; consulte os routers para métodos e validações.

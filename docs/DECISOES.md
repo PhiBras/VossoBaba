@@ -45,6 +45,7 @@ O arquivo `index(2).html` é a referência visual e funcional desta fase. Ele se
 - `attendance_score` permanece na escala de 0 a 5; 4,5 equivale a 90% para o selo VIP PRO.
 - O organizador entra confirmado como `Meia-Atacante`, posição canônica padrão por não haver campo específico no cadastro da partida.
 - `is_recurring` é persistido; a criação automática de partidas futuras não foi especificada nesta fase.
+- Partidas novas aceitam início futuro de no máximo um ano, para evitar agendamentos inválidos ou acidentais.
 - As modalidades compartilham uma lista nova de posições; posições antigas permanecem aceitas para compatibilidade dos perfis e partidas já existentes.
 
 ## Fase 5B — pagamentos e presença
@@ -61,3 +62,7 @@ O arquivo `index(2).html` é a referência visual e funcional desta fase. Ele se
 - Para um único goleiro, ele fica no Verde e o melhor zagueiro disponível ocupa a função de goleiro de linha no Preto.
 - Fair Play usa a média incremental arredondada a duas casas; avaliações e destaques ficam limitados a participantes presentes.
 - Como usuários não possuem cidade no schema atual, o ranking "local" representa o ranking da aplicação, sem expor dados sensíveis.
+
+## Ajustes responsivos
+- Cabeçalho compacto em 1024–1279 px; navegação ampliada em 1280 px ou mais e layout 2xl a partir de 1536 px.
+- Modais limitados a 90dvh; controles e ações adaptados para telas móveis a partir de 360 px.

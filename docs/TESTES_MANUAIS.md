@@ -74,7 +74,7 @@ Os testes de validação do schema podem ser executados sem gravar dados no Supa
 
 ## Fase 5B — Pix Sandbox, custódia e check-in
 
-1. Configure `MP_ACCESS_TOKEN` de teste, `PAYMENTS_MODE=sandbox`, `DEMO_MODE=false` e `SANDBOX_TOOLS=true` no backend; use `VITE_SANDBOX_TOOLS=true` no frontend apenas durante o teste. O pagamento Pix Sandbox pela API Orders exige pagador de teste e envia `first_name=APRO`.
+1. Configure credenciais e pagador de teste do Mercado Pago, `PAYMENTS_MODE=sandbox` e `SANDBOX_TOOLS=true` no backend; use `VITE_SANDBOX_TOOLS=true` no frontend apenas durante o teste. O pagamento Pix Sandbox pela API Orders exige pagador de teste e envia `first_name=APRO`. Não use credenciais ou contas de produção.
 2. Crie compradores de teste no painel Mercado Pago Developers, entre em uma vaga, copie e valide o QR/código Pix. O polling consulta a Order a cada 5 segundos; sem webhook, habilite `SANDBOX_TOOLS` para usar **Ferramenta de teste: confirmar pagamento**.
 3. Para receber webhooks localmente, rode `ngrok http 3333`, configure `API_PUBLIC_URL=https://<host-ngrok>` no backend e registre `https://<host-ngrok>/api/webhooks/mercadopago` como URL de notificações de Orders no painel Mercado Pago. Configure `MP_WEBHOOK_SECRET` com a chave de assinatura do painel.
 4. No horário do jogo, valide o QR de 200px ou token do jogador em **Confiança** ou **Meus babas**; o organizador também pode abrir **Ler QR com a câmera** ou marcar presença manualmente. Após a partida, finalize e confira custódia, caixa e furos.
@@ -87,3 +87,12 @@ Os testes de validação do schema podem ser executados sem gravar dados no Supa
 3. Como organizador, registre um furo para um inscrito ausente; valide histórico, redução da assiduidade e bloqueio ao terceiro furo em 30 dias.
 4. Confira badges e partidas recentes em **Perfil**/**Confiança**, e o top 10 de engajamento em **Montar time**.
 5. `cd backend; npm.cmd test` valida o balanceamento do sorteio e o cálculo incremental da média Fair Play.
+
+## Pré-deploy — demonstração completa
+
+1. Confirme variáveis de backend/frontend conforme os exemplos, domínio Vercel em `FRONTEND_URL`, URLs públicas corretas e `PAYMENTS_MODE=sandbox`; nunca copie chaves reais para o frontend.
+2. Execute o seed de quadras demonstrativas quando necessário e valide que fotos, slots e locais aparecem em `/reservar`; não use dados pessoais reais nas contas de teste.
+3. Crie organizador e jogador de teste. Publique partida futura, entre com o jogador, valide rateio, pagamento de teste, status, fila, QR/check-in e notificações; confirme cancelamento/finalização conforme os prazos e regras.
+4. Conclua avaliação e confira Perfil, Confiança e ranking. Teste refresh de sessão expirada, rotas inexistentes (404), erros de API e imagens indisponíveis.
+5. Valide interface em 360, 768, 1024, 1280, 1440, 1920 e 3440 px; confirme sem rolagem horizontal e modais utilizáveis em celular.
+6. Antes de publicar, rode uma vez `cd backend; npm.cmd test`, `cd backend; npm.cmd audit --omit=dev` e `cd frontend; npm.cmd run build`; revise `git status` para não incluir `.env`, artefatos ou credenciais.
