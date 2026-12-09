@@ -24,6 +24,7 @@ export default function Reservar() {
   const [category, setCategory] = useState('todas');
   const [amenities, setAmenities] = useState([]);
   const [selected, setSelected] = useState(null);
+  const [failedPhotoUrls, setFailedPhotoUrls] = useState(() => new Set());
   const [splitVenue, setSplitVenue] = useState(null);
   const [splitOpen, setSplitOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -131,17 +132,19 @@ export default function Reservar() {
               : null;
           return <article key={venue.id} className="bg-surface rounded-2xl border border-line overflow-hidden card flex flex-col cursor-pointer" onClick={() => setSelected(venue)}>
             <div className="relative aspect-[16/10]">
-              {venue.photos[0]?.url ? <img src={venue.photos[0].url} alt={venue.name} className="w-full h-full object-cover" /> : <div className="w-full h-full bg-paperdim flex items-center justify-center text-xs text-inksoft">Foto indisponível</div>}
+              {venue.photos[0]?.url && !failedPhotoUrls.has(venue.photos[0].url)
+                ? <img src={venue.photos[0].url} alt={venue.name} onError={() => setFailedPhotoUrls((current) => new Set(current).add(venue.photos[0].url))} className="w-full h-full object-cover" />
+                : <div role="img" aria-label={`Foto indisponível: ${venue.name}`} className="w-full h-full bg-gradient-to-br from-pitchtint to-paperdim flex items-center justify-center font-display text-4xl text-pitch">{venue.name?.[0] || 'V'}</div>}
               {badge && <div className="absolute top-3 right-3">{badge}</div>}
             </div>
             <div className="p-5 lg:p-6 space-y-4 flex-grow flex flex-col">
               <div>
                 <div className="flex justify-between items-start gap-2">
-                  <h3 className="font-display text-base text-ink leading-tight">{venue.name}</h3>
+                  <h3 className="min-w-0 break-words font-display text-base text-ink leading-tight">{venue.name}</h3>
                   {Number(venue.rating) > 0 && <span className="text-xs text-amber font-semibold flex items-center gap-0.5 flex-shrink-0"><Star className="w-3.5 h-3.5 fill-amber" />{venue.rating}</span>}
                 </div>
                 <p className="text-xs text-inksoft mt-0.5">{venue.neighborhood}</p>
-                <p className="text-[11px] text-inksoft mt-1 flex items-center gap-1"><MapPin className="w-3 h-3 flex-shrink-0" />{venue.address}</p>
+                <p className="break-words text-[11px] text-inksoft mt-1 flex items-center gap-1"><MapPin className="w-3 h-3 flex-shrink-0" />{venue.address}</p>
               </div>
               <div className="flex gap-1.5 flex-wrap">{(venue.amenities || []).slice(0, 3).map((amenity) => {
                 const item = amenityDisplay[amenity];

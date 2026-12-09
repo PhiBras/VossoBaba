@@ -6,7 +6,7 @@ import { getMyCheckin } from '../services/matches.js';
 import { getPlayerCheckinState } from '../utils/playerCheckin.js';
 
 function formatTime(value) {
-  return new Date(value).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  return new Date(value).toLocaleTimeString('pt-BR', { timeZone: 'America/Bahia', hour: '2-digit', minute: '2-digit' });
 }
 
 export default function PlayerPresenceQr({ match, collapsible = false, size = 200 }) {

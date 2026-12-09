@@ -17,7 +17,7 @@ export default function ModalCheckinScanner({ open, onClose, onDetected }) {
     let active = true;
     handledScanRef.current = false;
     const scanner = new Html5Qrcode(scannerId);
-    scanner.start(
+    const startPromise = scanner.start(
       { facingMode: 'environment' },
       { fps: 10, qrbox: { width: 240, height: 240 } },
       (decodedText) => {
@@ -37,20 +37,14 @@ export default function ModalCheckinScanner({ open, onClose, onDetected }) {
     });
     return () => {
       active = false;
-      const clearScanner = () => {
+      startPromise.then(async () => {
         try {
+          if (scanner.isScanning) await scanner.stop();
           scanner.clear();
         } catch (error) {
-          console.warn('Não foi possível liberar o scanner de check-in.', error);
+          console.warn('Não foi possível liberar o scanner de check-in.', error.message);
         }
-      };
-      if (scanner.isScanning) {
-        scanner.stop().then(clearScanner).catch((error) => {
-          console.warn('Não foi possível encerrar o scanner de check-in.', error);
-        });
-      } else {
-        clearScanner();
-      }
+      });
     };
   }, [open, scannerId, showToast]);
 

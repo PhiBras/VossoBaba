@@ -48,12 +48,12 @@ export default function MatchCheckinPanel({ match, onRefresh }) {
       <div className="flex min-w-0 gap-2">
         <input aria-label={`Token de check-in ${match.title}`} value={token}
           onChange={(event) => setToken(event.target.value)} placeholder="Digite o token"
-          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-inksoft focus:outline-none focus:ring-2 focus:ring-pitch/30" />
+          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2.5 text-base text-ink placeholder:text-inksoft focus:outline-none focus:ring-2 focus:ring-pitch/30" />
         <button type="button" onClick={() => submitCheckin(token)} disabled={!token.trim() || busy}
-          className="rounded-full bg-pitch px-4 text-xs font-display tracking-wide text-mist disabled:opacity-50">Validar</button>
+          className="min-h-10 shrink-0 rounded-full bg-pitch px-4 text-xs font-display tracking-wide text-mist disabled:opacity-50">Validar</button>
       </div>
       <button type="button" onClick={() => setScannerOpen(true)}
-        className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-display tracking-wide text-ink hover:border-pitch transition">
+        className="min-h-10 w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-display tracking-wide text-ink hover:border-pitch transition">
         Ler QR com a câmera
       </button>
       {players.length ? <div className="divide-y divide-line">
@@ -63,7 +63,7 @@ export default function MatchCheckinPanel({ match, onRefresh }) {
             <p className="text-[10px] text-inksoft">{player.position} · {player.status === 'presente' ? 'Presente' : 'Aguardando'}</p>
           </div>
           {player.status === 'confirmado' && <button type="button" onClick={() => submitCheckin({ match_player_id: player.id })} disabled={busy}
-            className="shrink-0 rounded-full bg-pitch px-4 py-2 text-[10px] font-display tracking-wide text-mist disabled:opacity-50">Marcar presença</button>}
+            className="min-h-10 shrink-0 rounded-full bg-pitch px-4 py-2 text-[10px] font-display tracking-wide text-mist disabled:opacity-50">Marcar presença</button>}
         </div>)}
       </div> : <p className="text-xs text-inksoft">Nenhum jogador confirmado para check-in.</p>}
       </div>}

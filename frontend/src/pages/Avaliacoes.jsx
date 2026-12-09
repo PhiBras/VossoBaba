@@ -56,7 +56,7 @@ export default function Avaliacoes() {
             <Link key={match.id} to={`/avaliar/${match.id}`} className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 lg:p-6 card transition hover:border-pitch">
               <div className="min-w-0">
                 <p className="truncate font-display text-lg text-ink">{match.title}</p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-inksoft"><CalendarDays className="h-3.5 w-3.5"/>{new Date(match.startsAt).toLocaleDateString('pt-BR')} · {match.venue?.name || 'Local indisponível'}</p>
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-inksoft"><CalendarDays className="h-3.5 w-3.5"/>{new Date(match.startsAt).toLocaleDateString('pt-BR', { timeZone: 'America/Bahia' })} · {match.venue?.name || 'Local indisponível'}</p>
               </div>
               <span className={`shrink-0 rounded-full px-3 py-1.5 text-[10px] font-semibold ${evaluated ? 'bg-pitchtint text-pitch' : 'bg-ambertint text-amber'}`}>
                 {evaluated ? <><Check className="mr-1 inline h-3 w-3"/>Avaliado</> : <><Clock3 className="mr-1 inline h-3 w-3"/>Pendente</>}

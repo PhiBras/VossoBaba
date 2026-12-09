@@ -20,6 +20,7 @@ export default function Perfil() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState('');
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteConfirmation, setDeleteConfirmation] = useState('');
 
@@ -91,6 +92,7 @@ export default function Perfil() {
   };
 
   const displayName = user?.name || name || 'Jogador';
+  const avatarUrl = user?.avatar_url && user.avatar_url !== failedAvatarUrl ? user.avatar_url : null;
   return <AppLayout>
     <section className="relative overflow-hidden bg-[#030806] text-white">
       <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45"/>
@@ -99,7 +101,7 @@ export default function Perfil() {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
           <div className="relative w-20 h-20 shrink-0">
-            {user?.avatar_url ? <img src={user.avatar_url} alt="Foto do perfil" className="w-20 h-20 rounded-full object-cover ring-2 ring-white/30"/> : <div className="w-20 h-20 rounded-full bg-pitch text-white flex items-center justify-center font-display text-xl">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
+            {avatarUrl ? <img src={avatarUrl} alt="Foto do perfil" onError={() => setFailedAvatarUrl(avatarUrl)} className="w-20 h-20 rounded-full object-cover ring-2 ring-white/30"/> : <div className="w-20 h-20 rounded-full bg-pitch text-white flex items-center justify-center font-display text-xl">{displayName.split(' ').slice(0,2).map((word)=>word[0]).join('').toUpperCase()}</div>}
             <label className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-surface text-pitch flex items-center justify-center cursor-pointer ring-2 ring-[#030806]" title="Enviar foto">
               <Upload className="w-4 h-4"/><input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatar} className="sr-only"/>
             </label>
@@ -128,10 +130,10 @@ export default function Perfil() {
         <p className="font-display text-sm tracking-widest text-ink">EDITAR PERFIL</p>
         {loading || isUserLoading ? <p className="text-sm text-inksoft">Carregando perfil…</p> : <>
           <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
-            <label className="text-xs text-inksoft">Nome<input required value={name} onChange={(e)=>setName(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
-            <label className="text-xs text-inksoft">Posição<select value={position} onChange={(e)=>setPosition(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30">{Object.entries(positionsByModality).map(([modality, options])=><optgroup key={modality} label={modalityLabels[modality]}>{options.map((option)=><option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}<optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option)=><option key={option}>{option}</option>)}</optgroup></select></label>
-            <label className="text-xs text-inksoft">Chave Pix<input value={pix} onChange={(e)=>setPix(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
-            <label className="text-xs text-inksoft">Nível<select value={level} onChange={(e)=>setLevel(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"><option>Intermediário</option><option>Avançado</option><option>Iniciante</option></select></label>
+            <label className="text-xs text-inksoft">Nome<input required value={name} onChange={(e)=>setName(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-base text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
+            <label className="text-xs text-inksoft">Posição<select value={position} onChange={(e)=>setPosition(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-base text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30">{Object.entries(positionsByModality).map(([modality, options])=><optgroup key={modality} label={modalityLabels[modality]}>{options.map((option)=><option key={`${modality}-${option}`}>{option}</option>)}</optgroup>)}<optgroup label="Posições de cadastros anteriores">{legacyPositions.map((option)=><option key={option}>{option}</option>)}</optgroup></select></label>
+            <label className="text-xs text-inksoft">Chave Pix<input value={pix} onChange={(e)=>setPix(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-base text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"/></label>
+            <label className="text-xs text-inksoft">Nível<select value={level} onChange={(e)=>setLevel(e.target.value)} className="mt-1.5 w-full bg-paperdim border border-line rounded-xl px-3 py-2.5 text-base text-ink focus:outline-none focus:ring-2 focus:ring-pitch/30"><option>Intermediário</option><option>Avançado</option><option>Iniciante</option></select></label>
           </div>
           <button disabled={saving} className="min-h-11 bg-pitch text-white font-display text-xs px-6 py-3 rounded-xl disabled:opacity-50">{saving?'SALVANDO…':'SALVAR ALTERAÇÕES'}</button>
         </>}
@@ -146,8 +148,8 @@ export default function Perfil() {
         </div>
         {deleting && <form onSubmit={handleDelete} className="border-t border-line pt-5 space-y-3">
           <p className="text-sm text-rust">A exclusão desativa sua conta e anonimiza seus dados.</p>
-          <label className="block text-xs text-inksoft">Senha (se cadastrada)<input type="password" value={deletePassword} onChange={(e)=>setDeletePassword(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label>
-          <label className="block text-xs text-inksoft">Ou digite EXCLUIR<input value={deleteConfirmation} onChange={(e)=>setDeleteConfirmation(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-ink"/></label>
+          <label className="block text-xs text-inksoft">Senha (se cadastrada)<input type="password" value={deletePassword} onChange={(e)=>setDeletePassword(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-base text-ink"/></label>
+          <label className="block text-xs text-inksoft">Ou digite EXCLUIR<input value={deleteConfirmation} onChange={(e)=>setDeleteConfirmation(e.target.value)} className="mt-1.5 w-full bg-paperdim rounded-xl px-3 py-2.5 text-base text-ink"/></label>
           <button disabled={deleting} className="w-full bg-rust text-mist py-3 rounded-xl text-xs font-display disabled:opacity-50">{deleting?'EXCLUINDO…':'CONFIRMAR EXCLUSÃO'}</button>
         </form>}
       </div>
@@ -155,7 +157,7 @@ export default function Perfil() {
         <p className="font-display text-sm tracking-widest">ÚLTIMAS PARTIDAS</p>
         {stats.recent_matches.map((match)=><div key={`${match.id}-${match.attendance_status}`} className="flex justify-between gap-3 border-b border-line pb-2 text-xs">
           <span>{match.title} · {match.venue?.name || 'Local indisponível'}</span>
-          <span className="text-inksoft">{new Date(match.starts_at).toLocaleDateString('pt-BR')}</span>
+          <span className="text-inksoft">{new Date(match.starts_at).toLocaleDateString('pt-BR', { timeZone: 'America/Bahia' })}</span>
         </div>)}
       </div>}
     </section>

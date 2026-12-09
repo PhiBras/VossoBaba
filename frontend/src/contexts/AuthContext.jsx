@@ -17,6 +17,18 @@ export function AuthProvider({ children }) {
     setUserLoadError('');
   }, []);
 
+  useEffect(() => {
+    const expireSession = () => {
+      setToken(null);
+      setUser(null);
+      setIsUserLoading(false);
+      setUserLoadError('');
+      setIsGuest(false);
+    };
+    window.addEventListener('vossobaba:session-expired', expireSession);
+    return () => window.removeEventListener('vossobaba:session-expired', expireSession);
+  }, []);
+
   const refreshUser = useCallback(async () => {
     if (!token) {
       setUser(null);
@@ -32,10 +44,12 @@ export function AuthProvider({ children }) {
       return currentUser;
     } catch (error) {
       setUser(null);
-      setUserLoadError(error.message);
       if (error.status === 401) {
         localStorage.removeItem('vossobaba_token');
         setToken(null);
+        setUserLoadError('');
+      } else {
+        setUserLoadError(error.message);
       }
       throw error;
     } finally {

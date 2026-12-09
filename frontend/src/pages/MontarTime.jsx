@@ -89,10 +89,10 @@ export default function MontarTime() {
               return <article key={match.id} className="bg-surface border border-line rounded-2xl overflow-hidden card">
                 <div className="flex">
                   <div className="w-20 sm:w-24 shrink-0 border-r-2 border-dashed border-line bg-paperdim px-2 py-4 flex flex-col items-center justify-center text-center">
-                    <span className="font-display text-[10px] uppercase tracking-wide text-inksoft">{start.toLocaleDateString('pt-BR',{weekday:'short'})}</span>
-                    <span className="font-display text-3xl leading-tight text-ink tabular-nums">{start.getDate()}</span>
-                    <span className="mt-1 flex items-center gap-1 text-[10px] text-inksoft"><CalendarDays className="w-3 h-3"/>{start.toLocaleDateString('pt-BR',{month:'short'})}</span>
-                    <span className="mt-2 font-display text-sm text-pitch tabular-nums">{start.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>
+                    <span className="font-display text-[10px] uppercase tracking-wide text-inksoft">{start.toLocaleDateString('pt-BR',{timeZone:'America/Bahia',weekday:'short'})}</span>
+                    <span className="font-display text-3xl leading-tight text-ink tabular-nums">{start.toLocaleDateString('pt-BR',{timeZone:'America/Bahia',day:'2-digit'})}</span>
+                    <span className="mt-1 flex items-center gap-1 text-[10px] text-inksoft"><CalendarDays className="w-3 h-3"/>{start.toLocaleDateString('pt-BR',{timeZone:'America/Bahia',month:'short'})}</span>
+                    <span className="mt-2 font-display text-sm text-pitch tabular-nums">{start.toLocaleTimeString('pt-BR',{timeZone:'America/Bahia',hour:'2-digit',minute:'2-digit'})}</span>
                   </div>
                   <div className="min-w-0 flex-1 p-5 lg:p-6 space-y-4">
                     <div className="flex flex-wrap gap-1.5">
@@ -101,8 +101,8 @@ export default function MontarTime() {
                       <span className="text-[10px] font-display tracking-wide bg-paperdim text-inksoft px-2.5 py-1 rounded-full">{privacyLabels[match.privacy] || match.privacy}</span>
                     </div>
                     <div>
-                      <h3 className="font-display text-lg text-ink leading-tight">{match.title}</h3>
-                      <p className="text-xs text-inksoft mt-1">{venueName}{match.venue?.neighborhood ? ` · ${match.venue.neighborhood}` : ''}</p>
+                      <h3 className="break-words font-display text-lg text-ink leading-tight">{match.title}</h3>
+                      <p className="break-words text-xs text-inksoft mt-1">{venueName}{match.venue?.neighborhood ? ` · ${match.venue.neighborhood}` : ''}</p>
                     </div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex flex-wrap gap-1.5 max-w-full" aria-label={`${match.occupiedSlots} de ${match.maxPlayers} vagas ocupadas`}>

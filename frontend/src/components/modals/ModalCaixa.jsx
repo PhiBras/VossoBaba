@@ -25,9 +25,9 @@ export default function ModalCaixa({ open, match, onClose }) {
   return <Modal open={open} onClose={onClose} eyebrow="TRANSPARÊNCIA DO CAIXA" title={match.title}>
     <div className="p-6 sm:p-7 space-y-3 text-sm">
       {loading ? <p className="text-inksoft">Carregando caixa…</p> : <>
-        <p className="flex justify-between items-center rounded-xl bg-paperdim px-4 py-3"><span className="text-inksoft">Retido</span><b className="font-display text-lg text-amber">{formatBRL(cash?.held_cents || 0)}</b></p>
-        <p className="flex justify-between items-center rounded-xl bg-paperdim px-4 py-3"><span className="text-inksoft">Liberado</span><b className="font-display text-lg text-pitch">{formatBRL(cash?.released_cents || 0)}</b></p>
-        <p className="flex justify-between items-center rounded-xl bg-paperdim px-4 py-3"><span className="text-inksoft">Reembolsado</span><b className="font-display text-lg text-ink">{formatBRL(cash?.refunded_cents || 0)}</b></p>
+        <p className="flex flex-wrap justify-between items-center gap-2 rounded-xl bg-paperdim px-4 py-3"><span className="text-inksoft">Retido</span><b className="font-display text-lg text-amber tabular-nums">{formatBRL(cash?.held_cents || 0)}</b></p>
+        <p className="flex flex-wrap justify-between items-center gap-2 rounded-xl bg-paperdim px-4 py-3"><span className="text-inksoft">Liberado</span><b className="font-display text-lg text-pitch tabular-nums">{formatBRL(cash?.released_cents || 0)}</b></p>
+        <p className="flex flex-wrap justify-between items-center gap-2 rounded-xl bg-paperdim px-4 py-3"><span className="text-inksoft">Reembolsado</span><b className="font-display text-lg text-ink tabular-nums">{formatBRL(cash?.refunded_cents || 0)}</b></p>
       </>}
     </div>
   </Modal>;

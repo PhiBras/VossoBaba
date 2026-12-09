@@ -45,6 +45,7 @@ export default function MeusBabas() {
   const [loading, setLoading] = useState(true);
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [finishingMatchId, setFinishingMatchId] = useState(null);
   const [cashMatch, setCashMatch] = useState(null);
   const [sortMatch, setSortMatch] = useState(null);
   const [payment, setPayment] = useState(null);
@@ -102,12 +103,16 @@ export default function MeusBabas() {
   };
 
   const finishMatch = async (match) => {
+    if (finishingMatchId) return;
+    setFinishingMatchId(match.id);
     try {
       await finalizeMatch(match.id);
       showToast('Partida finalizada e valores processados.');
       await reload();
     } catch (error) {
       showToast(error.message);
+    } finally {
+      setFinishingMatchId(null);
     }
   };
 
@@ -174,15 +179,15 @@ export default function MeusBabas() {
     return <article key={match.id} className={`min-w-0 relative overflow-hidden bg-surface border border-line border-l-4 ${statusTone} rounded-2xl p-5 lg:p-6 card`}>
       <div className="flex min-w-0 gap-4">
         <div className="w-16 shrink-0 border-r border-dashed border-line pr-3 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] uppercase text-inksoft">{start.toLocaleDateString('pt-BR', { weekday: 'short' })}</span>
-          <span className="font-display text-3xl leading-tight tabular-nums">{start.getDate()}</span>
-          <span className="text-[10px] text-inksoft">{start.toLocaleDateString('pt-BR', { month: 'short' })}</span>
-          <span className="mt-1 flex items-center gap-1 text-[10px] text-pitch"><Clock3 className="w-3 h-3"/>{start.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
+          <span className="text-[10px] uppercase text-inksoft">{start.toLocaleDateString('pt-BR', { timeZone: 'America/Bahia', weekday: 'short' })}</span>
+          <span className="font-display text-3xl leading-tight tabular-nums">{start.toLocaleDateString('pt-BR', { timeZone: 'America/Bahia', day: '2-digit' })}</span>
+          <span className="text-[10px] text-inksoft">{start.toLocaleDateString('pt-BR', { timeZone: 'America/Bahia', month: 'short' })}</span>
+          <span className="mt-1 flex items-center gap-1 text-[10px] text-pitch"><Clock3 className="w-3 h-3"/>{start.toLocaleTimeString('pt-BR', { timeZone: 'America/Bahia', hour: '2-digit', minute: '2-digit' })}</span>
         </div>
         <div className="min-w-0 flex-1">
           <span className={`inline-flex max-w-full rounded-full px-3 py-1.5 text-[10px] font-semibold tracking-wide ${statusTone === 'border-rust' ? 'bg-rusttint text-rust' : statusTone === 'border-amber' ? 'bg-ambertint text-amber' : 'bg-pitchtint text-pitch'}`}>{statusLabel}</span>
           <h2 className="mt-2 break-words font-display text-lg">{match.title}</h2>
-          <p className="mt-1 break-words text-xs text-inksoft">{match.venue?.name || 'Local a combinar'} · {start.toLocaleDateString('pt-BR')}</p>
+          <p className="mt-1 break-words text-xs text-inksoft">{match.venue?.name || 'Local a combinar'} · {start.toLocaleDateString('pt-BR', { timeZone: 'America/Bahia' })}</p>
           <p className="mt-1 text-xs text-inksoft">{match.occupiedSlots}/{match.maxPlayers} jogadores</p>
           {!historical && match.myPayment && <p className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full bg-paperdim px-3 py-1 text-[10px] text-inksoft"><Wallet className="w-3 h-3 shrink-0"/>{match.myPayment.status === 'approved' ? 'Pagamento aprovado' : match.myPayment.status === 'pending' ? 'Pagamento pendente' : `Pagamento ${match.myPayment.status}`}</p>}
         </div>
@@ -206,7 +211,7 @@ export default function MeusBabas() {
         {canViewTeams && <button type="button" onClick={() => setSortMatch(match)} className={actionClass}><Shuffle className="h-3.5 w-3.5 shrink-0"/>{isOrganizer && !historical ? 'SORTEAR TIMES' : 'VER TIMES'}</button>}
         {canRate && <Link to={`/avaliar/${match.id}`} className={actionClass}>AVALIAR PARTIDA</Link>}
       </div>}
-      {canFinalize && <button type="button" onClick={() => finishMatch(match)} className="mt-3 min-h-11 w-full rounded-xl bg-pitch text-white font-display text-xs tracking-wide">FINALIZAR PARTIDA</button>}
+      {canFinalize && <button type="button" onClick={() => finishMatch(match)} disabled={finishingMatchId === match.id} className="mt-3 min-h-11 w-full rounded-xl bg-pitch text-white font-display text-xs tracking-wide disabled:opacity-50">{finishingMatchId === match.id ? 'FINALIZANDO…' : 'FINALIZAR PARTIDA'}</button>}
       {(canCancel || canLeave) && <button type="button" onClick={() => setSelectedMatch(match)} className="mt-3 min-h-11 w-full rounded-xl border border-rust/30 text-rust font-display text-xs tracking-wide hover:bg-rusttint transition">{canCancel ? 'CANCELAR BABA' : 'SAIR DO BABA'}</button>}
     </article>;
   };

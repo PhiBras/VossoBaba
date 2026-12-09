@@ -50,9 +50,9 @@ export default function ModalSorteio({ open, match, onClose }) {
       </div>
       <div className="mt-3 space-y-2">
         {teams[name].players.map((player) => (
-          <div key={player.user_id} className="bg-surface border border-line rounded-lg px-3 py-2.5 text-xs flex justify-between gap-2">
-            <span>{player.name}</span>
-            <span className="text-inksoft">{player.position}</span>
+          <div key={player.user_id} className="min-w-0 bg-surface border border-line rounded-lg px-3 py-2.5 text-xs flex flex-wrap justify-between gap-2">
+            <span className="min-w-0 break-words">{player.name}</span>
+            <span className="text-inksoft break-words">{player.position}</span>
           </div>
         ))}
         {!teams[name].players.length && <p className="text-xs text-inksoft">Nenhum jogador sorteado.</p>}

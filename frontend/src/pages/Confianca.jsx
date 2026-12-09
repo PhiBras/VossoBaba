@@ -73,7 +73,7 @@ export default function Confianca() {
               <p className="font-display text-xs mb-2">HISTÓRICO DE FUROS</p>
               {stats.strike_history.slice(0, 5).map((strike) => <p key={strike.id} className="flex justify-between gap-2 text-[11px] text-inksoft py-1">
                 <span>{strike.match?.title || 'Partida'} · {strike.source === 'auto' ? 'automático' : strike.source}</span>
-                <span>{new Date(strike.created_at).toLocaleDateString('pt-BR')}</span>
+                <span>{new Date(strike.created_at).toLocaleDateString('pt-BR', { timeZone: 'America/Bahia' })}</span>
               </p>)}
             </div>}
           </>}
@@ -82,7 +82,7 @@ export default function Confianca() {
           <p className="font-display text-sm tracking-wide flex gap-2 mb-6"><QrCode className="w-4 h-4 text-pitch"/>SEU QR DE PRESENÇA</p>
           {loading ? <p className="text-sm text-inksoft">Carregando…</p> : nextPresenceMatch ? <div className="min-w-0">
             <h2 className="break-words font-display text-lg">{nextPresenceMatch.title}</h2>
-            <p className="mt-1 break-words text-sm text-inksoft">{nextPresenceMatch.venue?.name || 'Local a combinar'} · {new Date(nextPresenceMatch.startsAt).toLocaleString('pt-BR')}</p>
+            <p className="mt-1 break-words text-sm text-inksoft">{nextPresenceMatch.venue?.name || 'Local a combinar'} · {new Date(nextPresenceMatch.startsAt).toLocaleString('pt-BR', { timeZone: 'America/Bahia' })}</p>
             <PlayerPresenceQr match={nextPresenceMatch} size={264}/>
             <Link to="/meus-babas" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-pitch underline underline-offset-4">Ver todos em Meus babas</Link>
           </div> : <div>

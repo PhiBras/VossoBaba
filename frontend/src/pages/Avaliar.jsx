@@ -133,7 +133,7 @@ export default function Avaliar() {
         ) : <>
           <div className="rounded-2xl bg-[#030806] p-5 lg:p-6 text-white">
             <h1 className="font-display text-2xl sm:text-3xl tracking-wide">{match.title}</h1>
-            <p className="text-xs text-white/65 mt-2">{new Date(match.startsAt).toLocaleString('pt-BR')}</p>
+            <p className="text-xs text-white/65 mt-2">{new Date(match.startsAt).toLocaleString('pt-BR', { timeZone: 'America/Bahia' })}</p>
           </div>
           {hasSubmitted ? <p className="rounded-xl bg-pitchtint p-4 text-sm text-pitch">Sua avaliação de jogadores já foi enviada. Obrigado por participar.</p> : (
             <div className="space-y-5">
@@ -141,11 +141,11 @@ export default function Avaliar() {
                 const playerRating = ratings[player.userId] || { stars: 5, tags: [] };
                 return <article key={player.userId} className="bg-paperdim border border-line rounded-xl p-5 lg:p-6 space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-semibold text-sm">{player.name}</p>
-                    <div className="flex items-center gap-2"><span className="font-display text-2xl tabular-nums text-amber">{playerRating.stars}.0</span><div className="flex gap-1">{[1, 2, 3, 4, 5].map((value) => (
+                    <p className="min-w-0 break-words font-semibold text-sm">{player.name}</p>
+                    <div className="flex shrink-0 items-center gap-2"><span className="font-display text-2xl tabular-nums text-amber">{playerRating.stars}.0</span><div className="flex gap-0.5">{[1, 2, 3, 4, 5].map((value) => (
                       <button key={value} onClick={() => updateRating(player.userId, { stars: value })}
                         aria-label={`${value} estrelas para ${player.name}`}>
-                        <Star className={`w-6 h-6 ${value <= playerRating.stars ? 'fill-amber text-amber' : 'text-inksoft'}`}/>
+                        <span className="flex h-10 w-10 items-center justify-center"><Star className={`w-6 h-6 ${value <= playerRating.stars ? 'fill-amber text-amber' : 'text-inksoft'}`}/></span>
                       </button>
                     ))}</div></div>
                   </div>
@@ -160,7 +160,7 @@ export default function Avaliar() {
 
               {match.venue?.id && <label className="block text-sm">Avaliar o local
                 <select value={condition} onChange={(event) => setCondition(event.target.value)}
-                  className="mt-2 w-full bg-paperdim text-ink border border-line rounded-xl px-3 py-2.5">
+                  className="mt-2 w-full bg-paperdim text-ink border border-line rounded-xl px-3 py-2.5 text-base">
                   <option value="perfeita">Condição perfeita</option>
                   <option value="grama_desgastada">Grama desgastada</option>
                   <option value="iluminacao_fraca">Iluminação fraca</option>
@@ -173,7 +173,7 @@ export default function Avaliar() {
                   <label key={category} className="text-xs text-inksoft">{label}
                     <select value={highlights[category] || ''} onChange={(event) => setHighlights((current) => ({
                       ...current, [category]: event.target.value
-                    }))} className="mt-1 w-full bg-paperdim text-ink border border-line rounded-xl px-3 py-2">
+                    }))} className="mt-1 w-full bg-paperdim text-ink border border-line rounded-xl px-3 py-2 text-base">
                       <option value="">Não indicar</option>
                       {presentPlayers.filter((player) => player.userId !== user?.id).map((player) => (
                         <option key={player.userId} value={player.userId}>{player.name}</option>
@@ -196,13 +196,13 @@ export default function Avaliar() {
               <p className="text-xs text-inksoft">Marque apenas quem não compareceu. O registro reduz a assiduidade e pode gerar bloqueio temporário.</p>
               <div className="flex gap-2">
                 <select value={strikeTarget} onChange={(event) => setStrikeTarget(event.target.value)}
-                  className="flex-1 bg-surface text-ink border border-line rounded-xl px-3 py-2 text-sm">
+                  className="min-w-0 flex-1 bg-surface text-ink border border-line rounded-xl px-3 py-2 text-base">
                   <option value="">Selecionar jogador</option>
                   {match.players.filter((player) => player.status === 'confirmado').map((player) => (
                     <option key={player.userId} value={player.userId}>{player.name}</option>
                   ))}
                 </select>
-                <button onClick={submitStrike} className="bg-rust text-mist rounded-xl px-4 text-xs font-display">REGISTRAR</button>
+                <button onClick={submitStrike} className="min-h-10 shrink-0 bg-rust text-mist rounded-xl px-4 text-xs font-display">REGISTRAR</button>
               </div>
             </div>
           )}

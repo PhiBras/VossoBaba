@@ -14,6 +14,12 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
   const [simulating, setSimulating] = useState(false);
   const errorShown = useRef(false);
   const paidShown = useRef(false);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   useEffect(() => {
     setCurrentPayment(payment);
@@ -24,6 +30,7 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
   useEffect(() => {
     if (!open || !payment?.id) return undefined;
     let active = true;
+    let timer = null;
     const poll = async () => {
       try {
         const latest = await getPayment(payment.id);
@@ -33,6 +40,9 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
           paidShown.current = true;
           onPaid();
         }
+        if (['approved', 'rejected', 'cancelled', 'expired', 'refunded'].includes(latest.status) && timer) {
+          window.clearInterval(timer);
+        }
       } catch (error) {
         if (active && !errorShown.current) {
           errorShown.current = true;
@@ -41,10 +51,10 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
       }
     };
     poll();
-    const timer = window.setInterval(poll, 5000);
+    timer = window.setInterval(poll, 5000);
     return () => {
       active = false;
-      window.clearInterval(timer);
+      if (timer) window.clearInterval(timer);
     };
   }, [open, payment?.id, onPaid, showToast]);
 
@@ -71,15 +81,16 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
     setSimulating(true);
     try {
       const updated = await simulateApprovePayment(currentPayment.id);
+      if (!mounted.current) return;
       setCurrentPayment(updated);
       if (!paidShown.current) {
         paidShown.current = true;
         onPaid();
       }
     } catch (error) {
-      showToast(error.message);
+      if (mounted.current) showToast(error.message);
     } finally {
-      setSimulating(false);
+      if (mounted.current) setSimulating(false);
     }
   };
 
@@ -92,7 +103,7 @@ export default function ModalPagamento({ open, payment, onPaid, onClose }) {
       {currentPayment?.status === 'approved' ? <p className="rounded-xl bg-pitchtint p-4 text-sm text-pitch">Pagamento confirmado. Sua vaga está garantida.</p> : <>
         {paymentClosed ? <p className="rounded-xl bg-rusttint p-4 text-sm text-rust">Este pagamento foi encerrado. Se precisar, saia e entre novamente na partida.</p> : <>
         <p className="text-sm">Pague <b>{formatBRL(currentPayment?.amount_cents || payment.amount_cents)}</b> antes da expiração.</p>
-        <div className="mx-auto w-fit rounded-2xl bg-white p-4 shadow-md">{currentPayment?.pix_qr_code && <QRCodeSVG value={currentPayment.pix_qr_code} size={200} />}</div>
+        <div className="mx-auto w-fit rounded-2xl bg-white p-4 shadow-md">{currentPayment?.pix_qr_code && <QRCodeSVG value={currentPayment.pix_qr_code} size={224} className="h-48 w-48 sm:h-56 sm:w-56" />}</div>
         <button type="button" onClick={copyPix} className="w-full rounded-xl border border-line bg-paperdim px-4 py-3 text-xs text-ink break-all hover:border-pitch transition">{currentPayment?.pix_qr_code || 'Carregando código Pix…'}</button>
         <p className="font-display text-sm tracking-wide text-inksoft">Expira em {minutes}:{seconds}</p>
         {sandboxTools && <button type="button" onClick={simulate} disabled={simulating} className="w-full rounded-xl border border-line bg-paperdim py-2 text-[10px] text-inksoft disabled:opacity-50">{simulating ? 'CONFIRMANDO…' : 'Ferramenta de teste: confirmar pagamento'}</button>}
